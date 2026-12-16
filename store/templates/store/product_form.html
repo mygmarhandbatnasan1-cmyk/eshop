@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if object %}Бүтээгдэхүүн засах{% else %}Бүтээгдэхүүн нэмэх{% endif %} — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span>
+      <a href="{% url 'store:shop' %}">Дэлгүүр</a><span>/</span>
+      <span>{% if object %}Засах{% else %}Нэмэх{% endif %}</span>
+    </nav>
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">Ажилтны хэсэг</p>
+        <h1>{% if object %}«{{ object.name }}» засах{% else %}Шинэ бүтээгдэхүүн{% endif %}</h1>
+      </div>
+      <a class="section-link" href="{% url 'admin:index' %}">Админ <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-8">
+        <div class="form-card">
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.category.id_for_label }}">{{ form.category.label }} <span>*</span></label>
+                {{ form.category }}
+                {% for error in form.category.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.brand.id_for_label }}">{{ form.brand.label }}</label>
+                {{ form.brand }}
+                {% for error in form.brand.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }} <span>*</span></label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.description.id_for_label }}">{{ form.description.label }} <span>*</span></label>
+                {{ form.description }}
+                {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="{{ form.price.id_for_label }}">{{ form.price.label }} (₮) <span>*</span></label>
+                {{ form.price }}
+                {% for error in form.price.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="{{ form.sale_price.id_for_label }}">{{ form.sale_price.label }} (₮)</label>
+                {{ form.sale_price }}
+                {% for error in form.sale_price.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="{{ form.stock.id_for_label }}">{{ form.stock.label }} <span>*</span></label>
+                {{ form.stock }}
+                {% for error in form.stock.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <div class="form-check form-check-lg">
+                  {{ form.is_sale }}
+                  <label class="form-check-label" for="{{ form.is_sale.id_for_label }}">{{ form.is_sale.label }}</label>
+                </div>
+                <p class="help-text">{{ form.sale_price.help_text }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+                {{ form.image }}
+                <p class="help-text">{{ form.image.help_text }}</p>
+                {% for error in form.image.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <div class="form-check form-check-lg">
+                  {{ form.is_featured }}
+                  <label class="form-check-label" for="{{ form.is_featured.id_for_label }}">{{ form.is_featured.label }}</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-accent" type="submit">
+                <i class="bi bi-check2"></i> {% if object %}Хадгалах{% else %}Нэмэх{% endif %}
+              </button>
+              <a class="btn btn-outline-dark" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'store:shop' %}{% endif %}">Болих</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="side-card">
+          <h2><i class="bi bi-image"></i> Зургийн урьдчилсан харагдац</h2>
+          {% if object and object.image %}
+            <img class="preview-image" src="{{ object.image.url }}" alt="{{ object.name }}">
+          {% else %}
+            <div class="preview-image preview-empty"><i class="bi bi-image"></i><span>Зураг сонгоогүй</span></div>
+          {% endif %}
+          <p class="muted small mt-3">Зөвлөмж: 1000×1000 px, JPG эсвэл PNG, 5 MB-аас бага.</p>
+        </div>
+        <div class="side-card side-note">
+          <h2><i class="bi bi-info-circle"></i> Анхаарах</h2>
+          <p>Хямдралтай тэмдэглэсэн бол хямдрын үнэ заавал оруулна. Хямдрын үнэ
+            үндсэн үнээс бага байх ёстой — система автоматаар шалгана.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

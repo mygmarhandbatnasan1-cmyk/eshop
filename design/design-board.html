@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>EShop — Дизайны систем</title>
+<style>
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1ece3; color: #121212; font-family: Inter, sans-serif; padding: 44px 52px 48px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid #121212; padding-bottom: 24px; margin-bottom: 28px; }
+  header h1 { margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 46px; letter-spacing: -0.05em; }
+  header h1 span { color: #e8451f; }
+  header .meta { text-align: right; font-size: 13px; line-height: 1.7; color: #6a6258; }
+  header .eyebrow { color: #e8451f; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 20px; }
+  .panel { background: #fff; border: 1px solid #e2dbcf; border-radius: 18px; padding: 24px; }
+  .panel h2 { margin: 0 0 18px; font-family: Manrope, sans-serif; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #6a6258; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .swatch { height: 78px; border-radius: 12px; border: 1px solid rgba(0,0,0,.06); display: flex; align-items: flex-end; padding: 8px; font-size: 9px; font-weight: 700; letter-spacing: .03em; }
+  .swatch.light { color: #121212; }
+  .swatch.dark { color: #fff; }
+  .type-display { font-family: Manrope, sans-serif; font-size: 46px; line-height: 1.02; letter-spacing: -.05em; font-weight: 800; margin: 2px 0 8px; }
+  .type-display em { font-style: normal; color: #e8451f; }
+  .type-label { font-size: 10px; color: #8a8175; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .type-body { font-size: 13px; line-height: 1.7; color: #5c554c; margin: 14px 0 0; max-width: 34ch; }
+  .scale { display: flex; gap: 18px; margin-top: 18px; border-top: 1px dashed #e2dbcf; padding-top: 16px; }
+  .scale div b { display: block; font-family: Manrope, sans-serif; font-size: 18px; }
+  .scale div span { font-size: 10px; color: #8a8175; }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+  .btn { border-radius: 999px; padding: 11px 18px; font-weight: 700; font-size: 12px; border: 1px solid transparent; }
+  .btn-primary { background: #e8451f; color: #fff; }
+  .btn-dark { background: #121212; color: #fff; }
+  .btn-outline { border-color: #121212; color: #121212; }
+  .badge { padding: 5px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+  .badge-sale { background: #e8451f; color: #fff; }
+  .badge-soft { background: #f1ece3; color: #121212; }
+  .badge-ai { background: #121212; color: #fff; }
+  .input { border: 1px solid #ddd5c8; border-radius: 999px; padding: 11px 16px; color: #8a8175; font-size: 12px; flex: 1; }
+  .mini-card { margin-top: 18px; border: 1px solid #e2dbcf; border-radius: 14px; overflow: hidden; }
+  .mini-media { height: 118px; background: #f6f3ed; display: flex; align-items: center; justify-content: center; }
+  .mini-media img { height: 100%; mix-blend-mode: multiply; }
+  .mini-body { padding: 12px 14px 14px; }
+  .mini-cat { font-size: 9px; letter-spacing: .13em; color: #8a8175; text-transform: uppercase; margin: 0 0 4px; }
+  .mini-name { margin: 0 0 7px; font-size: 13px; font-weight: 700; }
+  .mini-price { font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; }
+  .mini-price s { font-family: Inter, sans-serif; color: #a29789; font-weight: 500; font-size: 10px; margin-left: 6px; }
+  .screens { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr .58fr; gap: 20px; align-items: end; }
+  .screen { margin: 0; }
+  .screen .frame { border: 1px solid #ddd5c8; border-radius: 14px; overflow: hidden; background: #f6f3ed; box-shadow: 0 18px 30px -24px rgba(0,0,0,.45); }
+  .screen img { display: block; width: 100%; object-fit: cover; object-position: top; }
+  .screen.wide img { height: 330px; }
+  .screen.mid img { height: 330px; }
+  .screen.phone .frame { border-radius: 26px; border: 7px solid #121212; }
+  .screen.phone img { height: 330px; }
+  .screen figcaption { display: flex; justify-content: space-between; font-size: 10px; color: #6a6258; margin-top: 8px; letter-spacing: .04em; }
+  .screen figcaption b { color: #121212; }
+  .tokens { display: flex; gap: 26px; margin-top: 18px; border-top: 1px dashed #e2dbcf; padding-top: 14px; font-size: 11px; color: #6a6258; }
+  .tokens b { display: block; color: #121212; font-family: Manrope, sans-serif; font-size: 13px; margin-bottom: 2px; }
+  footer { display: flex; justify-content: space-between; margin-top: 24px; font-size: 11px; color: #8a8175; border-top: 1px solid #d9d0c2; padding-top: 14px; }
+  footer b { color: #121212; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">F.CSM344 · Бие даалт №2</div>
+      <h1>EShop<span>.</span> дизайны систем</h1>
+    </div>
+    <div class="meta">
+      Цахим дэлгүүр · Django + Bootstrap 5.3<br>
+      Manrope / Inter · warm editorial retail<br>
+      <b>2026.12</b>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>Өнгөний палитр</h2>
+      <div class="swatches">
+        <div class="swatch dark" style="background:#121212">Ink<br>#121212</div>
+        <div class="swatch light" style="background:#f6f3ed">Paper<br>#F6F3ED</div>
+        <div class="swatch light" style="background:#ffffff">Surface<br>#FFFFFF</div>
+        <div class="swatch dark" style="background:#e8451f">Accent<br>#E8451F</div>
+        <div class="swatch dark" style="background:#2f6b4f">Sage<br>#2F6B4F</div>
+        <div class="swatch light" style="background:#e2dbcf">Line<br>#E2DBCF</div>
+      </div>
+      <div class="tokens">
+        <div><b>18px</b>картын радиус</div>
+        <div><b>999px</b>товчны радиус</div>
+        <div><b>80px</b>хэсгийн зай</div>
+      </div>
+      <div style="margin-top:22px;border-top:1px dashed #e2dbcf;padding-top:18px">
+        <div class="type-label">Дизайны зарчим</div>
+        <p class="type-body" style="margin-top:8px;font-size:12px">
+          <b>Contrast</b> — бараан hero ба цайвар каталогын ээлжлэл.<br>
+          <b>Warm minimalism</b> — цаасан фон, нимгэн шугам, өргөн зай.<br>
+          <b>Honest content</b> — үнэ, нөөц, AI эх сурвалжийг нуухгүй харуулна.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Типографи</h2>
+      <div class="type-label">Manrope ExtraBold · Display</div>
+      <div class="type-display">Чанартай<br>технологи,<br><em>нэг дороос.</em></div>
+      <div class="type-label">Inter Regular · Body</div>
+      <p class="type-body">Утас, компьютер, аудио, ухаалаг цаг — хамгийн сүүлийн үеийн
+        төхөөрөмжүүдийг албан ёсны баталгаатайгаар, Улаанбаатарт 24 цагийн дотор хүргэнэ.</p>
+      <div class="scale">
+        <div><b>46 / 1.02</b><span>Hero H1</span></div>
+        <div><b>15 / 1.6</b><span>Body</span></div>
+        <div><b>.16em</b><span>Eyebrow</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Компонент</h2>
+      <div class="comp-row">
+        <span class="btn btn-primary">Дэлгүүр үзэх →</span>
+        <span class="btn btn-dark">AI туслах</span>
+        <span class="btn btn-outline">Дэлгэрэнгүй</span>
+      </div>
+      <div class="comp-row">
+        <span class="badge badge-sale">−14%</span>
+        <span class="badge badge-soft">Онцлох</span>
+        <span class="badge badge-ai">AI</span>
+        <span class="badge" style="background:#e8f2ea;color:#2f6b4f">● Бэлэн</span>
+      </div>
+      <div class="comp-row"><span class="input">Бүтээгдэхүүн хайх...</span><span class="btn btn-primary">Хайх</span></div>
+      <div class="mini-card">
+        <div class="mini-media"><img src="../media/products/samsung-galaxy-s25-ultra.jpg" alt=""></div>
+        <div class="mini-body">
+          <p class="mini-cat">Утас · Samsung</p>
+          <p class="mini-name">Samsung Galaxy S25 Ultra</p>
+          <div class="mini-price">3,000,000₮ <s>3,500,000₮</s></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens">
+      <figure class="screen wide">
+        <div class="frame"><img src="../docs/screens/home-fold-1440.png" alt="Нүүр хуудас"></div>
+        <figcaption><b>01 · Нүүр</b><span>1440 px · desktop</span></figcaption>
+      </figure>
+      <figure class="screen mid">
+        <div class="frame"><img src="../docs/screens/product-1440.png" alt="Бүтээгдэхүүн"></div>
+        <figcaption><b>02 · Бүтээгдэхүүн</b><span>AI санал + CRUD</span></figcaption>
+      </figure>
+      <figure class="screen phone">
+        <div class="frame"><img src="../docs/screens/home-375.png" alt="Мобайл"></div>
+        <figcaption><b>03 · Mobile</b><span>375 px</span></figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <span><b>EShop</b> — Цахим дэлгүүр · Дизайны самбар</span>
+    <span>Bootstrap 5.3.3 · Bootstrap Icons 1.11.3 · Manrope &amp; Inter (OFL)</span>
+  </footer>
+</body>
+</html>

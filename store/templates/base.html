@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EShop — Цахим дэлгүүр{% endblock %}</title>
+  <meta name="description" content="{% block description %}Чанартай технологи, нэг дороос. Утас, компьютер, аудио, ухаалаг цаг, камер болон тоглоомын хэрэгсэл — EShop онлайн дэлгүүр.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'store/img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'vendor/fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'store/css/style.css' %}?v=apricot2">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span><i class="bi bi-truck"></i> Улаанбаатарт 100,000₮-өөс дээш захиалгад хүргэлт үнэгүй</span>
+      <span class="announcement-right d-none d-md-inline"><i class="bi bi-telephone"></i> 7700-1234</span>
+    </div>
+  </div>
+
+  {% include "partials/navbar.html" %}
+
+  {% if messages %}
+    <div class="container messages">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+          <i class="bi {% if message.tags == 'success' %}bi-check-circle{% elif message.tags == 'error' %}bi-exclamation-triangle{% elif message.tags == 'warning' %}bi-exclamation-circle{% else %}bi-info-circle{% endif %}"></i>
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Хаах"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'store/js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

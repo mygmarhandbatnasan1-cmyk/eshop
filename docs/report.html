@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="F.CSM344 Бие даалт №2">
+<meta name="description" content="EShop — Цахим дэлгүүр. Django динамик e-commerce систем ба AI худалдан авалтын туслах.">
+<title>EShop — Цахим дэлгүүр | Бие даалт №2</title>
+<style>
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-cyrillic.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    --ink: #121212;
+    --paper: #f6f3ed;
+    --surface: #ffffff;
+    --accent: #e8451f;
+    --accent-dark: #c93614;
+    --muted: #6a6258;
+    --line: #e2dbcf;
+    --sage: #2f6b4f;
+    --soft: #f1ece3;
+    --code: #181818;
+  }
+
+  @page {
+    size: A4;
+    margin: 21mm 17mm 18mm 17mm;
+    background: #ffffff;
+    @top-left {
+      content: "F.CSM344 · ВЕБ БА ХИЙМЭЛ ОЮУН";
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      letter-spacing: 0.09em;
+      color: #8b8378;
+      vertical-align: bottom;
+      padding-bottom: 3mm;
+    }
+    @top-right {
+      content: string(section);
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      letter-spacing: 0.03em;
+      color: #8b8378;
+      vertical-align: bottom;
+      padding-bottom: 3mm;
+    }
+    @bottom-left {
+      content: "EShop — Цахим дэлгүүр · Бие даалт №2";
+      font-family: Manrope, sans-serif;
+      font-size: 6.5pt;
+      color: #9b9388;
+      vertical-align: top;
+      padding-top: 3mm;
+    }
+    @bottom-right {
+      content: "Хуудас " counter(page) " / " counter(pages);
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      color: #6a6258;
+      vertical-align: top;
+      padding-top: 3mm;
+    }
+  }
+
+  @page cover {
+    margin: 0;
+    background: #121212;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @top-right { content: "Агуулга"; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    color: #272727;
+    background: #ffffff;
+  }
+
+  h1, h2, h3, h4, .display {
+    font-family: Manrope, sans-serif;
+    color: var(--ink);
+    line-height: 1.16;
+    margin: 0;
+  }
+  h2 {
+    font-size: 26pt;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    string-set: section content();
+  }
+  h3 {
+    font-size: 13.2pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 7mm 0 2.2mm;
+  }
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 800;
+    margin: 5mm 0 1.4mm;
+  }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3.4mm; padding-left: 5.6mm; }
+  li { margin-bottom: 1.15mm; }
+  strong { color: var(--ink); }
+  em { color: #4a453e; }
+  a { color: var(--accent-dark); text-decoration: none; }
+  small { font-size: 8pt; color: var(--muted); }
+
+  code {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 8.1pt;
+    background: #f0ece4;
+    padding: 0.25mm 1.1mm;
+    border-radius: 1.5px;
+    color: #302a24;
+    word-break: break-word;
+  }
+  pre {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.6pt;
+    line-height: 1.55;
+    background: var(--code);
+    color: #eee9df;
+    padding: 4.5mm 5mm;
+    border-radius: 3mm;
+    margin: 3mm 0 4mm;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  pre .c { color: #9d968b; }
+  pre .k { color: #ff9a7a; }
+  pre .s { color: #b7d8a8; }
+  pre .n { color: #e9c46a; }
+
+  .cover {
+    page: cover;
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    background: #121212;
+    color: #f6f3ed;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 210mm; height: 297mm;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 24mm 24mm;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -56mm; top: 92mm;
+    width: 150mm; height: 150mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,69,31,.48), rgba(232,69,31,0) 68%);
+  }
+  .cover-top {
+    position: absolute;
+    top: 17mm; left: 18mm; right: 18mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 0.35mm solid rgba(246,243,237,.25);
+    padding-bottom: 5mm;
+    z-index: 2;
+  }
+  .cover-top .uni {
+    font-family: Manrope, sans-serif;
+    font-size: 7.3pt;
+    letter-spacing: 0.08em;
+    line-height: 1.55;
+    color: #cfc7bb;
+  }
+  .cover-top .uni b { color: #ffffff; font-size: 8.2pt; letter-spacing: 0.04em; }
+  .cover-top .code {
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    color: #e7dfd3;
+    text-align: right;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+  .cover-main {
+    position: absolute;
+    left: 18mm; top: 54mm;
+    width: 104mm;
+    z-index: 3;
+  }
+  .cover-kicker {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    padding: 2.2mm 3.4mm;
+    border-radius: 99px;
+    margin-bottom: 8mm;
+  }
+  .cover h1 {
+    color: #ffffff;
+    font-size: 53pt;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    margin: 0 0 6mm;
+  }
+  .cover h1 .dot { color: var(--accent); }
+  .cover-lead {
+    font-size: 11.2pt;
+    line-height: 1.55;
+    color: #cfc7bb;
+    max-width: 92mm;
+    margin-bottom: 9mm;
+  }
+  .cover-tags {
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    letter-spacing: 0.04em;
+    color: #eee7db;
+  }
+  .cover-tags span {
+    display: inline-block;
+    border: 0.3mm solid rgba(246,243,237,.28);
+    border-radius: 99px;
+    padding: 1.4mm 2.8mm;
+    margin: 0 1.2mm 1.8mm 0;
+  }
+  .cover-card {
+    position: absolute;
+    right: 14mm; top: 64mm;
+    width: 70mm;
+    height: 154mm;
+    background: #f6f3ed;
+    border-radius: 5mm;
+    padding: 6mm 5mm 5mm;
+    transform: rotate(-2.2deg);
+    box-shadow: 0 8mm 20mm rgba(0,0,0,.35);
+    z-index: 4;
+  }
+  .cover-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Manrope, sans-serif;
+    font-size: 6.7pt;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: #6a6258;
+  }
+  .cover-card-top .badge {
+    background: var(--accent);
+    color: #fff;
+    padding: 1.2mm 2.2mm;
+    border-radius: 99px;
+    font-size: 6.8pt;
+  }
+  .cover-card img {
+    display: block;
+    width: 58mm;
+    height: 86mm;
+    object-fit: cover;
+    border-radius: 2.5mm;
+    margin: 5mm auto 4mm;
+    background: #e7dfd3;
+  }
+  .cover-card .cat {
+    font-family: Manrope, sans-serif;
+    font-size: 6.3pt;
+    letter-spacing: .08em;
+    color: #8b8378;
+    text-transform: uppercase;
+  }
+  .cover-card h3 {
+    font-size: 10.3pt;
+    line-height: 1.25;
+    margin: 1.3mm 0 2.2mm;
+  }
+  .cover-card .price {
+    font-family: Manrope, sans-serif;
+    font-size: 11pt;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cover-card .price s {
+    font-size: 8.2pt;
+    color: #9b9388;
+    font-weight: 500;
+    margin-left: 1.5mm;
+  }
+  .cover-card .linkline {
+    margin-top: 3mm;
+    padding-top: 2.5mm;
+    border-top: 0.25mm solid #ddd5c7;
+    font-family: Manrope, sans-serif;
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #38332d;
+  }
+  .cover-bottom {
+    position: absolute;
+    left: 18mm; right: 18mm; bottom: 16mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 3;
+    color: #cfc7bb;
+    font-size: 7.1pt;
+  }
+  .cover-bottom .student-box {
+    border-top: 0.35mm solid rgba(246,243,237,.28);
+    padding-top: 3.5mm;
+    width: 118mm;
+    line-height: 1.9;
+  }
+  .cover-bottom .student-box b {
+    color: #ffffff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: .02em;
+  }
+  .cover-bottom .date {
+    font-family: Manrope, sans-serif;
+    font-size: 8pt;
+    color: #f0e9dd;
+    text-align: right;
+    line-height: 1.7;
+  }
+  .cover-note {
+    position: absolute;
+    left: 18mm; top: 180mm;
+    width: 100mm;
+    border-left: 0.8mm solid var(--accent);
+    padding-left: 4mm;
+    color: #a9a093;
+    font-size: 7pt;
+    line-height: 1.6;
+    z-index: 3;
+  }
+
+  .toc-page {
+    page: toc;
+    break-before: page;
+    padding-top: 3mm;
+  }
+  .toc-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 0.7mm solid var(--ink);
+    padding-bottom: 4mm;
+    margin-bottom: 8mm;
+  }
+  .toc-head h1 {
+    font-size: 41pt;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+  .toc-head p {
+    margin: 0;
+    text-align: right;
+    font-family: Manrope, sans-serif;
+    font-size: 7.4pt;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .toc {
+    margin-top: 2mm;
+  }
+  .toc a {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 10.2pt;
+    font-weight: 650;
+    color: #2b2b2b;
+    padding: 2.5mm 0 2.5mm;
+    border-bottom: 0.25mm solid var(--line);
+  }
+  .toc a::before {
+    content: attr(data-num);
+    display: inline-block;
+    width: 13mm;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 8.3pt;
+    letter-spacing: .04em;
+  }
+  .toc a::after {
+    content: leader(". ") target-counter(attr(href), page);
+    color: #837b70;
+    font-size: 8.8pt;
+  }
+  .toc .appendix { margin-top: 4mm; }
+  .toc .appendix::before { content: "Х"; }
+  .toc-info {
+    margin-top: 12mm;
+    display: flex;
+    gap: 5mm;
+  }
+  .toc-info > div {
+    flex: 1;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    padding: 4mm 4.5mm;
+  }
+  .toc-info .k {
+    font-family: Manrope, sans-serif;
+    font-size: 6.4pt;
+    letter-spacing: .1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.8mm;
+  }
+  .toc-info .v {
+    font-family: Manrope, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .toc-note {
+    margin-top: 7mm;
+    padding: 4mm 5mm;
+    background: #f8efe9;
+    border-left: 0.8mm solid var(--accent);
+    font-size: 7.6pt;
+    color: #5b5248;
+    line-height: 1.65;
+  }
+
+  .section {
+    break-before: page;
+    padding-top: 2mm;
+  }
+  .section-head {
+    border-bottom: 0.7mm solid var(--ink);
+    padding-bottom: 4mm;
+    margin-bottom: 7mm;
+  }
+  .section-head .num {
+    font-family: Manrope, sans-serif;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 2mm;
+  }
+  .section-head h2 {
+    max-width: 170mm;
+  }
+  .section-head .sub {
+    font-family: Manrope, sans-serif;
+    font-size: 8.2pt;
+    color: var(--muted);
+    margin-top: 2.5mm;
+  }
+  .lead {
+    font-size: 11.6pt;
+    line-height: 1.55;
+    color: #3a352f;
+    margin-bottom: 6mm;
+  }
+  .dropcap::first-letter {
+    float: left;
+    font-family: Manrope, sans-serif;
+    font-size: 30pt;
+    font-weight: 800;
+    line-height: .85;
+    padding: 1mm 2.2mm 0 0;
+    color: var(--accent);
+  }
+
+  .figure {
+    break-inside: avoid;
+    margin: 5mm 0 6mm;
+  }
+  .figure img {
+    display: block;
+    width: 100%;
+    border: 0.25mm solid var(--line);
+    border-radius: 2.5mm;
+    background: var(--paper);
+  }
+  .figure .frame {
+    padding: 1.4mm;
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    background: #fff;
+  }
+  .figure figcaption {
+    font-family: Manrope, sans-serif;
+    font-size: 7.1pt;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 2.5mm;
+  }
+  .figure figcaption b { color: var(--ink); }
+  .figure.narrow { width: 80%; margin-left: auto; margin-right: auto; }
+  .figure.mid { width: 88%; margin-left: auto; margin-right: auto; }
+  .shot-shadow img { box-shadow: 0 1.5mm 5mm rgba(18,18,18,.10); }
+
+  .split {
+    display: flex;
+    gap: 7mm;
+    align-items: flex-start;
+    margin: 4mm 0 3mm;
+  }
+  .split > .col { flex: 1; }
+  .split > .wide { flex: 1.35; }
+  .split > .narrow { flex: .85; }
+
+  .metric-grid {
+    display: flex;
+    gap: 3mm;
+    margin: 5mm 0 7mm;
+  }
+  .metric {
+    flex: 1;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    padding: 4mm 4.2mm;
+  }
+  .metric .n {
+    font-family: Manrope, sans-serif;
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .metric .l {
+    font-family: Manrope, sans-serif;
+    font-size: 6.5pt;
+    letter-spacing: .06em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 2mm;
+    line-height: 1.45;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0 5mm;
+    font-size: 8.1pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+  th {
+    background: var(--ink);
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.1pt;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: .02em;
+    padding: 2.3mm 2.4mm;
+  }
+  td {
+    padding: 2.1mm 2.4mm;
+    border-bottom: 0.25mm solid var(--line);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fbf9f5; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.center, th.center { text-align: center; }
+  .table-note {
+    font-size: 7.2pt;
+    color: var(--muted);
+    margin-top: -3mm;
+    margin-bottom: 5mm;
+  }
+  .tag {
+    display: inline-block;
+    font-family: Manrope, sans-serif;
+    font-size: 6.3pt;
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: .8mm 1.8mm;
+    border-radius: 99px;
+    background: #f0ece4;
+    color: #4a443d;
+    white-space: nowrap;
+  }
+  .tag.ok { background: #e4efe6; color: #24513a; }
+  .tag.ai { background: #ffe6de; color: #a72d10; }
+  .tag.dark { background: #121212; color: #fff; }
+
+  .callout {
+    background: var(--paper);
+    border-left: 0.9mm solid var(--accent);
+    border-radius: 0 2.5mm 2.5mm 0;
+    padding: 4.2mm 5mm;
+    margin: 4.5mm 0 5.5mm;
+    break-inside: avoid;
+    font-size: 8.6pt;
+    line-height: 1.6;
+  }
+  .callout .label {
+    font-family: Manrope, sans-serif;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: .1em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.dark {
+    background: #171717;
+    color: #e4ddd2;
+    border-left-color: var(--accent);
+  }
+  .callout.dark strong { color: #fff; }
+  .callout.success {
+    background: #edf4ee;
+    border-left-color: var(--sage);
+  }
+  .callout.success .label { color: var(--sage); }
+
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { position: relative; padding-left: 6mm; margin-bottom: 1.5mm; }
+  .checklist li::before {
+    content: "✓";
+    position: absolute; left: 0;
+    color: var(--sage);
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 8.5pt;
+  }
+
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 2.2mm;
+    margin: 4mm 0 6mm;
+    break-inside: avoid;
+  }
+  .flow .step {
+    flex: 1;
+    background: #fff;
+    border: 0.25mm solid var(--line);
+    border-top: 0.9mm solid var(--accent);
+    border-radius: 0 0 2.5mm 2.5mm;
+    padding: 3.2mm 3.2mm;
+  }
+  .flow .step .k {
+    font-family: Manrope, sans-serif;
+    font-size: 6pt;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .flow .step b {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 8.2pt;
+    margin: 1.2mm 0 .8mm;
+    line-height: 1.3;
+  }
+  .flow .step span {
+    font-size: 7pt;
+    color: var(--muted);
+    line-height: 1.45;
+    display: block;
+  }
+
+  .prompt {
+    background: #f3efe7;
+    border: 0.25mm dashed #c8bfb2;
+    border-radius: 3mm;
+    padding: 4mm 4.5mm;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.3pt;
+    line-height: 1.58;
+    color: #4c453c;
+    margin: 3mm 0 5mm;
+    break-inside: avoid;
+  }
+  .prompt b { font-family: Manrope, sans-serif; color: var(--ink); }
+
+  .quote {
+    font-family: Manrope, sans-serif;
+    font-size: 17pt;
+    line-height: 1.35;
+    letter-spacing: -.03em;
+    color: var(--ink);
+    border-left: 1.2mm solid var(--accent);
+    padding-left: 7mm;
+    margin: 7mm 0;
+  }
+  .quote small { display: block; font-family: Inter, sans-serif; font-size: 7.5pt; letter-spacing: 0; margin-top: 3mm; }
+
+  .kicker {
+    font-family: Manrope, sans-serif;
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+  }
+  .fine {
+    font-size: 7.1pt;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .divider {
+    height: 0.25mm;
+    background: var(--line);
+    margin: 6mm 0;
+  }
+  .avoid { break-inside: avoid; }
+  .tight li { margin-bottom: .7mm; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); }
+  .center { text-align: center; }
+  .mb0 { margin-bottom: 0; }
+  .mt0 { margin-top: 0; }
+  .small-table { font-size: 7.6pt; }
+  .small-table th, .small-table td { padding: 1.7mm 2mm; }
+
+  .appendix { break-before: page; }
+  .appendix .section-head h2 { font-size: 24pt; }
+  .student-line {
+    display: inline-block;
+    border-bottom: 0.25mm solid #948b7f;
+    min-width: 65mm;
+  }
+
+  .refs { padding-left: 0; list-style: none; counter-reset: ref; }
+  .refs li {
+    counter-increment: ref;
+    position: relative;
+    padding-left: 9mm;
+    margin-bottom: 3mm;
+    font-size: 8.2pt;
+    line-height: 1.55;
+  }
+  .refs li::before {
+    content: "[" counter(ref) "]";
+    position: absolute; left: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 7.3pt;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .screenshot-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+  }
+  .screenshot-index div {
+    width: 49%;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 2mm;
+    padding: 2.6mm 3mm;
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    line-height: 1.5;
+  }
+  .screenshot-index b { color: var(--accent); margin-right: 2mm; }
+
+  .end-mark {
+    margin-top: 12mm;
+    text-align: center;
+    font-family: Manrope, sans-serif;
+    font-size: 7pt;
+    letter-spacing: .18em;
+    color: #9a9287;
+  }
+  .end-mark b { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="uni">
+      <b>ШИНЖЛЭХ УХААН ТЕХНОЛОГИЙН ИХ СУРГУУЛЬ</b><br>
+      Мэдээлэл холбооны технологийн сургууль
+    </div>
+    <div class="code">
+      F.CSM344 · ВЕБ БА ХИЙМЭЛ ОЮУН<br>
+      БИЕ ДААЛТ №2 · 2026 ОНЫ НАМАР
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <span class="cover-kicker">DJANGO + AI · E-COMMERCE</span>
+    <h1>Цахим<br>дэлгүүр<span class="dot">.</span></h1>
+    <p class="cover-lead">
+      EShop — бүтээгдэхүүн, захиалга, хайлт, сагс, төлбөр болон
+      AI худалдан авалтын туслахыг нэгтгэсэн бүрэн ажиллагаатай
+      динамик веб систем.
+    </p>
+    <div class="cover-tags">
+      <span>Django 6.1</span><span>Bootstrap 5.3</span><span>SQLite</span><span>OpenAI-compatible API</span>
+    </div>
+  </div>
+
+  <div class="cover-card">
+    <div class="cover-card-top"><span>ОНЦЛОХ БҮТЭЭГДЭХҮҮН</span><span class="badge">-14%</span></div>
+    <img src="../media/products/samsung-galaxy-s25-ultra.jpg" alt="Samsung Galaxy S25 Ultra">
+    <div class="cat">Утас · Samsung</div>
+    <h3>Samsung Galaxy S25 Ultra</h3>
+    <div class="price">3,000,000₮ <s>3,500,000₮</s></div>
+    <div class="linkline">Дэлгэрэнгүй харах →</div>
+  </div>
+
+  <div class="cover-note">
+    Энэхүү тайлан нь хичээлийн Бие даалт №2-ын хүрээнд боловсруулсан
+    EShop төслийн дизайн, системийн шинжилгээ, хэрэгжүүлэлт,
+    AI модуль болон туршилтын үр дүнг баримтжуулна.
+  </div>
+
+  <div class="cover-bottom">
+    <div class="student-box">
+      <b>Оюутны мэдээлэл</b><br>
+      Нэр: <span class="student-line">&nbsp;</span><br>
+      Анги / бүлэг: <span class="student-line" style="min-width:48mm">&nbsp;</span><br>
+      Багш: <span class="student-line" style="min-width:56mm">&nbsp;</span>
+    </div>
+    <div class="date">
+      Улаанбаатар хот<br>
+      2026 оны 12 сарын 15
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section class="toc-page">
+  <div class="toc-head">
+    <h1>Агуулга</h1>
+    <p>F.CSM344 · Бие даалт №2<br>EShop — Цахим дэлгүүр</p>
+  </div>
+
+  <div class="toc">
+    <a href="#s1" data-num="01">Удиртгал</a>
+    <a href="#s2" data-num="02">Өмнөх ажлын товч</a>
+    <a href="#s3" data-num="03">Дизайны харьцуулалт ба өөрчлөлт</a>
+    <a href="#s4" data-num="04">Системийн шинжилгээ ба загварчлал</a>
+    <a href="#s5" data-num="05">Төслийн бүтэц ба технологийн сонголт</a>
+    <a href="#s6" data-num="06">Хэрэгжүүлэлт</a>
+    <a href="#s7" data-num="07">Хиймэл оюуны модуль</a>
+    <a href="#s8" data-num="08">Туршилт ба үр дүн</a>
+    <a href="#s9" data-num="09">Илэрсэн алдаа ба засвар</a>
+    <a href="#s10" data-num="10">Дүгнэлт</a>
+    <a href="#s11" data-num="11">Ашигласан материал</a>
+    <a class="appendix" href="#appendix">Хавсралт</a>
+  </div>
+
+  <div class="toc-info">
+    <div><div class="k">Хүрээ</div><div class="v">5 модель · 20 route<br>36 автомат тест</div></div>
+    <div><div class="k">Технологи</div><div class="v">Python 3.14 · Django 6.1<br>SQLite · Bootstrap 5.3</div></div>
+    <div><div class="k">AI</div><div class="v">OpenAI-compatible<br>+ catalogue fallback</div></div>
+  </div>
+
+  <div class="toc-note">
+    <b>Уншихад:</b> Тайлангийн үндсэн 11 бүлэг, хавсралт, 30 гаруй зураг, 20 гаруй хүснэгтийг
+    хамарна. Бүх дэлгэцийн зураг 2026 оны 12 сарын 15-ны байдлаар бодит ажиллаж буй
+    системээс авсан. Доогуур зураастай талбаруудыг оюутан өөрийн мэдээлэлээр бөглөнө.
+  </div>
+</section>
+<!-- ===================== 1. INTRODUCTION ===================== -->
+<section class="section" id="s1">
+  <div class="section-head">
+    <span class="num">01 / УДИРТГАЛ</span>
+    <h2>Удиртгал</h2>
+    <div class="sub">Бие даалтын зорилго, хүрээ, хүлээгдэж буй үр дүн</div>
+  </div>
+
+  <p class="lead dropcap">
+    Энэхүү тайлан нь <strong>F.CSM344 «Веб ба хиймэл оюун»</strong> хичээлийн
+    <strong>Бие даалт №2</strong>-ын хүрээнд боловсруулсан <strong>EShop — Цахим
+    дэлгүүр</strong> төслийн тайлан юм. Ажлын гол зорилго нь хичээлийн EShop
+    загварыг Django framework дээр шилжүүлж, өгөгдлийн сантай холбосон, бүрэн
+    ажиллагаатай цахим дэлгүүр болгон хөгжүүлэх, мөн худалдан авагчид тусалдаг
+    хиймэл оюуны модуль нэгтгэх байв.
+  </p>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="n">5</div><div class="l">өгөгдлийн модель<br>3 хамааралтай хүснэгт</div></div>
+    <div class="metric"><div class="n">20</div><div class="l">нэрлэсэн route<br>slug ба int динамик зам</div></div>
+    <div class="metric"><div class="n">15</div><div class="l">бүтээгдэхүүн<br>7 ангилал, seed өгөгдөл</div></div>
+    <div class="metric"><div class="n">36</div><div class="l">автомат тест<br>бүгд амжилттай</div></div>
+  </div>
+
+  <h3>1.1. Ажлын зорилго</h3>
+  <p>
+    Статик Bootstrap загвар нь дизайны санааг харуулж чаддаг ч бүтээгдэхүүн нэмэх,
+    засах, хайх, сагслах, захиалга үүсгэх, хэрэглэгчийг таних боломжгүй. Тиймээс
+    энэхүү ажилд дараах зорилтуудыг тавьсан:
+  </p>
+  <ul class="tight">
+    <li>Бүтээгдэхүүн, ангилал, захиалга, захиалгын мөр, AI чат мессежийг өгөгдлийн
+      санд хадгалж, бүх контентыг динамикаар гаргах;</li>
+    <li>хайлт, ангилалын шүүлт, үнээр эрэмбэлэх, хуудаслалт бүхий каталог
+      бүрдүүлэх;</li>
+    <li>session-д суурилсан сагс, захиалга бүртгэх, үлдэгдлийг гүйлгээний
+      (transaction) хүрээнд хасах;</li>
+    <li>бүртгэл, нэвтрэлт, зөвхөн ажилтанд нээлттэй бүтээгдэхүүний CRUD
+      хэрэгжүүлэх;</li>
+    <li>OpenAI-тай нийцэх API ашигласан AI туслах болон TF-IDF-д суурилсан
+      төстэй бүтээгдэхүүний санал болголт нэмэх;</li>
+    <li>гадаад AI үйлчилгээ унавал сайт зогсохгүй, каталогт тулгуурласан
+      детерминистик хариулт руу шилжих;</li>
+    <li>дизайныг монгол хэл, төгрөгийн тэмдэглэгээ, хэрэглэгчийн туршлагад
+      тохируулан дахин бодож, 375 / 768 / 1440 px-д шалгах.</li>
+  </ul>
+
+  <h3>1.2. Хүрээ ба хүлээгдэж буй үр дүн</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        Систем нь <strong>нээлттэй каталог</strong> (нүүр, дэлгүүр, бүтээгдэхүүний
+        дэлгэрэнгүй, танилцуулга, холбоо барих, AI туслах) ба
+        <strong>нэвтэрсэн хэрэглэгчийн хэсэг</strong> (сагс, checkout, миний
+        захиалга) гэсэн хоёр үндсэн урсгалтай. Харин бүтээгдэхүүн удирдах CRUD нь
+        зөвхөн <code>is_staff=True</code> хэрэглэгчид нээлттэй.
+      </p>
+      <p>
+        Хүлээгдэж буй үр дүн нь локал орчинд <code>runserver</code>-ээр ажиллах,
+        <code>loaddata seed</code> хийсний дараа 15 бүтээгдэхүүнтэйгээр бүрэн
+        ажиллах, шинэ орчинд <code>README.md</code>-ийн дагуу 5 минутын дотор
+        босгох боломжтой төсөл байв. Бүх нууц утга <code>.env</code>-д, өгөгдлийн
+        сангийн файл болон виртуал орчин git-д орохгүй байхаар тохируулсан.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout">
+        <div class="label">Хүргэх баримт бичиг</div>
+        <p><strong>Код:</strong> <code>eshop/</code> Django төсөл</p>
+        <p><strong>Тайлан:</strong> энэхүү PDF ба HTML хувилбар</p>
+        <p><strong>Дизайн:</strong> design board, before/after, ERD, sitemap</p>
+        <p><strong>Нотолгоо:</strong> 25+ дэлгэцийн зураг, тестийн гаралт</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>1.3. Хичээлийн шаардлагын хэрэгжилт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:33%">Шаардлага</th><th>Хэрэгжүүлэлт</th><th style="width:18%">Байршил</th></tr></thead>
+    <tbody>
+      <tr><td>3+ хамааралтай модель, migration, admin</td><td>Category → Product → OrderItem ← Order; ChatMessage. 3 migration, бүх модель admin-д бүртгэгдсэн.</td><td><code>store/models.py</code></td></tr>
+      <tr><td>10–15+ жишээ өгөгдөл</td><td>7 ангилал, 15 бүтээгдэхүүн, 2 демо хэрэглэгч, 2 захиалга.</td><td><code>store/fixtures/seed.json</code></td></tr>
+      <tr><td>Нэрлэсэн route, <code>{% url %}</code>, 2+ динамик зам</td><td>20 нэрлэсэн зам; <code>&lt;slug:slug&gt;</code>, <code>&lt;int:pk&gt;</code>; бүх линк <code>{% url %}</code>-ээр.</td><td><code>store/urls.py</code></td></tr>
+      <tr><td><code>get_object_or_404</code>, custom 404</td><td>Бүтээгдэхүүн, сагс, захиалгад ашигласан; <code>404.html</code> ба handler404.</td><td><code>store/views.py</code></td></tr>
+      <tr><td>5+ FBV/CBV, CRUD, search/filter, ModelForm, CSRF, messages</td><td>FBV 11, CBV 7; бүтээгдэхүүний бүрэн CRUD; хайлт/шүүлт/эрэмбэ; 5 ModelForm; CSRF бүх POST-д; messages 20+ газар.</td><td><code>views.py</code>, <code>forms.py</code></td></tr>
+      <tr><td>Auth, <code>@login_required</code>, <code>LoginRequiredMixin</code></td><td>Register, login, logout; checkout FBV decorator; orders CBV mixin; staff CRUD 403/redirect.</td><td><code>views.py</code></td></tr>
+      <tr><td><code>base.html</code>, extends/include, static, loops/ifs, filters</td><td>21 template; navbar/footer include; <code>date</code>, <code>truncatewords</code>, <code>default</code>, <code>humanize</code>.</td><td><code>store/templates/</code></td></tr>
+      <tr><td>AI модуль, API key .env, алдааны хамгаалалт</td><td>AI туслах + TF-IDF санал; key серверт; timeout, network, bad response, missing key бүгд fallback.</td><td><code>store/ai.py</code></td></tr>
+      <tr><td>Responsive 3 хэмжээ, дизайны харьцуулалт, тест</td><td>375 / 768 / 1440 px; before/after; 36 тест, 25+ screenshot.</td><td><code>docs/screens/</code></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 1. Бие даалтын шаардлага ба хэрэгжүүлэлтийн харгалзалт.</div>
+
+  <div class="callout success">
+    <div class="label">Гол үр дүн</div>
+    <p>
+      EShop нь зөвхөн харагдах загвар биш: бүтээгдэхүүн нэмэхээс эхлээд захиалга
+      үүсгэх, үлдэгдэл хасах, AI хариулт хадгалах хүртэлх бүх урсгал бодит
+      өгөгдлийн сан дээр ажиллана. AI модуль нь гадаад үйлчилгээгүй үед ч
+      каталогт тулгуурлан хариулах тул демо болон шалгалтын орчинд тогтвортой.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 2. PRIOR WORK ===================== -->
+<section class="section" id="s2">
+  <div class="section-head">
+    <span class="num">02 / ӨМНӨХ АЖИЛ</span>
+    <h2>Өмнөх ажлын товч</h2>
+    <div class="sub">Эх загвар, судалсан жишиг, статик сайтаас динамик систем рүү</div>
+  </div>
+
+  <p class="lead">
+    Ажлын эхлэл нь хичээлийн EShop tutorial-ийн <strong>Start Bootstrap Shop
+    Homepage</strong> загвар байв. Энэ нь Bootstrap 5 дээр бүтээсэн, нүүр хуудас,
+    бүтээгдэхүүний карт, навигаци, footer бүхий статик загвар юм. Дизайны хувьд
+    цэвэрхэн боловч бүтээгдэхүүн, үнэ, ангилал бүгд HTML дотор хатуу бичигдсэн,
+    англи хэл дээр, placeholder зурагтай байсан.
+  </p>
+
+  <div class="split">
+    <div class="col wide">
+      <h3>2.1. Эх загварын боломж</h3>
+      <ul class="tight">
+        <li><strong>Визуал хэл:</strong> хар hero, цайвар карт, Bootstrap-ийн стандарт
+          компонентууд, 3–4 баганат бүтээгдэхүүний grid.</li>
+        <li><strong>Навигаци:</strong> Home, About, Shop, Cart гэсэн энгийн цэс;
+          responsive hamburger цэс.</li>
+        <li><strong>Бүтээгдэхүүний карт:</strong> зураг, нэр, үнэ, sale badge,
+          одтой үнэлгээ, сагслах товч.</li>
+        <li><strong>Дахин ашиглах боломж:</strong> Bootstrap 5.3, responsive grid,
+          картын бүтэц, footer-ийн баганат зохион байгуулалт.</li>
+      </ul>
+    </div>
+    <div class="col narrow">
+      <div class="callout dark">
+        <div class="label">Эх загварын хязгаар</div>
+        <p>Статик HTML · англи текст · placeholder зураг · ажиллахгүй сагс · өгөгдлийн сан байхгүй · хайлт байхгүй · хэрэглэгч танихгүй · AI байхгүй.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>2.2. Судласан жишиг ба авсан шийдэл</h3>
+  <p>
+    Дизайн болон функциональ шийдлийг тодорхойлохын тулд гурван төрлийн жишгийг
+    харьцуулав: олон улсын том каталог, брэндийн монгол дэлгүүр, хичээлийн
+    Bootstrap загвар.
+  </p>
+  <table>
+    <thead><tr><th style="width:19%">Жишиг</th><th>Давуу тал</th><th>Сул тал</th><th style="width:24%">EShop-д авсан шийдэл</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Amazon</strong><br><span class="muted">том каталог</span></td>
+        <td>Олон шүүлт, хайлт, сагс, захиалгын түүх, санал болголт.</td>
+        <td>Мэдээлэл хэт нягт, шинэ хэрэглэгчид сэтгэл зүйн ачаалал өндөр.</td>
+        <td>Хайлт, ангилал, эрэмбэ, картын товч товчлол; хэт олон шүүлтгүй, 3 түвшний энгийн урсгал.</td>
+      </tr>
+      <tr>
+        <td><strong>Samsung Mongolia</strong><br><span class="muted">брэндийн дэлгүүр</span></td>
+        <td>Том бүтээгдэхүүний зураг, тод үнэ, сагс, харьцуулалт, брэндийн нэгдмэл өнгө.</td>
+        <td>Бүтээгдэхүүний төрөл цөөн, брэндээс хамааралтай; AI туслахгүй.</td>
+        <td>Hero дээр нэг онцлох бүтээгдэхүүн; карт бүрт үнэ, хямдрал, нөөцийн төлөв; AI туслах.</td>
+      </tr>
+      <tr>
+        <td><strong>Start Bootstrap EShop</strong><br><span class="muted">хичээлийн эх загвар</span></td>
+        <td>Цэвэр Bootstrap бүтэц, responsive grid, хялбар өргөтгөл.</td>
+        <td>Статик, англи, placeholder, ажиллахгүй сагс, өгөгдлийн сан байхгүй.</td>
+        <td>Бүтцийг хадгалж, Django template, DB, сагс, захиалга, AI, монгол контент нэмсэн.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 2. Жишиг сайтуудын харьцуулалт ба EShop-ийн шийдвэр.</div>
+
+  <h3>2.3. Статикаас динамик систем рүү</h3>
+  <p>
+    Эх загварыг шууд хуулахын оронд дараах гурван түвшний шилжилтийг хийсэн.
+    Нэгд, <strong>өгөгдлийн түвшин</strong>: бүтээгдэхүүн, ангилал, захиалга,
+    хэрэглэгч, чат мессежийг ORM-оор удирдах болсон. Хоёрт,
+    <strong>бизнес логикийн түвшин</strong>: session сагс, checkout, үлдэгдэл,
+    эрх, search/filter, AI fallback нэмсэн. Гуравт,
+    <strong>танилцуулгын түвшин</strong>: монгол хэл, төгрөгийн формат, брэндийн
+    өнгө, responsive зан төлөв, custom 404, empty state, message бүрэн шинэчилсэн.
+  </p>
+
+  <div class="callout">
+    <div class="label">Шилжилтийн зарчим</div>
+    <p>
+      «Дизайныг хадгал, бүтцийг сайжруул, агуулгыг монголчлох» гэсэн зарчмыг
+      баримталсан. Bootstrap-ийн grid ба картын санааг хадгалсан ч өнгө, фонт,
+      зай, картын харьцаа, товчны хэлбэрийг бүрэн шинээр тодорхойлсон.
+    </p>
+  </div>
+
+  <h3>2.4. Энэ ажилд шинээр нэмсэн зүйл</h3>
+  <div class="split">
+    <div class="col">
+      <ul class="checklist">
+        <li>5 модель, 3 migration, admin тохиргоо</li>
+        <li>Session сагс ба аюулгүй checkout</li>
+        <li>Хайлт, ангилал, эрэмбэ, pagination</li>
+        <li>Бүтээгдэхүүний бүрэн CRUD (staff)</li>
+        <li>Register, login, logout, 403/404</li>
+        <li>AI чат + TF-IDF санал болголт</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="checklist">
+        <li>Монгол хэл, ₮ формат, брэндийн дизайн</li>
+        <li>Base template, include, static, messages</li>
+        <li>375/768/1440 responsive шалгалт</li>
+        <li>36 автомат тест, custom test fixtures</li>
+        <li>README, seed fixture, screenshot script</li>
+        <li>AI эрсдэл ба нууц мэдээллийн тайлбар</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ===================== 3. DESIGN ===================== -->
+<section class="section" id="s3">
+  <div class="section-head">
+    <span class="num">03 / ДИЗАЙН</span>
+    <h2>Дизайны харьцуулалт ба өөрчлөлт</h2>
+    <div class="sub">Эх Bootstrap загвар ба EShop-ийн шинэ визуал систем</div>
+  </div>
+
+  <p class="lead">
+    Дизайны зорилго нь «хямдхан онлайн дэлгүүр» гэсэн сэтгэгдэл төрүүлэхгүйгээр,
+    техникийн бүтээгдэхүүнийг итгэлтэй, ойлгомжтой, монгол хэрэглэгчид ойр
+    хэлээр танилцуулах байв. Эх загварын ерөнхий бүтцийг хадгалсан ч өнгө,
+    типографи, зураг, агуулга, харилцан үйлдлийг бүрэн шинэчилсэн.
+  </p>
+
+  <figure class="figure shot-shadow">
+    <img src="../design/comparison-before-after.png" alt="EShop сайтын өмнөх ба дараах байдлын харьцуулалт">
+    <figcaption><b>Зураг 1.</b> Сайтын өмнөх ба дараах байдал. Зүүн: Start Bootstrap-ийн статик EShop загвар. Баруун: Django дээр хөгжүүлсэн EShop-ийн нүүр хуудас (1440 px).</figcaption>
+  </figure>
+
+  <h3>3.1. Өмнөх ба дараах байдлын харьцуулалт</h3>
+  <table>
+    <thead><tr><th style="width:19%">Шалгуур</th><th style="width:37%">Өмнөх — Start Bootstrap</th><th>Дараах — EShop Django</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Агуулга</strong></td><td>HTML дотор хатуу бичигдсэн, англи текст, placeholder бүтээгдэхүүн.</td><td>Category, Product, Order, ChatMessage өгөгдлийн сангаас динамикаар; монгол хэл.</td></tr>
+      <tr><td><strong>Брэндинг</strong></td><td>Start Bootstrap-ийн төвийг сахисан хар/цагаан, ерөнхий look.</td><td>EShop лого, улбар шар <code>#E8451F</code> accent, бараан navbar, цайвар цаасан фон.</td></tr>
+      <tr><td><strong>Hero хэсэг</strong></td><td>«Shop in style» төвлөрсөн, бүтээгдэхүүнтэй холбоогүй.</td><td>«Чанартай технологи, нэг дороос.» — онцлох бүтээгдэхүүний карт, үнэ, хямдрал, 24 цагийн хүргэлт.</td></tr>
+      <tr><td><strong>Бүтээгдэхүүн</strong></td><td>4 карт, ижил placeholder, одтой үнэлгээ, ажиллахгүй cart.</td><td>8 карт, бодит зураг, үнэ, хямдрал, нөөц, ангилал, quick add; шүүлт ба pagination.</td></tr>
+      <tr><td><strong>Навигаци</strong></td><td>Home, About, Shop, Cart — статик линк.</td><td>Нүүр, Дэлгүүр, AI туслах (AI badge), Бидний тухай, Холбоо барих; хайлт, сагс, account menu.</td></tr>
+      <tr><td><strong>AI</strong></td><td>Байхгүй.</td><td>Тусдаа AI туслах хуудас, бүтээгдэхүүний AI санал, чат түүх.</td></tr>
+      <tr><td><strong>Responsive</strong></td><td>Bootstrap grid, 3 багана.</td><td>4 / 2 / 1 багана; 375, 768, 1440 px-д тусгайлан шалгасан.</td></tr>
+      <tr><td><strong>Хэрэглэгчийн урсгал</strong></td><td>Хуудас хооронд шилжихээс өөр үйлдэлгүй.</td><td>Хайх → шүүх → сагслах → нэвтрэх → checkout → захиалга хянах.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 3. Дизайн ва функциональ өөрчлөлтийн харьцуулалт.</div>
+
+  <h3>3.2. Дизайны систем</h3>
+  <figure class="figure">
+    <img src="../design/design-board.png" alt="EShop дизайны системийн самбар">
+    <figcaption><b>Зураг 2.</b> EShop дизайны систем: өнгөний палитр, типографи, компонент, desktop ба mobile дэлгэцийн жишээ.</figcaption>
+  </figure>
+
+  <div class="split">
+    <div class="col">
+      <h3>Өнгө ба материал</h3>
+      <table class="small-table">
+        <thead><tr><th>Токен</th><th>Утга</th><th>Хэрэглээ</th></tr></thead>
+        <tbody>
+          <tr><td>Ink</td><td><code>#121212</code></td><td>Navbar, hero, гарчиг</td></tr>
+          <tr><td>Paper</td><td><code>#F6F3ED</code></td><td>Хуудасны фон, карт</td></tr>
+          <tr><td>Surface</td><td><code>#FFFFFF</code></td><td>Цагаан карт, форм</td></tr>
+          <tr><td>Accent</td><td><code>#E8451F</code></td><td>Үнэ, товч, badge</td></tr>
+          <tr><td>Sage</td><td><code>#2F6B4F</code></td><td>Нөөц, амжилт</td></tr>
+          <tr><td>Line</td><td><code>#E2DBCF</code></td><td>Хүрээ, хуваагч</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <h3>Типографи ба хэлбэр</h3>
+      <p>
+        Гарчигт <strong>Manrope</strong> (200–800), үндсэн текстэд
+        <strong>Inter</strong> (100–900) ашигласан. Хоёр фонт хоёулаа кирилл
+        үсгийг дэмждэг тул монгол текст гажихгүй. Hero гарчиг 46–76 px,
+        картын радиус 18 px, товч 999 px бүтэн дугуй, хэсгийн зай 80 px.
+      </p>
+      <ul class="tight">
+        <li><strong>Scale:</strong> 46 / 34 / 24 / 18 / 15 / 13 px</li>
+        <li><strong>Spacing:</strong> 4, 8, 12, 16, 24, 32, 48, 80 px</li>
+        <li><strong>Radius:</strong> 12, 18, 24, 999 px</li>
+        <li><strong>Grid:</strong> 12 баганат Bootstrap + custom max-width 1320 px</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.3. Дизайны шийдвэрийн үндэслэл</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        <strong>1. Итгэл ба технологийн мэдрэмж.</strong> Бараан hero нь
+        техникийн бүтээгдэхүүнд тохирох «ухаалаг, чанартай» дүр төрхийг өгдөг.
+        Харин бүх каталог цайвар, дулаан фон дээр байрлаж, өдөр тутмын худалдан
+        авалтад эвтэй байна.
+      </p>
+      <p>
+        <strong>2. Нэг accent өнгө.</strong> Улбар шар нь үнэ, хямдрал, үндсэн
+        үйлдэл гэсэн гурван чухал зүйлийг ялгахад хэрэглэгдэнэ. Ногоон нь зөвхөн
+        нөөц, амжилтын мессежид; бусад өнгө багатай байснаар анхаарал сарнидаггүй.
+      </p>
+      <p>
+        <strong>3. Бодит бүтээгдэхүүний зураг.</strong> Placeholder 450×300 хайрцаг
+        биш, нэг стильд бэлтгэсэн 1200×1200 бүтээгдэхүүний зураг ашигласан.
+        Ингэснээр каталог нэг брэндийн мэт харагдана.
+      </p>
+    </div>
+    <div class="col">
+      <p>
+        <strong>4. Монгол хэлний хэмнэл.</strong> Кирилл үсгийн өндөр, үгийн урт
+        нь англиас өөр тул line-height 1.62, гарчгийн letter-spacing сөрөг
+        утгаар тохируулсан. Үнэ <code>3,000,000₮</code> хэлбэрээр, мянгатын
+        таслалтай.
+      </p>
+      <p>
+        <strong>5. Тодорхой төлөв.</strong> Бүтээгдэхүүн «Бэлэн», «Дууссан»,
+        «Онцлох», «-14%» гэсэн шошготой. AI хариулт «Демо горим» эсвэл
+        «AI API» гэсэн эх сурвалжтай тул хэрэглэгч хариултын гарал үүслийг мэднэ.
+      </p>
+      <p>
+        <strong>6. Хүртээмж.</strong> Товчны тодорхой focus, alt текст, aria-label,
+        өнгөний контраст, 44 px-ээс багагүй touch target, гар утсан дээр
+        hamburger цэс.
+      </p>
+    </div>
+  </div>
+
+  <div class="quote">
+    «Загварыг хуулах биш, хэрэглэгчийн урсгалд тохируулан дахин бодох.»
+    <small>Дизайны үндсэн шийдвэр — гоо зүйг бизнес логиктой холбох.</small>
+  </div>
+
+  <h3>3.4. Компонентын өөрчлөлт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:22%">Компонент</th><th>Өмнө</th><th>Дараа</th></tr></thead>
+    <tbody>
+      <tr><td>Product card</td><td>450×300 саарал placeholder, од, үнэ</td><td>1200×1200 зураг, ангилал, нөөц, хямдрал, quick add, hover effect</td></tr>
+      <tr><td>Hero</td><td>Төвлөрсөн том текст</td><td>Зүүн талд мессеж + CTA, баруун талд бүтээгдэхүүний интерактив карт</td></tr>
+      <tr><td>Navbar</td><td>Гурван линк, Cart товч</td><td>Logo, 5 линк, AI badge, search, cart count, account dropdown</td></tr>
+      <tr><td>Footer</td><td>Энгийн нэг мөр</td><td>Дөрвөн багана: брэнд, дэлгүүр, тусламж, холбоо барих + төлбөрийн шошго</td></tr>
+      <tr><td>Message</td><td>Байхгүй</td><td>Bootstrap alert, dismiss, tag-аар өнгөлсөн</td></tr>
+      <tr><td>Empty state</td><td>Байхгүй</td><td>Сагс, захиалга, хайлтад тусгай тайлбар ба CTA</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 4. Гол компонентуудын өөрчлөлт.</div>
+</section>
+<!-- ===================== 4. ANALYSIS ===================== -->
+<section class="section" id="s4">
+  <div class="section-head">
+    <span class="num">04 / ШИНЖИЛГЭЭ</span>
+    <h2>Системийн шинжилгээ ба загварчлал</h2>
+    <div class="sub">Шаардлага, хэрэглэгч, өгөгдлийн загвар, ERD ба sitemap</div>
+  </div>
+
+  <p class="lead">
+    Системийг төлөвлөхдөө «хэн, ямар зорилгоор, ямар алхамаар» ашиглах вэ гэдгийг
+    эхэнд тодорхойлсон. Үүний дараа өгөгдлийн загвар, хуудасны бүтэц, эрхийн
+    загвар, AI модулийн хариуцлагыг тус тусад нь гаргасан.
+  </p>
+
+  <h3>4.1. Хэрэглэгчийн төрөл ба хэрэгцээ</h3>
+  <table>
+    <thead><tr><th style="width:19%">Хэрэглэгч</th><th>Гол хэрэгцээ</th><th>Системийн хариулт</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Зочин</strong><br><span class="muted">anonymous</span></td><td>Бүтээгдэхүүн харах, үнэ харьцуулах, итгэлтэй брэнд эсэхийг мэдэх.</td><td>Нээлттэй каталог, хайлт, шүүлт, бүтээгдэхүүний дэлгэрэнгүй, AI туслах, «Бидний тухай», холбоо барих.</td></tr>
+      <tr><td><strong>Худалдан авагч</strong><br><span class="muted">auth user</span></td><td>Сагслах, захиалга өгөх, захиалгын төлөв хянах, хаягаа хадгалах.</td><td>Session сагс, checkout form, захиалгын түүх, захиалгын дэлгэрэнгүй, AI санал.</td></tr>
+      <tr><td><strong>Ажилтан</strong><br><span class="muted">is_staff</span></td><td>Бүтээгдэхүүн нэмэх, засах, устгах; нөөц, үнэ, хямдрал удирдах.</td><td>Admin panel + storefront доторх Product CRUD; бусад хэрэглэгчид 403.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 5. Хэрэглэгчийн төрөл ба хэрэгцээ.</div>
+
+  <h3>4.2. Функциональ шаардлага</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:7%">ID</th><th style="width:30%">Шаардлага</th><th>Хэрэгжүүлэлт</th><th style="width:12%">Төлөв</th></tr></thead>
+    <tbody>
+      <tr><td>FR-01</td><td>Ангилал, бүтээгдэхүүнийг DB-ээс харуулах</td><td>Category, Product, select_related, template loop</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-02</td><td>Хайлт, ангилал, үнээр эрэмбэ, хуудаслалт</td><td>ShopListView, Q object, query params, paginate_by=8</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-03</td><td>Бүтээгдэхүүний дэлгэрэнгүй ба AI санал</td><td>ProductDetailView, get_object_or_404, TF-IDF</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-04</td><td>Сагс нэмэх, тоо өөрчлөх, хасах</td><td>Session cart dict, 3 POST route, messages</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-05</td><td>Checkout, захиалга, үлдэгдэл хасах</td><td>CheckoutForm, transaction.atomic, select_for_update</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-06</td><td>Register, login, logout</td><td>RegisterForm, LoginForm, auth views, next redirect</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-07</td><td>Өөрийн захиалгыг л харах</td><td>LoginRequiredMixin, user filter, staff exception</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-08</td><td>Бүтээгдэхүүний CRUD (staff)</td><td>Create/Update/DeleteView, StaffRequiredMixin, ProductForm</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-09</td><td>AI чат, түүх, цэвэрлэх</td><td>assistant view, ChatMessage, session_key, clear POST</td><td><span class="tag ok">Бие</span></td></tr>
+      <tr><td>FR-10</td><td>Custom 404, contact form</td><td>handler404, ContactForm, console email</td><td><span class="tag ok">Бие</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 6. Функциональ шаардлагын матриц.</div>
+
+  <h3>4.3. Функциональ бус шаардлага</h3>
+  <div class="split">
+    <div class="col">
+      <table class="small-table">
+        <thead><tr><th>Шалгуур</th><th>Зорилт</th></tr></thead>
+        <tbody>
+          <tr><td>Гүйцэтгэл</td><td>Каталог 8 карттай нэг хуудас; select_related/prefetch_related; SQLite дээр 200 ms-ээс бага.</td></tr>
+          <tr><td>Найдвартай байдал</td><td>AI эсвэл email унавал сайт 500 буцаахгүй; fallback, logging, message.</td></tr>
+          <tr><td>Аюулгүй байдал</td><td>CSRF, ORM, staff permission, .env, safe next URL, POST-only mutations.</td></tr>
+          <tr><td>Хүртээмж</td><td>alt, aria-label, focus, контраст, гар утасны 44 px touch target.</td></tr>
+          <tr><td>Responsive</td><td>320–1440 px; 375/768/1440-д бүрэн шалгах.</td></tr>
+          <tr><td>Хэл</td><td>Монгол UI, ₮ формат, кирилл фонт.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <div class="callout">
+        <div class="label">Хүлээн авах шалгуур</div>
+        <p><strong>1.</strong> <code>migrate</code> ба <code>loaddata seed</code> алдаагүй.</p>
+        <p><strong>2.</strong> Бүх үндсэн хуудас 200 буцаана; байхгүй slug 404.</p>
+        <p><strong>3.</strong> Зочин checkout-д нэвтрэх хуудас руу шилжинэ.</p>
+        <p><strong>4.</strong> Энгийн хэрэглэгч staff CRUD-д 403 авна.</p>
+        <p><strong>5.</strong> Checkout-ийн дараа захиалга үүсч, нөөц буурна.</p>
+        <p><strong>6.</strong> AI key байхгүй үед чат бүтээгдэхүүнээр хариулна.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.4. Үндсэн юзкейс</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:16%">Юзкейс</th><th style="width:18%">Оролцогч</th><th>Урсгал</th><th style="width:18%">Үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>Бүтээгдэхүүн хайх</td><td>Зочин / хэрэглэгч</td><td>Дэлгүүр → q оруулах → ангилал/эрэмбэ сонгох → үр дүн</td><td>Шүүгдсэн жагсаалт</td></tr>
+      <tr><td>Сагслах</td><td>Зочин / хэрэглэгч</td><td>Карт → quick add эсвэл detail → тоо → сагс</td><td>Session cart + badge</td></tr>
+      <tr><td>Захиалга өгөх</td><td>Нэвтэрсэн хэрэглэгч</td><td>Сагс → checkout → форм → баталгаажуулалт</td><td>Order + OrderItem + stock−</td></tr>
+      <tr><td>Захиалга хянах</td><td>Хэрэглэгч</td><td>Миний захиалга → жагсаалт → detail</td><td>Зөвхөн өөрийн захиалга</td></tr>
+      <tr><td>AI-аас асуух</td><td>Зочин / хэрэглэгч</td><td>AI туслах → асуулт → API/fallback → хариулт</td><td>ChatMessage + санал</td></tr>
+      <tr><td>Бүтээгдэхүүн удирдах</td><td>Ажилтан</td><td>Staff → new/edit/delete → ModelForm → шалгалт</td><td>CRUD + message</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 7. Гол юзкейсүүд.</div>
+
+  <h3>4.5. Архитектур ба өгөгдлийн урсгал</h3>
+  <p>
+    Django-гийн MVT (Model–View–Template) архитектурыг ашигласан. Хүсэлт
+    <code>config/urls.py</code> → <code>store/urls.py</code> → view → model/ORM →
+    template гэсэн дарааллаар явна. AI болон email зэрэг гадаад үйлчилгээ нь
+    view-ээс тусгаарлагдсан helper функцэд байрлаж, алдааг <code>AIError</code>
+    болон logging-оор барьдаг.
+  </p>
+  <div class="flow">
+    <div class="step"><div class="k">01 · Browser</div><b>HTTP request</b><span>URL, query, POST form, CSRF token</span></div>
+    <div class="step"><div class="k">02 · Django URL</div><b>Named route</b><span>config → store; slug/int параметр</span></div>
+    <div class="step"><div class="k">03 · View</div><b>FBV / CBV</b><span>Эрх, шалгалт, business logic</span></div>
+    <div class="step"><div class="k">04 · Model</div><b>ORM / SQLite</b><span>Query, transaction, validation</span></div>
+    <div class="step"><div class="k">05 · Template</div><b>HTML + Bootstrap</b><span>Context, loop, filter, include</span></div>
+  </div>
+  <div class="flow">
+    <div class="step"><div class="k">AI</div><b>ask_assistant()</b><span>API key, prompt, timeout 30s</span></div>
+    <div class="step"><div class="k">Fallback</div><b>catalog answer</b><span>key/network/timeout үед</span></div>
+    <div class="step"><div class="k">Storage</div><b>ChatMessage</b><span>session_key, role, source</span></div>
+    <div class="step"><div class="k">Recommend</div><b>TF-IDF</b><span>cosine similarity + category</span></div>
+  </div>
+
+  <h3>4.6. Өгөгдлийн загвар ба ERD</h3>
+  <p>
+    Системд таван үндсэн модель байна. <strong>Category</strong> нэгээс олон
+    <strong>Product</strong>-той; <strong>Order</strong> нэгээс олон
+    <strong>OrderItem</strong>-той; <strong>Product</strong> нэгээс олон
+    захиалгын мөрөнд орно. <strong>Order</strong> нь хэрэглэгчтэй
+    <code>SET_NULL</code> хамааралтай тул хэрэглэгч устсан ч захиалгын түүх
+    хадгалагдана. <strong>ChatMessage</strong> нь session_key-ээр browser session
+    тус бүрийн чатыг тусгаарлана.
+  </p>
+
+  <figure class="figure mid">
+    <img src="../design/erd.png" alt="EShop системийн ERD">
+    <figcaption><b>Зураг 3.</b> EShop-ийн өгөгдлийн сангийн ERD: Category, Product, Order, OrderItem, ChatMessage болон Django User.</figcaption>
+  </figure>
+
+  <table class="small-table">
+    <thead><tr><th style="width:18%">Модель</th><th>Гол талбарууд</th><th style="width:28%">Дүрэм / индекс</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Category</strong></td><td>name, slug, description, icon, image, sort_order</td><td>name/slug unique; sort_order эрэмбэ; slug автомат</td></tr>
+      <tr><td><strong>Product</strong></td><td>category FK, name, slug, brand, description, price, sale_price, is_sale, stock, image, is_featured</td><td>sale_price &lt; price; stock ≥ 0; slug index; PROTECT</td></tr>
+      <tr><td><strong>Order</strong></td><td>user FK, full_name, email, phone, address, comment, shipping, status, timestamps</td><td>status choice; total/grand_total property</td></tr>
+      <tr><td><strong>OrderItem</strong></td><td>order FK, product FK, quantity, unit_price</td><td>unique(order, product); subtotal property</td></tr>
+      <tr><td><strong>ChatMessage</strong></td><td>session_key, user FK, role, content, source, created_at</td><td>session_key index; role/source choice</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 8. Өгөгдлийн сангийн товч толь.</div>
+
+  <div class="callout">
+    <div class="label">Бизнес дүрэм</div>
+    <p>
+      <strong>1.</strong> Хямдралтай бүтээгдэхүүнд <code>sale_price</code> заавал
+      байх ба үндсэн үнээс бага байна. <strong>2.</strong> Сагсны тоо нөөцөөс
+      хэтрэхгүй. <strong>3.</strong> Checkout үед нөөцийг дахин шалгаж, гүйлгээний
+      дотор хасана. <strong>4.</strong> 100,000₮-өөс дээш захиалгад хүргэлт үнэгүй,
+      доош бол 15,000₮. <strong>5.</strong> Хэрэглэгч зөвхөн өөрийн захиалгыг
+      харна; staff бүгдийг харна. <strong>6.</strong> Захиалгад орсон бүтээгдэхүүнийг
+      устгахыг <code>PROTECT</code> хориглоно.
+    </p>
+  </div>
+
+  <h3>4.7. Хуудасны бүтэц ба sitemap</h3>
+  <p>
+    Сайтын мэдээллийн архитектур нь гүнзгий биш, гурван түвшний байна:
+    үндсэн хуудсууд, каталог/бүтээгдэхүүн, хувийн болон удирдлагын хуудсууд.
+    Хайлтын систем болон хэрэглэгчийн аль алинд нь ойлгомжтой байхын тулд
+    breadcrumb, ижил navbar, footer ашигласан.
+  </p>
+
+  <figure class="figure">
+    <img src="../design/sitemap.png" alt="EShop сайтын sitemap">
+    <figcaption><b>Зураг 4.</b> EShop-ийн sitemap: нээлттэй, хувийн, AI ба удирдлагын хэсгүүд.</figcaption>
+  </figure>
+
+  <h3>4.8. Route-ийн бүтэц</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:30%">URL pattern</th><th style="width:8%">Method</th><th>View</th><th style="width:15%">Эрх</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code></td><td>GET</td><td>home (FBV)</td><td>Нээлттэй</td></tr>
+      <tr><td><code>/shop/</code></td><td>GET</td><td>ShopListView (CBV)</td><td>Нээлттэй</td></tr>
+      <tr><td><code>/shop/&lt;slug:slug&gt;/</code></td><td>GET</td><td>ProductDetailView</td><td>Нээлттэй</td></tr>
+      <tr><td><code>/about/</code>, <code>/contact/</code></td><td>GET/POST</td><td>about, contact</td><td>Нээлттэй</td></tr>
+      <tr><td><code>/assistant/</code>, <code>/assistant/clear/</code></td><td>GET/POST</td><td>assistant, assistant_clear</td><td>Нээлттэй</td></tr>
+      <tr><td><code>/cart/</code>, <code>/cart/add/&lt;int:pk&gt;/</code></td><td>GET/POST</td><td>cart_detail, cart_add</td><td>Session</td></tr>
+      <tr><td><code>/cart/update/&lt;int:pk&gt;/</code>, <code>/cart/remove/&lt;int:pk&gt;/</code></td><td>POST</td><td>cart_update, cart_remove</td><td>Session</td></tr>
+      <tr><td><code>/checkout/</code></td><td>GET/POST</td><td>checkout</td><td><span class="tag">login_required</span></td></tr>
+      <tr><td><code>/orders/</code>, <code>/orders/&lt;int:pk&gt;/</code></td><td>GET</td><td>OrderListView, OrderDetailView</td><td><span class="tag">LoginRequiredMixin</span></td></tr>
+      <tr><td><code>/products/new/</code></td><td>GET/POST</td><td>ProductCreateView</td><td><span class="tag ai">staff</span></td></tr>
+      <tr><td><code>/products/&lt;int:pk&gt;/edit/</code>, <code>/delete/</code></td><td>GET/POST</td><td>Update/DeleteView</td><td><span class="tag ai">staff</span></td></tr>
+      <tr><td><code>/register/</code>, <code>/accounts/login/</code>, <code>/accounts/logout/</code></td><td>GET/POST</td><td>register, Django auth</td><td>Нээлттэй / login</td></tr>
+      <tr><td><code>/admin/</code></td><td>GET/POST</td><td>Django admin</td><td><span class="tag ai">staff</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 9. Үндсэн route-ууд; бүх URL нэрлэсэн бөгөөд template-д <code>{% url %}</code>-ээр дуудагдана.</div>
+
+  <p class="fine">
+    Тайлбар: <code>/shop/&lt;slug:slug&gt;/</code> ба <code>/orders/&lt;int:pk&gt;/</code>
+    нь шаардсан хоёр төрлийн динамик зам юм. Бүтээгдэхүүний slug нь нэрнээс
+    автомат үүсч, давхардвал <code>-2</code>, <code>-3</code> гэж өргөтгөгдөнө.
+  </p>
+</section>
+<!-- ===================== 5. STRUCTURE ===================== -->
+<section class="section" id="s5">
+  <div class="section-head">
+    <span class="num">05 / БҮТЭЦ</span>
+    <h2>Төслийн бүтэц ба технологийн сонголт</h2>
+    <div class="sub">Хавтасны зохион байгуулалт, орчин, тохиргоо, аюулгүй байдал</div>
+  </div>
+
+  <p class="lead">
+    Төслийг нэг app-аар хязгаарлахгүйгээр <code>config/</code> болон
+    <code>store/</code> гэж тусгаарласан. Ингэснээр төслийн тохиргоо, URL,
+    deploy, өгөгдлийн сангийн тохиргоог бизнес логикоос салгаж, ирээдүйд
+    <code>accounts</code>, <code>payments</code> зэрэг нэмэлт app нэмэхэд
+    бэлэн бүтэцтэй болсон.
+  </p>
+
+  <h3>5.1. Технологийн стек</h3>
+  <table>
+    <thead><tr><th style="width:23%">Технологи</th><th style="width:13%">Хувилбар</th><th>Сонгосон шалтгаан</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Python</strong></td><td>3.14.7</td><td>Орчин үеийн, уншихад хялбар, Django-той бүрэн нийцнэ.</td></tr>
+      <tr><td><strong>Django</strong></td><td>6.1.3</td><td>ORM, admin, auth, forms, migrations, template, CSRF бүгд суурилагдсан.</td></tr>
+      <tr><td><strong>SQLite</strong></td><td>3.x</td><td>Локал хөгжүүлэлтэд хурдан, суулгах шаардлагагүй; PostgreSQL руу шилжих боломжтой.</td></tr>
+      <tr><td><strong>Bootstrap</strong></td><td>5.3.3</td><td>Responsive grid, компонент, accessible markup; локал vendor.</td></tr>
+      <tr><td><strong>Bootstrap Icons</strong></td><td>1.11.3</td><td>Каталог, navbar, footer-ийн icon; гадаад CDN-ээс хамааралгүй.</td></tr>
+      <tr><td><strong>Manrope / Inter</strong></td><td>variable</td><td>Кирилл үсэг дэмждэг, орчин үеийн, техникийн брендэд тохирно.</td></tr>
+      <tr><td><strong>Pillow</strong></td><td>13.0.0</td><td>ImageField болон seed бүтээгдэхүүний зургийг үүсгэхэд.</td></tr>
+      <tr><td><strong>requests</strong></td><td>2.34.2</td><td>OpenAI-compatible API-тай HTTP харилцаа, timeout удирдлага.</td></tr>
+      <tr><td><strong>scikit-learn</strong></td><td>1.10.0</td><td>TF-IDF vectorizer ба cosine similarity — content-based санал.</td></tr>
+      <tr><td><strong>python-dotenv</strong></td><td>1.2.4</td><td><code>.env</code>-ээс SECRET_KEY, AI key, DB тохиргоог уншина.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 10. Технологийн стек ба сонголтын үндэслэл.</div>
+
+  <h3>5.2. Хавтасны бүтэц</h3>
+<pre><span class="c">eshop/</span>
+├── <span class="k">config/</span>                  <span class="c"># Төслийн түвшний тохиргоо</span>
+│   ├── settings.py          <span class="c"># .env, DB, static/media, AI, auth</span>
+│   ├── urls.py              <span class="c"># admin, auth, store include, handler404</span>
+│   └── wsgi.py / asgi.py
+├── <span class="k">store/</span>                   <span class="c"># Үндсэн бизнес app</span>
+│   ├── models.py            <span class="c"># Category, Product, Order, OrderItem, ChatMessage</span>
+│   ├── views.py             <span class="c"># FBV + CBV, cart, checkout, AI, staff CRUD</span>
+│   ├── forms.py             <span class="c"># Login, Register, Checkout, Contact, Product</span>
+│   ├── ai.py                <span class="c"># API, fallback, TF-IDF</span>
+│   ├── urls.py              <span class="c"># 20 нэрлэсэн route</span>
+│   ├── admin.py             <span class="c"># 5 модель, inline, thumbnail</span>
+│   ├── context_processors.py
+│   ├── tests.py             <span class="c"># 36 тест</span>
+│   ├── fixtures/seed.json   <span class="c"># 7 ангилал, 15 бүтээгдэхүүн</span>
+│   ├── migrations/
+│   ├── static/store/        <span class="c"># style.css, main.js</span>
+│   └── templates/           <span class="c"># base, partials, store, registration, 404</span>
+├── <span class="k">static/</span>                  <span class="c"># Төслийн нийтлэг static</span>
+├── <span class="k">media/</span>                   <span class="c"># Бүтээгдэхүүний upload зураг</span>
+├── <span class="k">docs/</span>                    <span class="c"># screenshots, report, test output</span>
+├── <span class="k">design/</span>                  <span class="c"># ERD, sitemap, design board</span>
+├── <span class="k">tools/</span>                   <span class="c"># seed, screenshot, asset script</span>
+├── .env / .env.example
+├── requirements.txt
+├── manage.py
+└── README.md</pre>
+
+  <div class="split">
+    <div class="col">
+      <h3>5.3. Тохиргооны тусгаарлалт</h3>
+      <p>
+        <code>settings.py</code> нь бүх нууц утгыг орчны хувьсагчаас уншина.
+        <code>SECRET_KEY</code>, <code>DEBUG</code>, <code>ALLOWED_HOSTS</code>,
+        <code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code>,
+        <code>OPENAI_MODEL</code>, <code>AI_TIMEOUT</code>,
+        <code>POSTGRES_*</code> зэрэг утгыг <code>.env</code>-д хадгална.
+        <code>.env.example</code> нь шаардлагатай түлхүүрүүдийн жишээг л агуулна.
+      </p>
+      <p>
+        Өгөгдлийн сангийн хувьд <code>POSTGRES_DB</code> тохируулсан бол
+        PostgreSQL, эс бөгөөс SQLite ашиглана. Ингэснээр локал демо болон
+        Supabase/PostgreSQL deploy хоёулаа ижил кодоор ажиллана.
+      </p>
+    </div>
+    <div class="col">
+      <h3>5.4. Хөгжүүлэлтийн орчин</h3>
+<pre><span class="c"># 1. Виртуал орчин</span>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+<span class="c"># 2. Тохиргоо</span>
+cp .env.example .env
+<span class="c"># SECRET_KEY, OPENAI_API_KEY-г .env-д бичнэ</span>
+
+<span class="c"># 3. DB ба өгөгдөл</span>
+python manage.py migrate
+python manage.py loaddata seed
+python manage.py createsuperuser
+
+<span class="c"># 4. Ажиллуулах</span>
+python manage.py runserver</pre>
+    </div>
+  </div>
+
+  <h3>5.5. Аюулгүй байдлын шийдлүүд</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:25%">Эрсдэл</th><th>Шийдэл</th><th style="width:22%">Хаана</th></tr></thead>
+    <tbody>
+      <tr><td>SECRET_KEY / AI key алдагдах</td><td><code>.env</code> + <code>.gitignore</code>; key зөвхөн серверт, browser-т хэзээ ч гарахгүй.</td><td>settings.py, .gitignore</td></tr>
+      <tr><td>CSRF халдлага</td><td>Бүх POST form-д <code>{% csrf_token %}</code>; mutation route-ууд <code>@require_POST</code>.</td><td>templates, views.py</td></tr>
+      <tr><td>SQL injection</td><td>Django ORM; түүхий SQL байхгүй.</td><td>models/views</td></tr>
+      <tr><td>Эрх зөрчих</td><td>LoginRequiredMixin, @login_required, StaffRequiredMixin, object-level filter.</td><td>views.py</td></tr>
+      <tr><td>Нээлттэй redirect</td><td><code>url_has_allowed_host_and_scheme()</code> шалгалт.</td><td>cart_add</td></tr>
+      <tr><td>Үлдэгдэл буруу</td><td><code>transaction.atomic()</code>, <code>select_for_update()</code>, дахин шалгалт.</td><td>checkout</td></tr>
+      <tr><td>Зураг хэт том</td><td>ProductForm <code>clean_image()</code> 5 MB хязгаар.</td><td>forms.py</td></tr>
+      <tr><td>Алдааны мэдээлэл алдагдах</td><td>logging + <code>messages.error</code>; DEBUG=False үед custom 404.</td><td>views, settings</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 11. Аюулгүй байдлын үндсэн шийдлүүд.</div>
+
+  <div class="callout">
+    <div class="label">Яагаад SQLite?</div>
+    <p>
+      Хичээлийн демо, локал шалгалт, screenshot бүрт өгөгдлийн сангийн сервер
+      шаардахгүй байх нь давуу. Гэхдээ код нь PostgreSQL-д бэлэн: <code>.env</code>-д
+      <code>POSTGRES_DB</code> зэрэг утгыг өгөхөд ижил migration, query ажиллана.
+      Ирээдүйд production-д PostgreSQL эсвэл Supabase ашиглахад код өөрчлөх
+      шаардлагагүй.
+    </p>
+  </div>
+</section>
+<!-- ===================== 6. IMPLEMENTATION ===================== -->
+<section class="section" id="s6">
+  <div class="section-head">
+    <span class="num">06 / ХЭРЭГЖҮҮЛЭЛТ</span>
+    <h2>Хэрэгжүүлэлт</h2>
+    <div class="sub">Модель, view, template, сагс, захиалга, эрх ба интерфэйс</div>
+  </div>
+
+  <p class="lead">
+    Хэрэгжүүлэлтийг доороос дээш гэсэн дарааллаар барьсан: эхлээд өгөгдлийн
+    загвар ба migration, дараа нь URL/view, дараа нь template, хамгийн сүүлд
+    хэрэглэгчийн урсгал ба AI. Ингэснээр хуудас бүр бодит өгөгдөл дээр
+    ажиллаж, тест бичих боломжтой болсон.
+  </p>
+
+  <h3>6.1. Модель ба өгөгдлийн сан</h3>
+  <p>
+    Таван модель нь <code>store/models.py</code>-д тодорхойлогдсон. Бүх модель
+    монгол verbose name, <code>__str__</code>, Meta ordering-той. Product-ийн
+    <code>clean()</code> нь хямдрын үнийг шалгаж, <code>current_price</code>,
+    <code>discount_percent</code>, <code>saving</code>, <code>in_stock</code>
+    зэрэг property-г template-д шууд ашиглах боломжтой болгосон.
+  </p>
+<pre><span class="k">class</span> <span class="n">Product</span>(models.Model):
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, related_name=<span class="s">"products"</span>
+    )
+    name = models.CharField(max_length=140)
+    slug = models.SlugField(unique=True, blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2)
+    sale_price = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    is_sale = models.BooleanField(default=False)
+    stock = models.PositiveIntegerField(default=0)
+
+    <span class="k">def</span> <span class="n">clean</span>(self):
+        <span class="k">if</span> self.is_sale <span class="k">and</span> self.sale_price <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">raise</span> ValidationError({<span class="s">"sale_price"</span>: <span class="s">"Хямдрын үнэ заавал байна."</span>})
+        <span class="k">if</span> self.sale_price <span class="k">and</span> self.sale_price &gt;= self.price:
+            <span class="k">raise</span> ValidationError({<span class="s">"sale_price"</span>: <span class="s">"Үндсэн үнээс бага байна."</span>})
+
+    <span class="k">@property</span>
+    <span class="k">def</span> <span class="n">current_price</span>(self):
+        <span class="k">if</span> self.is_sale <span class="k">and</span> self.sale_price:
+            <span class="k">return</span> self.sale_price
+        <span class="k">return</span> self.price
+
+    <span class="k">def</span> <span class="n">get_absolute_url</span>(self):
+        <span class="k">return</span> reverse(<span class="s">"store:product_detail"</span>, args=[self.slug])</pre>
+
+  <div class="split">
+    <div class="col">
+      <p>
+        Slug давхардахаас хамгаалахын тулд <code>save()</code> дотор суурь slug-аас
+        эхлээд <code>-2</code>, <code>-3</code> гэж шалгаж, давтагдашгүй утга
+        үүсгэдэг. Category мөн ижил аргатай. Product-ийн <code>category</code>
+        талбар <code>PROTECT</code> тул ангилал устгахад бүтээгдэхүүн эвдрэхгүй;
+        OrderItem-ийн <code>product</code> мөн <code>PROTECT</code> тул
+        захиалгын түүх хамгаалагдана.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout success">
+        <div class="label">Migration</div>
+        <p><code>0001_initial.py</code> — 5 модель</p>
+        <p><code>0002_order_shipping.py</code> — хүргэлтийн төлбөр</p>
+        <p><code>0003_alter_category_options_category_sort_order.py</code> — ангилалын эрэмбэ</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>6.2. Admin удирдлага</h3>
+  <p>
+    Бүх таван модель admin-д бүртгэгдсэн. Product admin нь thumbnail, үнэ,
+    хямдрал, нөөцийг нэг хүснэгтэд харуулж, <code>list_editable</code>-аар
+    шууд засах боломж өгнө. Order admin нь OrderItem inline, статус, огнооны
+    шүүлт, нийт дүнтэй. ChatMessage admin нь AI хариултын эх сурвалж
+    (<code>api</code>/<code>fallback</code>) болон session-ыг харах боломжтой.
+  </p>
+  <div class="figure">
+    <img src="screens/admin-products-1440.png" alt="Django admin бүтээгдэхүүний жагсаалт">
+    <figcaption><b>Зураг 5.</b> Django admin дахь бүтээгдэхүүний жагсаалт: thumbnail, ангилал, үнэ, нөөц, шүүлт.</figcaption>
+  </div>
+
+  <h3>6.3. URL ба view</h3>
+  <p>
+    Бүх route нь <code>store/urls.py</code>-д <code>app_name = "store"</code>-той
+    тул <code>{% url 'store:product_detail' product.slug %}</code> гэж дуудагдана.
+    Хоёр төрлийн динамик зам ашигласан: бүтээгдэхүүнд <code>&lt;slug:slug&gt;</code>,
+    захиалга болон CRUD-д <code>&lt;int:pk&gt;</code>. Байхгүй объектод
+    <code>get_object_or_404</code> автоматаар 404 буцаана.
+  </p>
+  <table class="small-table">
+    <thead><tr><th style="width:22%">Хэсэг</th><th style="width:10%">Төрөл</th><th>Хийх үйлдэл</th><th style="width:20%">Онцлог</th></tr></thead>
+    <tbody>
+      <tr><td>home / about / contact</td><td>FBV</td><td>Контент, статистик, contact form</td><td>Context processor</td></tr>
+      <tr><td>ShopListView</td><td>CBV</td><td>Хайлт, шүүлт, эрэмбэ, pagination</td><td><code>get_queryset()</code></td></tr>
+      <tr><td>ProductDetailView</td><td>CBV</td><td>Дэлгэрэнгүй + AI санал</td><td><code>get_context_data()</code></td></tr>
+      <tr><td>cart_*</td><td>FBV</td><td>Сагсны CRUD</td><td><code>@require_POST</code></td></tr>
+      <tr><td>checkout</td><td>FBV</td><td>Захиалга үүсгэх</td><td><code>@login_required</code>, transaction</td></tr>
+      <tr><td>OrderListView / Detail</td><td>CBV</td><td>Захиалгын түүх</td><td><code>LoginRequiredMixin</code></td></tr>
+      <tr><td>Product CRUD</td><td>CBV</td><td>Create, Update, Delete</td><td><code>StaffRequiredMixin</code></td></tr>
+      <tr><td>assistant</td><td>FBV</td><td>AI чат, түүх</td><td>Try/except, fallback</td></tr>
+      <tr><td>register</td><td>FBV</td><td>Бүртгэл ба автомат нэвтрэлт</td><td>UserCreationForm</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 12. View-үүдийн товч зураглал. Нийт 11 FBV endpoint ба 7 CBV.</div>
+
+  <h3>6.4. Хайлт, шүүлт, эрэмбэ</h3>
+  <p>
+    <code>ShopListView.get_queryset()</code> нь <code>q</code>,
+    <code>category</code>, <code>sort</code> гэсэн гурван query параметрийг
+    уншина. Хайлт нь нэр, брэнд, тайлбар, ангилалын нэрээр <code>icontains</code>
+    хийгдэнэ. Ангилал хоосон бол бүх бүтээгдэхүүн; <code>price_asc</code>,
+    <code>price_desc</code>, <code>sale</code>, <code>new</code> гэсэн 4
+    эрэмбэтэй. Хуудаслалт 8 карттай.
+  </p>
+<pre>queryset = Product.objects.select_related(<span class="s">"category"</span>)
+<span class="k">if</span> query:
+    queryset = queryset.filter(
+        Q(name__icontains=query)
+        | Q(brand__icontains=query)
+        | Q(description__icontains=query)
+        | Q(category__name__icontains=query)
+    )
+<span class="k">if</span> category:
+    queryset = queryset.filter(category__slug=category)
+<span class="k">if</span> sort == <span class="s">"price_asc"</span>:
+    queryset = queryset.order_by(<span class="s">"price"</span>, <span class="s">"name"</span>)
+<span class="k">elif</span> sort == <span class="s">"sale"</span>:
+    queryset = queryset.filter(is_sale=<span class="k">True</span>).order_by(<span class="s">"-created_at"</span>)</pre>
+
+  <figure class="figure shot-shadow">
+    <img src="screens/shop-fold-1440.png" alt="EShop дэлгүүр хуудас">
+    <figcaption><b>Зураг 6.</b> Дэлгүүр хуудас: зүүн талд хайлт ба ангилал, баруун талд 4 баганат каталог, үнэ, хямдрал, quick add.</figcaption>
+  </figure>
+
+  <h3>6.5. Template ба өгөгдлийн урсгал</h3>
+  <p>
+    <code>base.html</code> нь navbar, message, content, footer-ийг агуулж, бүх
+    хуудас түүнийг <code>extends</code> хийнэ. Navbar, footer нь
+    <code>include</code>-ээр тусгаарлагдсан. Product card нь дахин
+    ашиглагдах <code>_product_card.html</code> partial. Template-д
+    <code>date</code>, <code>truncatewords</code>, <code>default</code>,
+    <code>humanize</code> зэрэг filter ашигласан.
+  </p>
+<pre>{% extends <span class="s">"base.html"</span> %}
+{% load static humanize %}
+
+{% block content %}
+  {% for product in products %}
+    {% include <span class="s">"store/_product_card.html"</span> with product=product %}
+  {% empty %}
+    <p>Хайлтад тохирох бүтээгдэхүүн олдсонгүй.</p>
+  {% endfor %}
+
+  <p>{{ product.description|truncatewords:25 }}</p>
+  <p>{{ order.created_at|date:<span class="s">"Y.m.d H:i"</span> }}</p>
+  <span class="tag">{{ product.category.icon|default:<span class="s">"bi-grid"</span> }}</span>
+{% endblock %}</pre>
+
+  <div class="split">
+    <div class="col">
+      <p>
+        <code>base.html</code> дотор <code>{% load static %}</code> хийж,
+        Bootstrap, icon, CSS, JS бүгдийг локал файлаас ачаална. Ингэснээр
+        интернэтгүй демо, шалгалтын үеэр ч дизайн эвдрэхгүй. Зургууд
+        <code>loading="lazy"</code>, hero зураг <code>fetchpriority="high"</code>
+        тохиргоотой.
+      </p>
+    </div>
+    <div class="col">
+      <p>
+        Messages нь <code>base.html</code>-д нэг удаа 렌дэрлэгдэж, бүх хуудсанд
+        <code>alert</code> хэлбэрээр гарна. AI чат, сагс, CRUD, contact бүгд
+        ижил message системийг ашиглана. 404 хуудас нь тусдаа боловч navbar,
+        footer-оо хадгалдаг.
+      </p>
+    </div>
+  </div>
+
+  <h3>6.6. Сагс ба checkout</h3>
+  <p>
+    Сагсыг өгөгдлийн санд биш, <code>request.session["cart"]</code> дотор
+    <code>{"product_id": quantity}</code> хэлбэрээр хадгална. Энэ нь зочны
+    хувьд ч сагслах боломж өгөх, DB-г хөнгөн байлгах шийдэл. Сагсны badge нь
+    context processor-оор бүх хуудсанд автоматаар гарна.
+  </p>
+<pre><span class="c"># session cart</span>
+cart = request.session.get(<span class="s">"cart"</span>, {})
+cart[str(product.pk)] = min(current + quantity, product.stock)
+request.session[<span class="s">"cart"</span>] = cart
+request.session.modified = <span class="k">True</span>
+
+<span class="c"># checkout transaction</span>
+<span class="k">with</span> transaction.atomic():
+    order = form.save(commit=<span class="k">False</span>)
+    order.user = request.user
+    order.shipping = shipping
+    order.save()
+    <span class="k">for</span> item <span class="k">in</span> items:
+        product = Product.objects.select_for_update().get(pk=item[<span class="s">"product"</span>].pk)
+        <span class="k">if</span> item[<span class="s">"quantity"</span>] &gt; product.stock:
+            <span class="k">raise</span> StockError(<span class="s">"Үлдэгдэл хүрэлцэхгүй."</span>)
+        OrderItem.objects.create(
+            order=order, product=product,
+            quantity=item[<span class="s">"quantity"</span>], unit_price=product.current_price
+        )
+        product.stock -= item[<span class="s">"quantity"</span>]
+        product.save(update_fields=[<span class="s">"stock"</span>, <span class="s">"updated_at"</span>])</pre>
+
+  <div class="callout">
+    <div class="label">Checkout-ийн хамгаалалт</div>
+    <p>
+      Сагс хоосон бол shop руу буцаана. Зочин бол <code>@login_required</code>
+      нэвтрэх хуудас руу шилжүүлнэ. Форм алдаатай бол өгөгдөл хадгалахгүй.
+      Нөөц хүрэлцэхгүй бол <code>StockError</code> шидэж, бүх гүйлгээ буцаана.
+      Амжилттай бол сагс хоосорч, захиалгын detail руу шилжинэ. Энэ нь
+      «захиалга үүссэн ч нөөц хасагдаагүй» төлөвөөс сэргийлнэ.
+    </p>
+  </div>
+
+  <div class="split">
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/cart-1440.png" alt="Сагсны хуудас">
+        <figcaption><b>Зураг 7.</b> Сагс: тоо өөрчлөх, хасах, үнэ, хүргэлтийн босго.</figcaption>
+      </figure>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/checkout-1440.png" alt="Checkout хуудас">
+        <figcaption><b>Зураг 8.</b> Checkout: хаяг, утас, имэйл, захиалгын дүн.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.7. Бүтээгдэхүүний CRUD ба эрх</h3>
+  <p>
+    <code>StaffRequiredMixin</code> нь <code>LoginRequiredMixin</code> ба
+    <code>UserPassesTestMixin</code>-ийг хослуулсан. Нэвтрээгүй хэрэглэгчийг
+    login руу, нэвтэрсэн ч staff биш хэрэглэгчийг 403 руу шилжүүлнэ. Энэ
+    ялгаа нь өмнө нь бүх хэрэглэгчийг 403 болгодог алдаанаас засварласан
+    чухал шийдэл.
+  </p>
+<pre><span class="k">class</span> <span class="n">StaffRequiredMixin</span>(LoginRequiredMixin, UserPassesTestMixin):
+    raise_exception = <span class="k">False</span>
+
+    <span class="k">def</span> <span class="n">test_func</span>(self):
+        <span class="k">return</span> self.request.user.is_authenticated <span class="k">and</span> self.request.user.is_staff
+
+    <span class="k">def</span> <span class="n">handle_no_permission</span>(self):
+        <span class="k">if</span> self.request.user.is_authenticated:
+            <span class="k">raise</span> PermissionDenied(<span class="s">"Зөвхөн ажилтан удирдах эрхтэй."</span>)
+        <span class="k">return</span> super().handle_no_permission()</pre>
+
+  <figure class="figure">
+    <img src="screens/product-form-1440.png" alt="Бүтээгдэхүүн засах форм">
+    <figcaption><b>Зураг 9.</b> Бүтээгдэхүүний ModelForm: ангилал, нэр, брэнд, үнэ, хямдрал, нөөц, зураг. Сервер талд sale_price болон 5 MB хязгаар шалгана.</figcaption>
+  </figure>
+
+  <h3>6.8. Бүртгэл, нэвтрэлт ба messages</h3>
+  <p>
+    <code>RegisterForm</code> нь <code>UserCreationForm</code>-оос өвлөж, нэр,
+    овог, имэйл нэмсэн; имэйл давхардал болон нууц үгийн хүчинтэй байдлыг
+    шалгана. Амжилттай бүртгэлийн дараа хэрэглэгчийг автоматаар нэвтрүүлж,
+    нүүр хуудас руу шилжүүлнэ. Login form нь Bootstrap класс, placeholder,
+    монгол шошготой.
+  </p>
+  <div class="split">
+    <div class="col">
+      <ul class="tight">
+        <li><code>@login_required</code> — checkout</li>
+        <li><code>LoginRequiredMixin</code> — orders, order detail</li>
+        <li><code>StaffRequiredMixin</code> — product CRUD</li>
+        <li>Object-level шалгалт — хэрэглэгч зөвхөн өөрийн захиалга</li>
+        <li>CSRF бүх POST form-д</li>
+        <li>Messages: success, info, warning, error</li>
+      </ul>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/login-1440.png" alt="Нэвтрэх хуудас">
+        <figcaption><b>Зураг 10.</b> Нэвтрэх хуудас — монгол шошго, Bootstrap focus, next redirect.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.9. Захиалга ба 404</h3>
+  <p>
+    <code>OrderListView</code> нь зөвхөн <code>request.user</code>-ийн
+    захиалгыг буцаана. <code>OrderDetailView</code> нь staff бол бүгдийг,
+    эс бөгөөс зөвхөн өөрийн захиалгыг нээх боломжтой. Захиалга бүр
+    <code>ES-00001</code> хэлбэрийн дугаар, статус, нийт дүн, мөрүүдтэй.
+  </p>
+  <div class="split">
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/orders-1440.png" alt="Миний захиалга хуудас">
+        <figcaption><b>Зураг 11.</b> Миний захиалга: статус, огноо, дүн, detail руу холбоос.</figcaption>
+      </figure>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/404-1440.png" alt="Custom 404 хуудас">
+        <figcaption><b>Зураг 12.</b> Custom 404 — брэндийн хэл, санал болгох холбоос, буцах товч.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.10. Гадаад үйлчилгээний алдааны хамгаалалт</h3>
+  <p>
+    Contact form-ийн имэйл илгээлт <code>try/except</code> дотор байна. Имэйл
+    backend унавал хэрэглэгчид «Мессежийг илгээж чадсангүй» гэсэн алдаа
+    харуулж, 500 алдаа үүсгэхгүй. AI модуль ижил зарчмаар ажиллана:
+    <code>AIError</code>, <code>requests.Timeout</code>,
+    <code>RequestException</code>, буруу JSON бүгд fallback-аар солигдоно.
+    Энэ нь «AI-гүй бол сайт унана» гэсэн эрсдэлийг арилгана.
+  </p>
+  <div class="callout success">
+    <div class="label">Хэрэгжүүлэлтийн дүн</div>
+    <p>
+      Бүх үндсэн урсгал ажиллаж, 36 тестээр баталгаажсан. Сагс, checkout,
+      CRUD, auth, search, AI fallback, 404 бүгд бодит өгөгдөл дээр шалгагдсан.
+      Дизайн ба функциональ шаардлага хоёулаа хангагдсан.
+    </p>
+  </div>
+</section>
+<!-- ===================== 7. AI ===================== -->
+<section class="section" id="s7">
+  <div class="section-head">
+    <span class="num">07 / ХИЙМЭЛ ОЮУН</span>
+    <h2>Хиймэл оюуны модуль</h2>
+    <div class="sub">AI туслах, prompt, fallback, TF-IDF санал ба өгөгдлийн хязгаар</div>
+  </div>
+
+  <p class="lead">
+    AI модуль нь хоёр бие даасан хэсгээс бүрдэнэ: <strong>(1)</strong> каталогт
+    тулгуурлан асуултад хариулдаг худалдан авалтын туслах, <strong>(2)</strong>
+    бүтээгдэхүүний төстэй байдлыг тооцож санал болгодог TF-IDF систем. Хоёулаа
+    view-ээс дуудагдаж, алдаа гарвал хуудсыг унагахгүйгээр ажиллана.
+  </p>
+
+  <h3>7.1. AI туслахын архитектур</h3>
+  <div class="flow">
+    <div class="step"><div class="k">01</div><b>Хэрэглэгчийн асуулт</b><span>≤ 500 тэмдэгт, POST + CSRF</span></div>
+    <div class="step"><div class="k">02</div><b>assistant view</b><span>session_key, сүүлийн 6 мессеж</span></div>
+    <div class="step"><div class="k">03</div><b>ask_assistant()</b><span>system prompt + каталог</span></div>
+    <div class="step"><div class="k">04</div><b>API / fallback</b><span>OpenAI-compatible эсвэл каталог</span></div>
+    <div class="step"><div class="k">05</div><b>ChatMessage</b><span>user + assistant, source</span></div>
+  </div>
+
+  <p>
+    Хэрэглэгч <code>/assistant/</code> хуудсанд асуулт бичихэд view нь эхлээд
+    тухайн session-ы түүхийг уншина. Дараа нь хэрэглэгчийн мессежийг
+    <code>ChatMessage</code>-д хадгалж, <code>ask_assistant()</code>-аар
+    хариулт авна. Хариулт амжилттай бол <code>source="api"</code>, fallback
+    бол <code>source="fallback"</code> гэж хадгална. Дараа нь 303 redirect
+    хийснээр browser дахин POST хийхээс сэргийлнэ.
+  </p>
+
+  <h3>7.2. System prompt ба grounding</h3>
+  <p>
+    Моделийн «зохиож хариулах» эрсдэлийг багасгахын тулд системийн зааварт
+    зөвхөн монгол хэл, зөвхөн каталог, зөвхөн 1–3 бүтээгдэхүүн гэсэн хатуу
+    хязгаар тавьсан. Каталогийн 20 бүтээгдэхүүний нэр, ангилал, брэнд, үнэ,
+    нөөц, тайлбарыг <code>catalog_context()</code>-оор текст болгон өгнө.
+  </p>
+  <div class="prompt">
+    <b>Системийн заавар (товчлон):</b><br>
+    «Та бол EShop онлайн дэлгүүрийн AI худалдан авалтын туслах. Зөвхөн монгол
+    хэлээр, товч бөгөөд найрсаг хариул. Дараах каталогийн мэдээллийг ашигла,
+    каталогт байхгүй бүтээгдэхүүн зохиож болохгүй. Хэрэглэгчид тохирох 1–3
+    бүтээгдэхүүнийг нэр, үнэ, холбоосын хамт санал болго. Хүргэлт, баталгаа,
+    төлбөрийн талаар дэлгүүрийн нөхцөлөөс гадуур мэдээлэл зохиож болохгүй.»
+  </div>
+
+  <div class="split">
+    <div class="col">
+      <h4>Дэлгүүрийн бодит нөхцөл</h4>
+      <ul class="tight">
+        <li>Улаанбаатарт 24 цагийн дотор хүргэнэ.</li>
+        <li>100,000₮-өөс дээш захиалгад хүргэлт үнэгүй.</li>
+        <li>Бүх бүтээгдэхүүн 12 сарын баталгаатай.</li>
+        <li>Хүргэлтийн үед эсвэл банкны шилжүүлгээр төлнө.</li>
+        <li>14 хоногийн дотор буцаах боломжтой.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Context-ийн бүтэц</h4>
+      <ul class="tight">
+        <li>Сүүлийн 6 мессежийн түүх (тус бүр 1000 тэмдэгт хүртэл).</li>
+        <li>20 бүтээгдэхүүний компакт каталог.</li>
+        <li><code>temperature=0.4</code>, <code>max_tokens=600</code>.</li>
+        <li><code>timeout=30</code> секунд.</li>
+        <li>API key зөвхөн сервер талд.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7.3. API дуудлагын код</h3>
+  <p>
+    API нь OpenAI-тай нийцэх <code>/chat/completions</code> endpoint руу
+    <code>requests.post()</code> хийнэ. Ингэснээр OpenAI, Gemini-ийн
+    OpenAI-compatible endpoint, локал proxy зэрэгт ижил код ажиллана.
+    Хариултын бүтэц буруу, хоосон, timeout, сүлжээний алдаа бүгд
+    <code>AIError</code> болж хувирна.
+  </p>
+<pre>response = requests.post(
+    f<span class="s">"{settings.AI_BASE_URL}/chat/completions"</span>,
+    headers={<span class="s">"Authorization"</span>: f<span class="s">"Bearer {api_key}"</span>},
+    json={
+        <span class="s">"model"</span>: settings.AI_MODEL,
+        <span class="s">"messages"</span>: messages,
+        <span class="s">"temperature"</span>: 0.4,
+        <span class="s">"max_tokens"</span>: 600,
+    },
+    timeout=settings.AI_TIMEOUT,
+)
+response.raise_for_status()
+content = response.json()[<span class="s">"choices"</span>][0][<span class="s">"message"</span>][<span class="s">"content"</span>].strip()
+<span class="k">if</span> <span class="k">not</span> content:
+    <span class="k">raise</span> AIError(<span class="s">"AI хоосон хариулт буцаалаа."</span>)</pre>
+
+  <h3>7.4. Алдааны үед ажиллах fallback</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:27%">Нөхцөл</th><th>Системийн зан төлөв</th><th style="width:20%">Хэрэглэгчид</th></tr></thead>
+    <tbody>
+      <tr><td>API key байхгүй</td><td>Детерминистик каталог хариулт; source=fallback.</td><td>«Демо горим» гэсэн шошго</td></tr>
+      <tr><td>Timeout (30 сек)</td><td><code>AIError</code> → fallback, log warning.</td><td>Хариулт хэвийн үргэлжилнэ</td></tr>
+      <tr><td>401 / 429 / 5xx</td><td><code>HTTPError</code> → <code>RequestException</code> → fallback.</td><td>Сагс, хуудас унахгүй</td></tr>
+      <tr><td>JSON бүтэц буруу</td><td><code>KeyError/IndexError/TypeError</code> → fallback.</td><td>Алдааны оронд каталог</td></tr>
+      <tr><td>Хоосон хариулт</td><td>AIError → fallback.</td><td>Бүтээгдэхүүний санал</td></tr>
+      <tr><td>Сүлжээ тасрах</td><td><code>RequestException</code> → fallback.</td><td>Чат ажиллана</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 13. AI алдааны матриц ба хэрэглэгчид үзүүлэх нөлөө.</div>
+
+  <div class="callout">
+    <div class="label">Fallback-ийн логик</div>
+    <p>
+      <code>fallback_answer()</code> нь эхлээд мэндчилгээ, хүргэлт, баталгаа,
+      төлбөр, буцаалт, холбоо барих гэсэн зорилтот асуултуудыг танина. Дараа нь
+      «утас», «компьютер», «чихэвч», «цаг», «тоглоом», «камер», «дагалдах
+      хэрэгсэл» гэсэн түлхүүр үгээр ангилал тодорхойлж, тохирох 3 бүтээгдэхүүнийг
+      нэр, үнэ, холбоосын хамт жагсаана. Хэрэв юу ч тохирохгүй бол хэрэглэгчийг
+      ангилал эсвэл ажилтны утас руу чиглүүлнэ.
+    </p>
+  </div>
+
+  <figure class="figure shot-shadow">
+    <img src="screens/assistant-1440.png" alt="EShop AI туслахын дэлгэц">
+    <figcaption><b>Зураг 13.</b> AI туслах: «Чихэвч авахыг бодож байна» гэсэн асуултад каталогт тулгуурлан 3 бүтээгдэхүүн санал болгож, эх сурвалжийг «каталогийн демо» гэж харуулсан.</figcaption>
+  </figure>
+
+  <h3>7.5. TF-IDF санал болголт</h3>
+  <p>
+    Бүтээгдэхүүний detail хуудсанд «Танд өөр санал» хэсэг байна.
+    <code>similar_products()</code> нь тухайн бүтээгдэхүүн болон бусад
+    бүтээгдэхүүний нэр, брэнд, ангилал, тайлбарыг нэг баримт болгон
+    TF-IDF vector болгоод, cosine similarity-ээр хамгийн ойрын 3-ыг сонгоно.
+    Хэрэв scikit-learn ажиллахгүй эсвэл бүх үг танигдахгүй бол ижил
+    ангиллын бүтээгдэхүүнээр нөхнө.
+  </p>
+<pre><span class="k">from</span> sklearn.feature_extraction.text <span class="k">import</span> TfidfVectorizer
+<span class="k">from</span> sklearn.metrics.pairwise <span class="k">import</span> cosine_similarity
+
+documents = [document(product), *[document(item) <span class="k">for</span> item <span class="k">in</span> others]]
+matrix = TfidfVectorizer().fit_transform(documents)
+scores = cosine_similarity(matrix[0:1], matrix[1:]).flatten()
+<span class="c"># score-оор буурах дарааллаар эрэмбэлж, эхний 3-ыг сонгоно</span></pre>
+
+  <div class="split">
+    <div class="col">
+      <h4>Яагаад TF-IDF?</h4>
+      <p>
+        Жижиг каталогт (15 бүтээгдэхүүн) transformer embedding ашиглах нь
+        илүүдэлтэй. TF-IDF нь хөнгөн, тайлбарлахад хялбар, API key шаардахгүй,
+        офлайн ажилладаг. Ижил ангилал, брэнд, тайлбарын үг давхцвал өндөр
+        оноо өгдөг тул техникийн бүтээгдэхүүнд сайн тохирдог.
+      </p>
+    </div>
+    <div class="col">
+      <h4>Хязгаарлалт</h4>
+      <p>
+        TF-IDF нь утга санааг ойлгодоггүй, зөвхөн үгийн давтамж ба
+        давхцлаар тооцдог. Тиймээс «хямд» эсвэл «шилдэг» гэх мэт хэрэглэгчийн
+        сэтгэл зүйн хүчин зүйлийг ойлгохгүй. Ирээдүйд sentence embeddings
+        эсвэл hybrid recommender болгох боломжтой.
+      </p>
+    </div>
+  </div>
+
+  <h3>7.6. Чатын түүх ба нууцлал</h3>
+  <p>
+    Чатны түүх <code>ChatMessage</code> модельд <code>session_key</code>-ээр
+    хадгалагдана. Хэрэглэгч нэвтэрсэн бол <code>user</code> мөн холбогдоно.
+    Хуудас дээр сүүлийн 50 мессежийг харуулж, «Түүх цэвэрлэх» товчоор тухайн
+    session-ы бүх мессежийг устгана. Session key нь browser session-той
+    холбоотой тул өөр хэрэглэгч нэг session-ы түүхийг харахгүй.
+  </p>
+  <div class="callout">
+    <div class="label">AI ашиглалтын ил тод байдал</div>
+    <p>
+      Хариулт бүрийн доор <code>AI API</code> эсвэл <code>каталогийн демо</code>
+      гэсэн эх сурвалжийг харуулна. API key, prompt, каталогийн бүтэн текст
+      browser руу явахгүй. Гадаад API руу зөвхөн хэрэглэгчийн асуулт, сүүлийн
+      6 мессеж, каталогийн товч мэдээлэл явна. Энэ нь AI-ийн хариултыг
+      «бодит каталогт тулгуурласан» байлгах гол механизм.
+    </p>
+  </div>
+
+  <h3>7.7. AI-ийн хязгаар ба ирээдүйн сайжруулалт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:28%">Хязгаар</th><th>Одоогийн шийдэл</th><th style="width:28%">Дараагийн алхам</th></tr></thead>
+    <tbody>
+      <tr><td>Каталогийн 20 бүтээгдэхүүн</td><td><code>catalog_context(limit=20)</code></td><td>Ангилалаар dynamically сонгох, RAG</td></tr>
+      <tr><td>Монгол хэлний чанар</td><td>System prompt + богино хариулт</td><td>Монгол corpus-оор fine-tune</td></tr>
+      <tr><td>Үнэ/нөөц хуучирах</td><td>API дуудах үед DB-ээс шинээр уншина</td><td>Cache + real-time stock API</td></tr>
+      <tr><td>Хуурамч санал</td><td>Каталогт байхгүй бүтээгдэхүүнийг хориглосон</td><td>Tool calling: шууд DB query</td></tr>
+      <tr><td>Захиалга өгөх</td><td>Зөвхөн зөвлөгөө; checkout тусдаа</td><td>AI-аас сагслах tool (эрхтэй)</td></tr>
+      <tr><td>Хэлний илрүүлэлт</td><td>Монгол түлхүүр үгээр fallback</td><td>Language detection + i18n</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 14. AI модулийн хязгаар ба сайжруулалтын чиглэл.</div>
+
+  <div class="quote">
+    AI нь худалдан авагчийг орлохгүй — шийдвэр гаргахад нь туслах, каталогийг
+    ойлгомжтой болгох давхарга юм.
+    <small>AI модулийн дизайны зарчим.</small>
+  </div>
+</section>
+<!-- ===================== 8. TESTING ===================== -->
+<section class="section" id="s8">
+  <div class="section-head">
+    <span class="num">08 / ТУРШИЛТ</span>
+    <h2>Туршилт ба үр дүн</h2>
+    <div class="sub">Автомат тест, гараар шалгалт, responsive ба AI горим</div>
+  </div>
+
+  <p class="lead">
+    Туршилтыг гурван түвшинд явуулсан: <strong>автомат Django тест</strong>
+    (модель, view, форм, эрх, AI), <strong>гараар click-through</strong>
+    (бодит browser дээр бүх урсгал), <strong>responsive visual</strong>
+    (375, 768, 1440 px дээр screenshot ба scroll шалгалт). Нийт 36 автомат
+    тест бүгд амжилттай болсон.
+  </p>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="n">36</div><div class="l">автомат тест<br>36 / 36 OK</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">алдаа<br>Django check</div></div>
+    <div class="metric"><div class="n">3</div><div class="l">breakpoint<br>375 / 768 / 1440</div></div>
+    <div class="metric"><div class="n">25+</div><div class="l">screenshot<br>бүх үндсэн хуудас</div></div>
+  </div>
+
+  <h3>8.1. Автомат тестийн бүлэг</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:23%">Тестийн бүлэг</th><th style="width:8%">Тоо</th><th>Шалгасан зүйл</th><th style="width:12%">Үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>Model</td><td class="center">5</td><td>slug давхардал, хямдрал, үнийн validation, захиалгын нийт дүн, category URL.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Public views</td><td class="center">7</td><td>Нүүр, дэлгүүр, хайлт, ангилал, эрэмбэ, detail, custom 404.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Cart</td><td class="center">5</td><td>Нэмэх, нөөцөөс хэтрэхгүй, дууссан бараа, update/remove, нийт дүн.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Checkout</td><td class="center">4</td><td>Login шаардлага, захиалга + нөөц, утасны validation, хоосон сагс.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Orders</td><td class="center">2</td><td>Зөвхөн өөрийн захиалга, бусдын detail-д 404.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Auth</td><td class="center">2</td><td>Бүртгэл + автомат login, custom LoginForm.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>AI</td><td class="center">4</td><td>Fallback хадгалалт, хоосон мессеж, түүх цэвэрлэх, хүргэлтийн хариулт.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Staff CRUD</td><td class="center">5</td><td>Anonymous redirect, non-staff 403, staff CRUD, sale validation, PROTECT.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Contact</td><td class="center">2</td><td>Имэйл илгээх, богино мессеж татгалзах.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td><strong>Нийт</strong></td><td class="center"><strong>36</strong></td><td><strong>Django TestCase, in-memory SQLite.</strong></td><td><span class="tag ok">36/36</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 15. Автомат тестийн бүлэг ба үр дүн.</div>
+
+  <figure class="figure mid">
+    <img src="screens/test-run.png" alt="Django тестийн гаралт">
+    <figcaption><b>Зураг 14.</b> <code>.venv/bin/python manage.py test -v 2</code> — 36 тест 6.26 секундэд амжилттай, Django check 0 алдаа.</figcaption>
+  </figure>
+
+  <h3>8.2. Гараар хийсэн шалгалт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:6%">#</th><th style="width:28%">Сценар</th><th>Алхам</th><th style="width:17%">Хүлээгдэх үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Нүүр хуудас</td><td>Hero, онцлох 8, ангилал 7, AI блок ачаалагдах</td><td>Бүх зураг, үнэ зөв</td></tr>
+      <tr><td>02</td><td>Хайлт</td><td>«Samsung» → 2+ үр дүн; «утас» → ангилал</td><td>Холбогдох бүтээгдэхүүн</td></tr>
+      <tr><td>03</td><td>Шүүлт</td><td>Ангилал «Компьютер» + үнэ өсөх</td><td>Зөв эрэмбэ</td></tr>
+      <tr><td>04</td><td>Detail</td><td>Бүтээгдэхүүн нээх, тоо сонгож сагслах</td><td>Сагс + badge</td></tr>
+      <tr><td>05</td><td>Сагс</td><td>Тоо 2→3, нэг мөр хасах</td><td>Нийт дүн шинэчлэгдэх</td></tr>
+      <tr><td>06</td><td>Checkout</td><td>Зочин → login; demo → форм бөглөх</td><td>Захиалга ES-0000x</td></tr>
+      <tr><td>07</td><td>Нөөц</td><td>Checkout-ийн дараа product stock</td><td>Тоогоор буурсан</td></tr>
+      <tr><td>08</td><td>Захиалга</td><td>demo → Миний захиалга → detail</td><td>Зөвхөн өөрийн</td></tr>
+      <tr><td>09</td><td>AI чат</td><td>«Хямд утас санал болго»</td><td>Каталог хариулт + save</td></tr>
+      <tr><td>10</td><td>AI түүх</td><td>«Түүх цэвэрлэх»</td><td>Бүх мессеж устсан</td></tr>
+      <tr><td>11</td><td>Staff CRUD</td><td>admin → new/edit/delete</td><td>Амжилт + message</td></tr>
+      <tr><td>12</td><td>404</td><td>DEBUG=False, байхгүй URL</td><td>Custom 404</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 16. Гараар шалгасан үндсэн 12 сценар.</div>
+
+  <h3>8.3. Responsive туршилт</h3>
+  <p>
+    Бүх үндсэн хуудсыг Chrome дээр 375, 768, 1440 px-ийн viewport-оор нээж,
+    хэвтээ scroll, navbar, grid, зураг, форм, touch target-ийг шалгасан.
+    Доорх гурван зураг нь нэг нүүр хуудасны гурван өөр дэлгэцийн байдал юм.
+  </p>
+
+  <figure class="figure">
+    <img src="../design/responsive-showcase.png" alt="EShop responsive гурван дэлгэц">
+    <figcaption><b>Зураг 15.</b> Нэг загвар — гурван дэлгэц: desktop 1440 px (4 багана), tablet 768 px (2 багана), mobile 375 px (1 багана, hamburger).</figcaption>
+  </figure>
+
+  <table class="small-table">
+    <thead><tr><th style="width:15%">Хэмжээ</th><th>Ажиглалт</th><th style="width:17%">Үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>1440 px<br><span class="muted">Desktop</span></td><td>4 баганат каталог, бүтэн navbar, hero хоёр багана, sidebar шүүлт.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+      <tr><td>768 px<br><span class="muted">Tablet</span></td><td>2 баганат каталог, hamburger, hero карт доошоо, форм бүтэн өргөн.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+      <tr><td>375 px<br><span class="muted">Mobile</span></td><td>1 багана, 44 px товч, хэвтээ scroll байхгүй, зураг бүтэн өргөн.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 17. Responsive шалгалтын дүн.</div>
+
+  <div class="split">
+    <div class="col">
+      <h3>8.4. Гүйцэтгэл</h3>
+      <ul class="tight">
+        <li>Нүүр хуудас 15 бүтээгдэхүүн, 7 ангилалтай.</li>
+        <li><code>select_related("category")</code> — N+1 query-г багасгана.</li>
+        <li><code>prefetch_related("items__product")</code> — захиалгын мөр.</li>
+        <li>Зураг <code>loading="lazy"</code>, CSS/JS локал.</li>
+        <li>Pagination 8 карт — урт каталогт хурдан.</li>
+        <li>SQLite дээр хуудасны хариу 200 ms орчим.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>8.5. AI горимын шалгалт</h3>
+      <ul class="tight">
+        <li><strong>Key байхгүй:</strong> «Демо горим» + каталог.</li>
+        <li><strong>Key байгаа:</strong> API хариулт + source=api.</li>
+        <li><strong>Timeout:</strong> fallback, сайт ажиллана.</li>
+        <li><strong>Буруу key:</strong> 401 → fallback.</li>
+        <li><strong>Хоосон мессеж:</strong> validation message.</li>
+        <li><strong>Түүх:</strong> session-оор тусгаарлагдсан.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="label">Туршилтын дүгнэлт</div>
+    <p>
+      36 автомат тест, 12 гараар шалгалт, 3 responsive хэмжээ, AI-ийн 6 төлөв
+      бүгд хүлээгдэж буй үр дүнд хүрсэн. Алдааны түвшин 0; Django системийн
+      шалгалт ямар ч анхааруулгагүй. Сайтыг шалгалтын орчинд шууд ажиллуулах
+      боломжтой.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 9. BUGS ===================== -->
+<section class="section" id="s9">
+  <div class="section-head">
+    <span class="num">09 / АЛДАА БА ЗАСВАР</span>
+    <h2>Илэрсэн алдаа ба засвар</h2>
+    <div class="sub">Бодит хөгжүүлэлтийн үед гарсан асуудал, шалтгаан, шийдэл</div>
+  </div>
+
+  <p class="lead">
+    Доорх алдаанууд нь хөгжүүлэлт, browser шалгалт, тест бичих явцад бодитоор
+    илэрсэн. Алдаа бүрийг зөвхөн «зассан» биш, шалтгаан ба дахин давтагдахаас
+    сэргийлэх арга хамт бичсэн.
+  </p>
+
+  <table class="small-table">
+    <thead><tr><th style="width:5%">#</th><th style="width:22%">Шинж тэмдэг</th><th style="width:24%">Шалтгаан</th><th>Засвар</th><th style="width:15%">Баталгаа</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>Зарим template дээр <code>humanize</code> filter олдохгүй, хуудас алдаа.</td>
+        <td><code>{% load humanize %}</code> тухайн template-д дутуу байсан.</td>
+        <td>Шаардлагатай template бүрт load нэмж, үнийн форматлыг <code>intcomma</code>/settings-ээр нэг мөр болгосон.</td>
+        <td>Home, shop, detail 200</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>AI «утас» гэж асуухад iPad санал болгож байсан.</td>
+        <td>iPad-ийн category <code>phones</code> гэж буруу seed хийгдсэн.</td>
+        <td><code>tools/make_fixture.py</code>, <code>seed.json</code>, DB-г <code>computers</code> болгож зассан.</td>
+        <td>AI test + гараар</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>Үнэ <code>3500000₮</code> гэж таслалгүй харагдаж байсан.</td>
+        <td>Монгол locale-д thousand separator идэвхгүй.</td>
+        <td><code>USE_THOUSAND_SEPARATOR=True</code>, <code>","</code>, <code>NUMBER_GROUPING=3</code>.</td>
+        <td>Бүх үнэ 3,500,000₮</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>Anonymous хэрэглэгч staff CRUD-д 403 авч, login руу явахгүй байсан.</td>
+        <td><code>UserPassesTestMixin</code> анхдагчаар 403 буцаадаг.</td>
+        <td><code>StaffRequiredMixin.handle_no_permission()</code> дотор anonymous-ыг login руу, нэвтэрсэн non-staff-ыг 403 болгосон.</td>
+        <td>Staff тест 5/5</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>Custom 404 тестэд 200 эсвэл default 404 гарч байсан.</td>
+        <td>DEBUG=True үед Django өөрийн debug 404 харуулдаг.</td>
+        <td><code>handler404</code> + <code>override_settings(DEBUG=False, ALLOWED_HOSTS=["testserver"])</code> тест; 8010 порт дээр DEBUG=False сервер.</td>
+        <td>404 screenshot</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>Full-page screenshot дээр lazy зураг хоосон байсан.</td>
+        <td>Playwright хуудсыг гүйлгэхгүй тул lazy image ачаалагдаагүй.</td>
+        <td>Capture script <code>img[loading=lazy]</code>-г <code>eager</code> болгож, <code>networkidle</code> хүлээсэн.</td>
+        <td>25+ бүрэн зураг</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>Home дээр ангилалууд <code>sort_order</code>-оор гарахгүй байсан.</td>
+        <td>Category Meta ordering анх зөвхөн name байсан.</td>
+        <td><code>sort_order</code> талбар + migration 0003; query <code>order_by</code>.</td>
+        <td>Home screenshot</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>«40% хүртэл хямдрал» гэж хатуу бичигдсэн, бодит 14%-тай зөрүүтэй.</td>
+        <td>Template дотор тогтмол тоо.</td>
+        <td><code>max_discount</code> context-оор DB-ээс тооцож, <code>{{ max_discount|default:0 }}</code> болгосон.</td>
+        <td>Hero badge -14%</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>AI API унасан үед чат хуудас 500 буцаах эрсдэлтэй.</td>
+        <td>Зөвхөн <code>AIError</code> барьж, JSON/HTTP алдаа бүрэн хамрагдаагүй.</td>
+        <td><code>RequestException</code>, <code>Timeout</code>, <code>KeyError/IndexError/TypeError</code>, ерөнхий <code>Exception</code> бүгд fallback.</td>
+        <td>Fallback тест 4/4</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Ижил бүтээгдэхүүнийг хоёр удаа захиалахад unique constraint зөрчигдөх эрсдэлтэй.</td>
+        <td>Сагс нь product id-гаар түлхүүрлэгдсэн ч DB түвшний constraint хэрэгтэй.</td>
+        <td><code>UniqueConstraint(fields=["order", "product"])</code> нэмсэн.</td>
+        <td>Migration + тест</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 18. Илэрсэн алдаа, шалтгаан, засвар, баталгаа.</div>
+
+  <h3>9.1. Хамгийн чухал засвар — эрхийн ялгаа</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        Эрхийн алдаа нь функциональ бус, харин хэрэглэгчийн туршлагад шууд нөлөөлдөг
+        байсан. Anonymous хэрэглэгч «Бүтээгдэхүүн нэмэх» товч дээр дарвал 403
+        хуудас харж, яагаад болохгүйг ойлгохгүй байв. Зөв зан төлөв нь login
+        хуудас руу <code>next</code> параметртэй шилжүүлэх, харин нэвтэрсэн
+        энгийн хэрэглэгчид 403 өгөх юм.
+      </p>
+      <p>
+        Үүнийг <code>handle_no_permission()</code> дотор
+        <code>request.user.is_authenticated</code> шалгаж шийдсэн. Одоо
+        Anonymous → login, non-staff → 403, staff → CRUD. Тестээр гурван
+        төлөвийг тус тусад нь баталгаажуулсан.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout">
+        <div class="label">Сургамж</div>
+        <p>
+          «Эрхгүй» гэдэг нь үргэлж 403 гэсэн үг биш. Хэрэглэгч хэн болохоос
+          хамаарч redirect эсвэл 403 гэж ялгах нь зөв. Мөн тест бичихдээ зөвхөн
+          staff success биш, anonymous ба non-staff төлөвийг заавал шалгах
+          хэрэгтэй.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h3>9.2. Алдаанаас сурсан зүйл</h3>
+  <ul class="tight">
+    <li><strong>Өгөгдлийн бүрэн бүтэн байдал:</strong> UI шалгалт хангалтгүй;
+      DB constraint, <code>clean()</code>, transaction бүгд хэрэгтэй.</li>
+    <li><strong>Гадаад үйлчилгээ:</strong> API, email, file upload зэрэг бүх
+      гадаад хүчин зүйлд timeout, retry, fallback төлөвлөх ёстой.</li>
+    <li><strong>Environment:</strong> DEBUG=True/False ялгаа нь 404, static,
+      media, ALLOWED_HOSTS-д нөлөөлдөг тул хоёр горимд шалгах хэрэгтэй.</li>
+    <li><strong>Visual test:</strong> screenshot нь automated test-ээр баригдахгүй
+      layout, overflow, lazy image асуудлыг илрүүлдэг.</li>
+    <li><strong>Монгол хэл:</strong> орчуулга биш, formatting (₮, огноо, кирилл
+      фонт) хамт шийдэх ёстой.</li>
+  </ul>
+</section>
+<!-- ===================== 10. CONCLUSION ===================== -->
+<section class="section" id="s10">
+  <div class="section-head">
+    <span class="num">10 / ДҮГНЭЛТ</span>
+    <h2>Дүгнэлт</h2>
+    <div class="sub">Хүрсэн үр дүн, шаардлагын биелэлт, цаашдын боломж</div>
+  </div>
+
+  <p class="lead">
+    EShop төсөл нь статик Bootstrap загвараас эхэлж, өгөгдлийн сантай, эрхтэй,
+    AI модультай, responsive Django цахим дэлгүүр болж өргөжсөн. Ажлын гол үнэ
+    нь зөвхөн кодын хэмжээ биш, харин <strong>хэрэглэгчийн бүрэн урсгал</strong>
+    болон <strong>гадаад үйлчилгээ унасан ч ажиллах тогтвортой байдал</strong>
+    юм.
+  </p>
+
+  <h3>10.1. Хүрсэн үр дүн</h3>
+  <div class="split">
+    <div class="col">
+      <ul class="checklist">
+        <li>5 хамааралтай модель, 3 migration, бүрэн admin</li>
+        <li>7 ангилал, 15 бүтээгдэхүүн, 2 демо хэрэглэгч</li>
+        <li>20 нэрлэсэн route, slug/int динамик зам, 404</li>
+        <li>Хайлт, шүүлт, эрэмбэ, pagination</li>
+        <li>Session сагс, checkout, захиалгын түүх</li>
+        <li>Staff CRUD, ModelForm validation, messages</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="checklist">
+        <li>Register, login, logout, 403/404</li>
+        <li>AI чат, fallback, ChatMessage history</li>
+        <li>TF-IDF бүтээгдэхүүний санал</li>
+        <li>375 / 768 / 1440 responsive</li>
+        <li>36 автомат тест, 25+ screenshot</li>
+        <li>README, .env.example, seed, тайлан</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>10.2. Шаардлагын биелэлт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:36%">Хичээлийн шаардлага</th><th style="width:15%">Төлөв</th><th>Тайлбар</th></tr></thead>
+    <tbody>
+      <tr><td>3+ хамааралтай модель, DB, admin</td><td><span class="tag ok">Бие</span></td><td>Category → Product → OrderItem ← Order; ChatMessage.</td></tr>
+      <tr><td>10–15+ өгөгдөл, migration</td><td><span class="tag ok">Бие</span></td><td>7 + 15 + 2 хэрэглэгч; 3 migration; seed fixture.</td></tr>
+      <tr><td>Нэрлэсэн route, 2+ динамик зам, 404</td><td><span class="tag ok">Бие</span></td><td>20 route, slug/int, get_object_or_404, 404.html.</td></tr>
+      <tr><td>5+ FBV/CBV, CRUD, search/filter, ModelForm</td><td><span class="tag ok">Бие</span></td><td>11 FBV, 7 CBV, staff CRUD, 3 ModelForm.</td></tr>
+      <tr><td>CSRF, messages, auth, login_required</td><td><span class="tag ok">Бие</span></td><td>Бүх POST form, 20+ message, @login_required, mixin.</td></tr>
+      <tr><td>base/extends/include, static, loops/ifs/filters</td><td><span class="tag ok">Бие</span></td><td>21 template, 3 filter, 2 include, responsive.</td></tr>
+      <tr><td>AI модуль, .env, алдааны хамгаалалт</td><td><span class="tag ok">Бие</span></td><td>assistant + TF-IDF; key .env; timeout/network/401 fallback.</td></tr>
+      <tr><td>Дизайн, 3 хэмжээ, тест, тайлан</td><td><span class="tag ok">Бие</span></td><td>design board, before/after, responsive; 36 тест; 11 бүлэг.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 19. Шаардлагын эцсийн биелэлт.</div>
+
+  <h3>10.3. Хязгаарлалт</h3>
+  <p>
+    Одоогийн хувилбар нь хичээлийн демо, локал шалгалтад чиглэсэн. Бодит
+    production-д дараах зүйлийг нэмэх шаардлагатай:
+  </p>
+  <div class="split">
+    <div class="col">
+      <ul class="tight">
+        <li>Төлбөрийн гарц (QPay, банк, Stripe) — одоо зөвхөн захиалга бүртгэнэ.</li>
+        <li>Имэйл баталгаажуулалт, нууц үг сэргээх.</li>
+        <li>Захиалгын статусыг автоматжуулах, хүргэлтийн интеграци.</li>
+        <li>PostgreSQL + media storage + CDN.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="tight">
+        <li>AI-д tool calling: шууд DB query, сагслах.</li>
+        <li>Embedding/RAG, монгол хэлний fine-tune.</li>
+        <li>Admin dashboard, борлуулалтын тайлан.</li>
+        <li>WCAG audit, кэш, rate limit, monitoring.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>10.4. Цаашдын хөгжил</h3>
+  <p>
+    Дараагийн шатанд AI туслахыг зөвхөн «зөвлөгөө» биш, баталгаажсан
+    <strong>tool</strong>-той болгох нь зүйтэй. Жишээ нь хэрэглэгч «2 ширхэг
+    Samsung S25 сагслаад, хямд хүргэлттэй сонголт хий» гэвэл AI нь шууд
+    бүтээгдэхүүний ID-г DB-ээс хайж, сагсны API руу дамжуулах боломжтой.
+    Ингэхдээ хэрэглэгчийн зөвшөөрөл, audit log, эрхийн шалгалт заавал
+    хэрэгтэй.
+  </p>
+  <p>
+    Мөн дизайны талаар хэрэглэгчийн судалгаа хийж, бүтээгдэхүүний картын
+    мэдээллийн нягтрал, AI туслахын хариултын урт, checkout-ийн талбарын тоог
+    A/B тестээр оновчлох боломжтой. Одоогийн 36 тест дээр browser E2E
+    (Playwright) нэмж, checkout, AI, responsive-ийг CI дээр автоматжуулна.
+  </p>
+
+  <div class="quote">
+    «Сайн цахим дэлгүүр нь зөвхөн бүтээгдэхүүнээ харуулдаггүй — хэрэглэгчийн
+    итгэлийг алхам бүрт бүрдүүлдэг.»
+    <small>Төслийн үндсэн дүгнэлт.</small>
+  </div>
+
+  <div class="callout success">
+    <div class="label">Өөрийн үнэлгээ</div>
+    <p>
+      Хичээлийн шаардлагыг бүрэн хангасан. Код нь дахин ашиглагдах бүтэцтэй,
+      AI нь гадаад үйлчилгээгүй үед ч ажилладаг, дизайн нь монгол хэрэглэгчид
+      ойр, гурван breakpoint дээр тогтвортой. Цаашид production түвшинд
+      хүргэхийн тулд төлбөр, имэйл, deploy, AI tool calling нэмэх шаардлагатай.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 11. REFERENCES ===================== -->
+<section class="section" id="s11">
+  <div class="section-head">
+    <span class="num">11 / ЭХ СУРВАЛЖ</span>
+    <h2>Ашигласан материал</h2>
+    <div class="sub">Албан ёсны баримт бичиг, нээлттэй эх, дизайны лавлагаа</div>
+  </div>
+
+  <p class="lead">
+    Доорх эх сурвалжийг код, дизайн, AI интеграц, аюулгүй байдал, тестийн
+    шийдвэр гаргахад ашигласан. Бүх холбоос 2026 оны 12 сарын 15-ны байдлаар
+    шалгагдсан.
+  </p>
+
+  <ol class="refs">
+    <li>Django Software Foundation. <em>Django 6.1 Documentation — Models, Migrations, Views, Templates, Testing, Authentication.</em> <a href="https://docs.djangoproject.com/en/6.1/">https://docs.djangoproject.com/en/6.1/</a></li>
+    <li>Django Software Foundation. <em>Django Admin Documentation.</em> <a href="https://docs.djangoproject.com/en/6.1/ref/contrib/admin/">https://docs.djangoproject.com/en/6.1/ref/contrib/admin/</a></li>
+    <li>Bootstrap Team. <em>Bootstrap 5.3 Documentation — Grid, Components, Forms, Utilities.</em> <a href="https://getbootstrap.com/docs/5.3/">https://getbootstrap.com/docs/5.3/</a></li>
+    <li>Bootstrap Icons. <em>Official icon library.</em> <a href="https://icons.getbootstrap.com/">https://icons.getbootstrap.com/</a></li>
+    <li>Start Bootstrap. <em>Shop Homepage — Bootstrap 5 e-commerce template.</em> <a href="https://startbootstrap.com/template/shop-homepage">https://startbootstrap.com/template/shop-homepage</a></li>
+    <li>OpenAI. <em>Chat Completions API Reference.</em> <a href="https://platform.openai.com/docs/api-reference/chat">https://platform.openai.com/docs/api-reference/chat</a></li>
+    <li>OpenAI. <em>Prompt engineering best practices.</em> <a href="https://platform.openai.com/docs/guides/prompt-engineering">https://platform.openai.com/docs/guides/prompt-engineering</a></li>
+    <li>scikit-learn Developers. <em>TfidfVectorizer and cosine_similarity.</em> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html">https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html</a></li>
+    <li>Python Software Foundation. <em>Python 3.14 Documentation.</em> <a href="https://docs.python.org/3.14/">https://docs.python.org/3.14/</a></li>
+    <li>MDN Web Docs. <em>HTML, CSS, Responsive Design, Accessibility.</em> <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a></li>
+    <li>OWASP. <em>OWASP Top 10 — Web Application Security Risks.</em> <a href="https://owasp.org/www-project-top-ten/">https://owasp.org/www-project-top-ten/</a></li>
+    <li>Manrope Project. <em>Manrope variable font (SIL Open Font License).</em> <a href="https://fonts.google.com/specimen/Manrope">https://fonts.google.com/specimen/Manrope</a></li>
+    <li>Rasmus Andersson. <em>Inter typeface (SIL Open Font License).</em> <a href="https://rsms.me/inter/">https://rsms.me/inter/</a></li>
+    <li>W3C. <em>Web Content Accessibility Guidelines (WCAG) 2.2.</em> <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></li>
+  </ol>
+
+  <div class="callout">
+    <div class="label">Зургийн эх сурвалж</div>
+    <p>
+      Бүх дэлгэцийн зураг, design board, ERD, sitemap, before/after болон
+      responsive showcase нь энэхүү төслийн хүрээнд өөрсдөө бэлтгэсэн.
+      Бүтээгдэхүүний зургийг Pillow ашиглан үүсгэсэн бөгөөд бодит брэндийн
+      албан ёсны зураг биш, зөвхөн хичээлийн демо зориулалттай stylised
+      дүрслэл юм.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== APPENDIX ===================== -->
+<section class="appendix" id="appendix">
+  <div class="section-head">
+    <span class="num">ХАВСРАЛТ / APPENDIX</span>
+    <h2>Хавсралт</h2>
+    <div class="sub">GitHub, README, AI ашиглалтын мэдэгдэл, тестийн орчин</div>
+  </div>
+
+  <h3>A. GitHub репозитори</h3>
+  <table class="small-table">
+    <tbody>
+      <tr><td style="width:28%"><strong>Repository</strong></td><td><span class="student-line" style="min-width:110mm">&nbsp;</span></td></tr>
+      <tr><td><strong>Branch</strong></td><td><code>main</code></td></tr>
+      <tr><td><strong>Commit</strong></td><td><span class="student-line" style="min-width:70mm">&nbsp;</span> (эцсийн commit)</td></tr>
+      <tr><td><strong>Агуулга</strong></td><td>Django код, migrations, templates, static, seed fixture, README, design, docs/screens, тайлан.</td></tr>
+      <tr><td><strong>Оруулахгүй</strong></td><td><code>.env</code>, <code>.venv/</code>, <code>db.sqlite3</code>, <code>__pycache__</code>, upload-аас бусад түр файл.</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">
+    Тэмдэглэл: Репозиторийн холбоосыг эцсийн commit хийсний дараа дээрх хоосон
+    мөрөнд бичнэ. Хэрэв GitHub дээр байршуулаагүй бол ZIP архивыг хичээлийн
+    системд хавсаргана.
+  </p>
+
+  <h3>B. README-ийн товч агуулга</h3>
+  <div class="split">
+    <div class="col">
+      <h4>Суулгах</h4>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py loaddata seed
+python manage.py runserver</pre>
+    </div>
+    <div class="col">
+      <h4>Демо хэрэглэгч</h4>
+      <table class="small-table">
+        <thead><tr><th>Хэрэглэгч</th><th>Нууц үг</th><th>Эрх</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin</code></td><td><code>admin12345</code></td><td>Superuser</td></tr>
+          <tr><td><code>demo</code></td><td><code>demo12345</code></td><td>Энгийн</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Зөвхөн локал хөгжүүлэлтэд; production-д өөрчлөнө.</p>
+    </div>
+  </div>
+
+  <h4>Хуудасны жагсаалт</h4>
+  <div class="screenshot-index">
+    <div><b>01</b> <code>/</code> — Нүүр, hero, онцлох, AI блок</div>
+    <div><b>02</b> <code>/shop/</code> — Хайлт, шүүлт, каталог</div>
+    <div><b>03</b> <code>/shop/&lt;slug&gt;/</code> — Дэлгэрэнгүй + AI санал</div>
+    <div><b>04</b> <code>/assistant/</code> — AI туслах</div>
+    <div><b>05</b> <code>/cart/</code> — Сагс</div>
+    <div><b>06</b> <code>/checkout/</code> — Захиалга</div>
+    <div><b>07</b> <code>/orders/</code> — Миний захиалга</div>
+    <div><b>08</b> <code>/products/new/</code> — Staff CRUD</div>
+    <div><b>09</b> <code>/register/</code>, <code>/accounts/login/</code></div>
+    <div><b>10</b> <code>/admin/</code> — Django admin</div>
+  </div>
+
+  <h3>C. AI ашиглалтын ил тод мэдэгдэл</h3>
+  <div class="callout dark">
+    <div class="label">Disclosure</div>
+    <p>
+      Энэхүү бие даалтыг гүйцэтгэхдээ AI хэрэгслүүдийг <strong>туслах</strong>
+      зорилгоор ашигласан: код бүтцийн санал, Django алдааны тайлбар, монгол
+      текст засвар, дизайны хувилбар боловсруулах. Бүх код, өгөгдлийн загвар,
+      тест, дизайны шийдвэрийг оюутан өөрөө шалгаж, ажиллуулж, шаардлагад
+      нийцүүлэн өөрчилсөн.
+    </p>
+    <p>
+      AI-ийн үүсгэсэн текстийг шууд хуулахгүй, бодит кодын үр дүн, тестийн
+      гаралт, screenshot-той тулгаж баталгаажуулсан. API key, хувийн мэдээлэл,
+      нууц утгыг AI хэрэгсэлд оруулаагүй. Тайланд ашигласан бүх AI хариулт нь
+      каталогт тулгуурласан бөгөөд «Демо горим» эсвэл «AI API» гэсэн эх
+      сурвалжтай.
+    </p>
+  </div>
+
+  <h3>D. Тестийн орчин ба командууд</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:28%">Зүйл</th><th>Утга</th></tr></thead>
+    <tbody>
+      <tr><td>OS</td><td>macOS (Apple Silicon)</td></tr>
+      <tr><td>Python</td><td>3.14.7 (venv)</td></tr>
+      <tr><td>Django</td><td>6.1.3</td></tr>
+      <tr><td>DB</td><td>SQLite (локал), PostgreSQL/Supabase (сонголтоор)</td></tr>
+      <tr><td>Тест</td><td><code>.venv/bin/python manage.py test -v 2</code></td></tr>
+      <tr><td>Системийн шалгалт</td><td><code>python manage.py check</code> — 0 issue</td></tr>
+      <tr><td>404 тест</td><td><code>DEBUG=False ALLOWED_HOSTS=127.0.0.1,localhost</code></td></tr>
+      <tr><td>Responsive</td><td>Chrome DevTools + Playwright 1440×900, 768×1024, 375×812</td></tr>
+      <tr><td>AI</td><td>OpenAI-compatible API эсвэл deterministic fallback</td></tr>
+    </tbody>
+  </table>
+
+  <h3>E. Дэлгэцийн зургийн индекс</h3>
+  <div class="screenshot-index">
+    <div><b>01</b> home-1440.png</div>
+    <div><b>02</b> home-768.png</div>
+    <div><b>03</b> home-375.png</div>
+    <div><b>04</b> shop-1440.png</div>
+    <div><b>05</b> shop-768.png</div>
+    <div><b>06</b> shop-375.png</div>
+    <div><b>07</b> product-1440.png</div>
+    <div><b>08</b> assistant-1440.png</div>
+    <div><b>09</b> cart-1440.png</div>
+    <div><b>10</b> checkout-1440.png</div>
+    <div><b>11</b> orders-1440.png</div>
+    <div><b>12</b> order-detail-1440.png</div>
+    <div><b>13</b> login-1440.png</div>
+    <div><b>14</b> register-1440.png</div>
+    <div><b>15</b> admin-products-1440.png</div>
+    <div><b>16</b> product-form-1440.png</div>
+    <div><b>17</b> 404-1440.png</div>
+    <div><b>18</b> mobile-menu-375.png</div>
+  </div>
+
+  <div class="end-mark">
+    <b>EShop</b> · ЦАХИМ ДЭЛГҮҮР · 2026
+  </div>
+</section>
+
+</body>
+</html>

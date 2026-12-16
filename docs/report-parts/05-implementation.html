@@ -1,0 +1,329 @@
+<!-- ===================== 6. IMPLEMENTATION ===================== -->
+<section class="section" id="s6">
+  <div class="section-head">
+    <span class="num">06 / ХЭРЭГЖҮҮЛЭЛТ</span>
+    <h2>Хэрэгжүүлэлт</h2>
+    <div class="sub">Модель, view, template, сагс, захиалга, эрх ба интерфэйс</div>
+  </div>
+
+  <p class="lead">
+    Хэрэгжүүлэлтийг доороос дээш гэсэн дарааллаар барьсан: эхлээд өгөгдлийн
+    загвар ба migration, дараа нь URL/view, дараа нь template, хамгийн сүүлд
+    хэрэглэгчийн урсгал ба AI. Ингэснээр хуудас бүр бодит өгөгдөл дээр
+    ажиллаж, тест бичих боломжтой болсон.
+  </p>
+
+  <h3>6.1. Модель ба өгөгдлийн сан</h3>
+  <p>
+    Таван модель нь <code>store/models.py</code>-д тодорхойлогдсон. Бүх модель
+    монгол verbose name, <code>__str__</code>, Meta ordering-той. Product-ийн
+    <code>clean()</code> нь хямдрын үнийг шалгаж, <code>current_price</code>,
+    <code>discount_percent</code>, <code>saving</code>, <code>in_stock</code>
+    зэрэг property-г template-д шууд ашиглах боломжтой болгосон.
+  </p>
+<pre><span class="k">class</span> <span class="n">Product</span>(models.Model):
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, related_name=<span class="s">"products"</span>
+    )
+    name = models.CharField(max_length=140)
+    slug = models.SlugField(unique=True, blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2)
+    sale_price = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    is_sale = models.BooleanField(default=False)
+    stock = models.PositiveIntegerField(default=0)
+
+    <span class="k">def</span> <span class="n">clean</span>(self):
+        <span class="k">if</span> self.is_sale <span class="k">and</span> self.sale_price <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">raise</span> ValidationError({<span class="s">"sale_price"</span>: <span class="s">"Хямдрын үнэ заавал байна."</span>})
+        <span class="k">if</span> self.sale_price <span class="k">and</span> self.sale_price &gt;= self.price:
+            <span class="k">raise</span> ValidationError({<span class="s">"sale_price"</span>: <span class="s">"Үндсэн үнээс бага байна."</span>})
+
+    <span class="k">@property</span>
+    <span class="k">def</span> <span class="n">current_price</span>(self):
+        <span class="k">if</span> self.is_sale <span class="k">and</span> self.sale_price:
+            <span class="k">return</span> self.sale_price
+        <span class="k">return</span> self.price
+
+    <span class="k">def</span> <span class="n">get_absolute_url</span>(self):
+        <span class="k">return</span> reverse(<span class="s">"store:product_detail"</span>, args=[self.slug])</pre>
+
+  <div class="split">
+    <div class="col">
+      <p>
+        Slug давхардахаас хамгаалахын тулд <code>save()</code> дотор суурь slug-аас
+        эхлээд <code>-2</code>, <code>-3</code> гэж шалгаж, давтагдашгүй утга
+        үүсгэдэг. Category мөн ижил аргатай. Product-ийн <code>category</code>
+        талбар <code>PROTECT</code> тул ангилал устгахад бүтээгдэхүүн эвдрэхгүй;
+        OrderItem-ийн <code>product</code> мөн <code>PROTECT</code> тул
+        захиалгын түүх хамгаалагдана.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout success">
+        <div class="label">Migration</div>
+        <p><code>0001_initial.py</code> — 5 модель</p>
+        <p><code>0002_order_shipping.py</code> — хүргэлтийн төлбөр</p>
+        <p><code>0003_alter_category_options_category_sort_order.py</code> — ангилалын эрэмбэ</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>6.2. Admin удирдлага</h3>
+  <p>
+    Бүх таван модель admin-д бүртгэгдсэн. Product admin нь thumbnail, үнэ,
+    хямдрал, нөөцийг нэг хүснэгтэд харуулж, <code>list_editable</code>-аар
+    шууд засах боломж өгнө. Order admin нь OrderItem inline, статус, огнооны
+    шүүлт, нийт дүнтэй. ChatMessage admin нь AI хариултын эх сурвалж
+    (<code>api</code>/<code>fallback</code>) болон session-ыг харах боломжтой.
+  </p>
+  <div class="figure">
+    <img src="screens/admin-products-1440.png" alt="Django admin бүтээгдэхүүний жагсаалт">
+    <figcaption><b>Зураг 5.</b> Django admin дахь бүтээгдэхүүний жагсаалт: thumbnail, ангилал, үнэ, нөөц, шүүлт.</figcaption>
+  </div>
+
+  <h3>6.3. URL ба view</h3>
+  <p>
+    Бүх route нь <code>store/urls.py</code>-д <code>app_name = "store"</code>-той
+    тул <code>{% url 'store:product_detail' product.slug %}</code> гэж дуудагдана.
+    Хоёр төрлийн динамик зам ашигласан: бүтээгдэхүүнд <code>&lt;slug:slug&gt;</code>,
+    захиалга болон CRUD-д <code>&lt;int:pk&gt;</code>. Байхгүй объектод
+    <code>get_object_or_404</code> автоматаар 404 буцаана.
+  </p>
+  <table class="small-table">
+    <thead><tr><th style="width:22%">Хэсэг</th><th style="width:10%">Төрөл</th><th>Хийх үйлдэл</th><th style="width:20%">Онцлог</th></tr></thead>
+    <tbody>
+      <tr><td>home / about / contact</td><td>FBV</td><td>Контент, статистик, contact form</td><td>Context processor</td></tr>
+      <tr><td>ShopListView</td><td>CBV</td><td>Хайлт, шүүлт, эрэмбэ, pagination</td><td><code>get_queryset()</code></td></tr>
+      <tr><td>ProductDetailView</td><td>CBV</td><td>Дэлгэрэнгүй + AI санал</td><td><code>get_context_data()</code></td></tr>
+      <tr><td>cart_*</td><td>FBV</td><td>Сагсны CRUD</td><td><code>@require_POST</code></td></tr>
+      <tr><td>checkout</td><td>FBV</td><td>Захиалга үүсгэх</td><td><code>@login_required</code>, transaction</td></tr>
+      <tr><td>OrderListView / Detail</td><td>CBV</td><td>Захиалгын түүх</td><td><code>LoginRequiredMixin</code></td></tr>
+      <tr><td>Product CRUD</td><td>CBV</td><td>Create, Update, Delete</td><td><code>StaffRequiredMixin</code></td></tr>
+      <tr><td>assistant</td><td>FBV</td><td>AI чат, түүх</td><td>Try/except, fallback</td></tr>
+      <tr><td>register</td><td>FBV</td><td>Бүртгэл ба автомат нэвтрэлт</td><td>UserCreationForm</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 12. View-үүдийн товч зураглал. Нийт 11 FBV endpoint ба 7 CBV.</div>
+
+  <h3>6.4. Хайлт, шүүлт, эрэмбэ</h3>
+  <p>
+    <code>ShopListView.get_queryset()</code> нь <code>q</code>,
+    <code>category</code>, <code>sort</code> гэсэн гурван query параметрийг
+    уншина. Хайлт нь нэр, брэнд, тайлбар, ангилалын нэрээр <code>icontains</code>
+    хийгдэнэ. Ангилал хоосон бол бүх бүтээгдэхүүн; <code>price_asc</code>,
+    <code>price_desc</code>, <code>sale</code>, <code>new</code> гэсэн 4
+    эрэмбэтэй. Хуудаслалт 8 карттай.
+  </p>
+<pre>queryset = Product.objects.select_related(<span class="s">"category"</span>)
+<span class="k">if</span> query:
+    queryset = queryset.filter(
+        Q(name__icontains=query)
+        | Q(brand__icontains=query)
+        | Q(description__icontains=query)
+        | Q(category__name__icontains=query)
+    )
+<span class="k">if</span> category:
+    queryset = queryset.filter(category__slug=category)
+<span class="k">if</span> sort == <span class="s">"price_asc"</span>:
+    queryset = queryset.order_by(<span class="s">"price"</span>, <span class="s">"name"</span>)
+<span class="k">elif</span> sort == <span class="s">"sale"</span>:
+    queryset = queryset.filter(is_sale=<span class="k">True</span>).order_by(<span class="s">"-created_at"</span>)</pre>
+
+  <figure class="figure shot-shadow">
+    <img src="screens/shop-fold-1440.png" alt="EShop дэлгүүр хуудас">
+    <figcaption><b>Зураг 6.</b> Дэлгүүр хуудас: зүүн талд хайлт ба ангилал, баруун талд 4 баганат каталог, үнэ, хямдрал, quick add.</figcaption>
+  </figure>
+
+  <h3>6.5. Template ба өгөгдлийн урсгал</h3>
+  <p>
+    <code>base.html</code> нь navbar, message, content, footer-ийг агуулж, бүх
+    хуудас түүнийг <code>extends</code> хийнэ. Navbar, footer нь
+    <code>include</code>-ээр тусгаарлагдсан. Product card нь дахин
+    ашиглагдах <code>_product_card.html</code> partial. Template-д
+    <code>date</code>, <code>truncatewords</code>, <code>default</code>,
+    <code>humanize</code> зэрэг filter ашигласан.
+  </p>
+<pre>{% extends <span class="s">"base.html"</span> %}
+{% load static humanize %}
+
+{% block content %}
+  {% for product in products %}
+    {% include <span class="s">"store/_product_card.html"</span> with product=product %}
+  {% empty %}
+    <p>Хайлтад тохирох бүтээгдэхүүн олдсонгүй.</p>
+  {% endfor %}
+
+  <p>{{ product.description|truncatewords:25 }}</p>
+  <p>{{ order.created_at|date:<span class="s">"Y.m.d H:i"</span> }}</p>
+  <span class="tag">{{ product.category.icon|default:<span class="s">"bi-grid"</span> }}</span>
+{% endblock %}</pre>
+
+  <div class="split">
+    <div class="col">
+      <p>
+        <code>base.html</code> дотор <code>{% load static %}</code> хийж,
+        Bootstrap, icon, CSS, JS бүгдийг локал файлаас ачаална. Ингэснээр
+        интернэтгүй демо, шалгалтын үеэр ч дизайн эвдрэхгүй. Зургууд
+        <code>loading="lazy"</code>, hero зураг <code>fetchpriority="high"</code>
+        тохиргоотой.
+      </p>
+    </div>
+    <div class="col">
+      <p>
+        Messages нь <code>base.html</code>-д нэг удаа 렌дэрлэгдэж, бүх хуудсанд
+        <code>alert</code> хэлбэрээр гарна. AI чат, сагс, CRUD, contact бүгд
+        ижил message системийг ашиглана. 404 хуудас нь тусдаа боловч navbar,
+        footer-оо хадгалдаг.
+      </p>
+    </div>
+  </div>
+
+  <h3>6.6. Сагс ба checkout</h3>
+  <p>
+    Сагсыг өгөгдлийн санд биш, <code>request.session["cart"]</code> дотор
+    <code>{"product_id": quantity}</code> хэлбэрээр хадгална. Энэ нь зочны
+    хувьд ч сагслах боломж өгөх, DB-г хөнгөн байлгах шийдэл. Сагсны badge нь
+    context processor-оор бүх хуудсанд автоматаар гарна.
+  </p>
+<pre><span class="c"># session cart</span>
+cart = request.session.get(<span class="s">"cart"</span>, {})
+cart[str(product.pk)] = min(current + quantity, product.stock)
+request.session[<span class="s">"cart"</span>] = cart
+request.session.modified = <span class="k">True</span>
+
+<span class="c"># checkout transaction</span>
+<span class="k">with</span> transaction.atomic():
+    order = form.save(commit=<span class="k">False</span>)
+    order.user = request.user
+    order.shipping = shipping
+    order.save()
+    <span class="k">for</span> item <span class="k">in</span> items:
+        product = Product.objects.select_for_update().get(pk=item[<span class="s">"product"</span>].pk)
+        <span class="k">if</span> item[<span class="s">"quantity"</span>] &gt; product.stock:
+            <span class="k">raise</span> StockError(<span class="s">"Үлдэгдэл хүрэлцэхгүй."</span>)
+        OrderItem.objects.create(
+            order=order, product=product,
+            quantity=item[<span class="s">"quantity"</span>], unit_price=product.current_price
+        )
+        product.stock -= item[<span class="s">"quantity"</span>]
+        product.save(update_fields=[<span class="s">"stock"</span>, <span class="s">"updated_at"</span>])</pre>
+
+  <div class="callout">
+    <div class="label">Checkout-ийн хамгаалалт</div>
+    <p>
+      Сагс хоосон бол shop руу буцаана. Зочин бол <code>@login_required</code>
+      нэвтрэх хуудас руу шилжүүлнэ. Форм алдаатай бол өгөгдөл хадгалахгүй.
+      Нөөц хүрэлцэхгүй бол <code>StockError</code> шидэж, бүх гүйлгээ буцаана.
+      Амжилттай бол сагс хоосорч, захиалгын detail руу шилжинэ. Энэ нь
+      «захиалга үүссэн ч нөөц хасагдаагүй» төлөвөөс сэргийлнэ.
+    </p>
+  </div>
+
+  <div class="split">
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/cart-1440.png" alt="Сагсны хуудас">
+        <figcaption><b>Зураг 7.</b> Сагс: тоо өөрчлөх, хасах, үнэ, хүргэлтийн босго.</figcaption>
+      </figure>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/checkout-1440.png" alt="Checkout хуудас">
+        <figcaption><b>Зураг 8.</b> Checkout: хаяг, утас, имэйл, захиалгын дүн.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.7. Бүтээгдэхүүний CRUD ба эрх</h3>
+  <p>
+    <code>StaffRequiredMixin</code> нь <code>LoginRequiredMixin</code> ба
+    <code>UserPassesTestMixin</code>-ийг хослуулсан. Нэвтрээгүй хэрэглэгчийг
+    login руу, нэвтэрсэн ч staff биш хэрэглэгчийг 403 руу шилжүүлнэ. Энэ
+    ялгаа нь өмнө нь бүх хэрэглэгчийг 403 болгодог алдаанаас засварласан
+    чухал шийдэл.
+  </p>
+<pre><span class="k">class</span> <span class="n">StaffRequiredMixin</span>(LoginRequiredMixin, UserPassesTestMixin):
+    raise_exception = <span class="k">False</span>
+
+    <span class="k">def</span> <span class="n">test_func</span>(self):
+        <span class="k">return</span> self.request.user.is_authenticated <span class="k">and</span> self.request.user.is_staff
+
+    <span class="k">def</span> <span class="n">handle_no_permission</span>(self):
+        <span class="k">if</span> self.request.user.is_authenticated:
+            <span class="k">raise</span> PermissionDenied(<span class="s">"Зөвхөн ажилтан удирдах эрхтэй."</span>)
+        <span class="k">return</span> super().handle_no_permission()</pre>
+
+  <figure class="figure">
+    <img src="screens/product-form-1440.png" alt="Бүтээгдэхүүн засах форм">
+    <figcaption><b>Зураг 9.</b> Бүтээгдэхүүний ModelForm: ангилал, нэр, брэнд, үнэ, хямдрал, нөөц, зураг. Сервер талд sale_price болон 5 MB хязгаар шалгана.</figcaption>
+  </figure>
+
+  <h3>6.8. Бүртгэл, нэвтрэлт ба messages</h3>
+  <p>
+    <code>RegisterForm</code> нь <code>UserCreationForm</code>-оос өвлөж, нэр,
+    овог, имэйл нэмсэн; имэйл давхардал болон нууц үгийн хүчинтэй байдлыг
+    шалгана. Амжилттай бүртгэлийн дараа хэрэглэгчийг автоматаар нэвтрүүлж,
+    нүүр хуудас руу шилжүүлнэ. Login form нь Bootstrap класс, placeholder,
+    монгол шошготой.
+  </p>
+  <div class="split">
+    <div class="col">
+      <ul class="tight">
+        <li><code>@login_required</code> — checkout</li>
+        <li><code>LoginRequiredMixin</code> — orders, order detail</li>
+        <li><code>StaffRequiredMixin</code> — product CRUD</li>
+        <li>Object-level шалгалт — хэрэглэгч зөвхөн өөрийн захиалга</li>
+        <li>CSRF бүх POST form-д</li>
+        <li>Messages: success, info, warning, error</li>
+      </ul>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/login-1440.png" alt="Нэвтрэх хуудас">
+        <figcaption><b>Зураг 10.</b> Нэвтрэх хуудас — монгол шошго, Bootstrap focus, next redirect.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.9. Захиалга ба 404</h3>
+  <p>
+    <code>OrderListView</code> нь зөвхөн <code>request.user</code>-ийн
+    захиалгыг буцаана. <code>OrderDetailView</code> нь staff бол бүгдийг,
+    эс бөгөөс зөвхөн өөрийн захиалгыг нээх боломжтой. Захиалга бүр
+    <code>ES-00001</code> хэлбэрийн дугаар, статус, нийт дүн, мөрүүдтэй.
+  </p>
+  <div class="split">
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/orders-1440.png" alt="Миний захиалга хуудас">
+        <figcaption><b>Зураг 11.</b> Миний захиалга: статус, огноо, дүн, detail руу холбоос.</figcaption>
+      </figure>
+    </div>
+    <div class="col">
+      <figure class="figure">
+        <img src="screens/404-1440.png" alt="Custom 404 хуудас">
+        <figcaption><b>Зураг 12.</b> Custom 404 — брэндийн хэл, санал болгох холбоос, буцах товч.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>6.10. Гадаад үйлчилгээний алдааны хамгаалалт</h3>
+  <p>
+    Contact form-ийн имэйл илгээлт <code>try/except</code> дотор байна. Имэйл
+    backend унавал хэрэглэгчид «Мессежийг илгээж чадсангүй» гэсэн алдаа
+    харуулж, 500 алдаа үүсгэхгүй. AI модуль ижил зарчмаар ажиллана:
+    <code>AIError</code>, <code>requests.Timeout</code>,
+    <code>RequestException</code>, буруу JSON бүгд fallback-аар солигдоно.
+    Энэ нь «AI-гүй бол сайт унана» гэсэн эрсдэлийг арилгана.
+  </p>
+  <div class="callout success">
+    <div class="label">Хэрэгжүүлэлтийн дүн</div>
+    <p>
+      Бүх үндсэн урсгал ажиллаж, 36 тестээр баталгаажсан. Сагс, checkout,
+      CRUD, auth, search, AI fallback, 404 бүгд бодит өгөгдөл дээр шалгагдсан.
+      Дизайн ба функциональ шаардлага хоёулаа хангагдсан.
+    </p>
+  </div>
+</section>

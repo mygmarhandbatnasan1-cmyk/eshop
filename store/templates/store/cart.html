@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Сагс — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span><span>Сагс</span>
+    </nav>
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">Таны сонголт</p>
+        <h1>Сагс</h1>
+      </div>
+      {% if count %}<span class="page-count">{{ count }} ширхэг</span>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if items %}
+      <div class="row g-4 g-xl-5">
+        <div class="col-lg-8">
+          <div class="cart-list">
+            {% for item in items %}
+              <div class="cart-row">
+                <a class="cart-media" href="{{ item.product.get_absolute_url }}">
+                  {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                  {% else %}
+                    <span class="product-placeholder"><i class="bi bi-box-seam"></i></span>
+                  {% endif %}
+                </a>
+
+                <div class="cart-info">
+                  <p class="cart-cat">{{ item.product.category.name }} · {{ item.product.brand }}</p>
+                  <h2><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a></h2>
+                  <p class="cart-unit">{{ item.product.current_price|floatformat:0|intcomma }}₮ / ширхэг</p>
+                  {% if item.product.stock < item.quantity %}
+                    <p class="cart-warning"><i class="bi bi-exclamation-triangle"></i> Үлдэгдэл {{ item.product.stock }} ширхэг</p>
+                  {% endif %}
+                </div>
+
+                <form class="cart-qty" method="post" action="{% url 'store:cart_update' item.product.pk %}">
+                  {% csrf_token %}
+                  <label class="visually-hidden" for="qty-{{ item.product.pk }}">Тоо</label>
+                  <input id="qty-{{ item.product.pk }}" type="number" name="quantity"
+                         value="{{ item.quantity }}" min="1" max="{{ item.product.stock|default:1 }}">
+                  <button class="btn btn-sm btn-outline-dark" type="submit">Шинэчлэх</button>
+                </form>
+
+                <div class="cart-line">
+                  <span>{{ item.line_total|floatformat:0|intcomma }}₮</span>
+                  <form method="post" action="{% url 'store:cart_remove' item.product.pk %}">
+                    {% csrf_token %}
+                    <button class="cart-remove" type="submit" aria-label="{{ item.product.name }}-г хасах">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="cart-actions">
+            <a class="link-back" href="{% url 'store:shop' %}"><i class="bi bi-arrow-left"></i> Үргэлжлүүлэн худалдаж авах</a>
+            <a class="link-back" href="{% url 'store:assistant' %}"><i class="bi bi-stars"></i> AI туслахаас асуух</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="summary-card">
+            <h2>Захиалгын дүн</h2>
+
+            {% if free_shipping_left > 0 %}
+              <div class="shipping-progress">
+                <p><i class="bi bi-truck"></i> Үнэгүй хүргэлтэд <strong>{{ free_shipping_left|floatformat:0|intcomma }}₮</strong> дутуу</p>
+                <div class="progress" role="progressbar" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: {{ progress_percent }}%"></div>
+                </div>
+              </div>
+            {% else %}
+              <div class="shipping-progress free">
+                <p><i class="bi bi-check-circle"></i> Хүргэлт үнэгүй!</p>
+              </div>
+            {% endif %}
+
+            <dl class="summary-lines">
+              <div><dt>Барааны дүн</dt><dd>{{ subtotal|floatformat:0|intcomma }}₮</dd></div>
+              <div><dt>Хүргэлт</dt><dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }}₮{% else %}<span class="free-text">Үнэгүй</span>{% endif %}</dd></div>
+              <div class="summary-total"><dt>Нийт</dt><dd>{{ grand_total|floatformat:0|intcomma }}₮</dd></div>
+            </dl>
+
+            {% if user.is_authenticated %}
+              <a class="btn btn-accent btn-lg w-100" href="{% url 'store:checkout' %}">
+                Захиалга өгөх <i class="bi bi-arrow-right"></i>
+              </a>
+            {% else %}
+              <a class="btn btn-accent btn-lg w-100" href="{% url 'login' %}?next={% url 'store:checkout' %}">
+                Нэвтэрч захиалах <i class="bi bi-arrow-right"></i>
+              </a>
+              <p class="summary-note">Захиалга өгөхийн тулд бүртгэлдээ нэвтэрнэ үү.</p>
+            {% endif %}
+
+            <div class="summary-trust">
+              <span><i class="bi bi-shield-check"></i> Аюулгүй</span>
+              <span><i class="bi bi-cash-coin"></i> Хүргэлтийн үед</span>
+              <span><i class="bi bi-arrow-repeat"></i> 14 хоног</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty-state empty-cart">
+        <span class="empty-icon"><i class="bi bi-bag"></i></span>
+        <h1>Сагс хоосон байна</h1>
+        <p>Дэлгүүрээс таалагдсан бүтээгдэхүүнээ сонгон сагсандаа нэмээрэй.</p>
+        <a class="btn btn-accent btn-lg" href="{% url 'store:shop' %}">Дэлгүүр үзэх <i class="bi bi-arrow-right"></i></a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

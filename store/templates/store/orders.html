@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Миний захиалга — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span><span>Миний захиалга</span>
+    </nav>
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">Хэрэглэгчийн хэсэг</p>
+        <h1>Миний захиалга</h1>
+      </div>
+      <a class="section-link" href="{% url 'store:shop' %}">Дэлгүүр <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if orders %}
+      <div class="orders-list">
+        {% for order in orders %}
+          <a class="order-row" href="{% url 'store:order_detail' order.pk %}">
+            <div class="order-row-main">
+              <span class="order-icon"><i class="bi bi-box-seam"></i></span>
+              <div>
+                <strong>{{ order.number }}</strong>
+                <p>{{ order.created_at|date:"Y.m.d H:i" }} · {{ order.item_count }} ширхэг</p>
+              </div>
+            </div>
+            <div class="order-row-products">
+              {% for item in order.items.all|slice:":3" %}
+                <span class="order-thumb">
+                  {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
+                </span>
+              {% endfor %}
+            </div>
+            <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+            <strong class="order-row-total">{{ order.grand_total|floatformat:0|intcomma }}₮</strong>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        {% endfor %}
+      </div>
+
+      {% if is_paginated %}
+        <nav class="pager" aria-label="Хуудаслалт">
+          {% if page_obj.has_previous %}
+            <a class="pager-btn" href="?page={{ page_obj.previous_page_number }}"><i class="bi bi-arrow-left"></i></a>
+          {% endif %}
+          <span class="pager-btn current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}
+            <a class="pager-btn" href="?page={{ page_obj.next_page_number }}"><i class="bi bi-arrow-right"></i></a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-icon"><i class="bi bi-receipt"></i></span>
+        <h2>Захиалга байхгүй байна</h2>
+        <p>Та одоогоор захиалга өгөөгүй байна. Дэлгүүрээс таалагдсан бүтээгдэхүүнээ сонгоорой.</p>
+        <a class="btn btn-accent" href="{% url 'store:shop' %}">Дэлгүүр үзэх</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

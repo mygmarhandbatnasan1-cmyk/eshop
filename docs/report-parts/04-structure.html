@@ -1,0 +1,128 @@
+<!-- ===================== 5. STRUCTURE ===================== -->
+<section class="section" id="s5">
+  <div class="section-head">
+    <span class="num">05 / БҮТЭЦ</span>
+    <h2>Төслийн бүтэц ба технологийн сонголт</h2>
+    <div class="sub">Хавтасны зохион байгуулалт, орчин, тохиргоо, аюулгүй байдал</div>
+  </div>
+
+  <p class="lead">
+    Төслийг нэг app-аар хязгаарлахгүйгээр <code>config/</code> болон
+    <code>store/</code> гэж тусгаарласан. Ингэснээр төслийн тохиргоо, URL,
+    deploy, өгөгдлийн сангийн тохиргоог бизнес логикоос салгаж, ирээдүйд
+    <code>accounts</code>, <code>payments</code> зэрэг нэмэлт app нэмэхэд
+    бэлэн бүтэцтэй болсон.
+  </p>
+
+  <h3>5.1. Технологийн стек</h3>
+  <table>
+    <thead><tr><th style="width:23%">Технологи</th><th style="width:13%">Хувилбар</th><th>Сонгосон шалтгаан</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Python</strong></td><td>3.14.7</td><td>Орчин үеийн, уншихад хялбар, Django-той бүрэн нийцнэ.</td></tr>
+      <tr><td><strong>Django</strong></td><td>6.1.3</td><td>ORM, admin, auth, forms, migrations, template, CSRF бүгд суурилагдсан.</td></tr>
+      <tr><td><strong>SQLite</strong></td><td>3.x</td><td>Локал хөгжүүлэлтэд хурдан, суулгах шаардлагагүй; PostgreSQL руу шилжих боломжтой.</td></tr>
+      <tr><td><strong>Bootstrap</strong></td><td>5.3.3</td><td>Responsive grid, компонент, accessible markup; локал vendor.</td></tr>
+      <tr><td><strong>Bootstrap Icons</strong></td><td>1.11.3</td><td>Каталог, navbar, footer-ийн icon; гадаад CDN-ээс хамааралгүй.</td></tr>
+      <tr><td><strong>Manrope / Inter</strong></td><td>variable</td><td>Кирилл үсэг дэмждэг, орчин үеийн, техникийн брендэд тохирно.</td></tr>
+      <tr><td><strong>Pillow</strong></td><td>13.0.0</td><td>ImageField болон seed бүтээгдэхүүний зургийг үүсгэхэд.</td></tr>
+      <tr><td><strong>requests</strong></td><td>2.34.2</td><td>OpenAI-compatible API-тай HTTP харилцаа, timeout удирдлага.</td></tr>
+      <tr><td><strong>scikit-learn</strong></td><td>1.10.0</td><td>TF-IDF vectorizer ба cosine similarity — content-based санал.</td></tr>
+      <tr><td><strong>python-dotenv</strong></td><td>1.2.4</td><td><code>.env</code>-ээс SECRET_KEY, AI key, DB тохиргоог уншина.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 10. Технологийн стек ба сонголтын үндэслэл.</div>
+
+  <h3>5.2. Хавтасны бүтэц</h3>
+<pre><span class="c">eshop/</span>
+├── <span class="k">config/</span>                  <span class="c"># Төслийн түвшний тохиргоо</span>
+│   ├── settings.py          <span class="c"># .env, DB, static/media, AI, auth</span>
+│   ├── urls.py              <span class="c"># admin, auth, store include, handler404</span>
+│   └── wsgi.py / asgi.py
+├── <span class="k">store/</span>                   <span class="c"># Үндсэн бизнес app</span>
+│   ├── models.py            <span class="c"># Category, Product, Order, OrderItem, ChatMessage</span>
+│   ├── views.py             <span class="c"># FBV + CBV, cart, checkout, AI, staff CRUD</span>
+│   ├── forms.py             <span class="c"># Login, Register, Checkout, Contact, Product</span>
+│   ├── ai.py                <span class="c"># API, fallback, TF-IDF</span>
+│   ├── urls.py              <span class="c"># 20 нэрлэсэн route</span>
+│   ├── admin.py             <span class="c"># 5 модель, inline, thumbnail</span>
+│   ├── context_processors.py
+│   ├── tests.py             <span class="c"># 36 тест</span>
+│   ├── fixtures/seed.json   <span class="c"># 7 ангилал, 15 бүтээгдэхүүн</span>
+│   ├── migrations/
+│   ├── static/store/        <span class="c"># style.css, main.js</span>
+│   └── templates/           <span class="c"># base, partials, store, registration, 404</span>
+├── <span class="k">static/</span>                  <span class="c"># Төслийн нийтлэг static</span>
+├── <span class="k">media/</span>                   <span class="c"># Бүтээгдэхүүний upload зураг</span>
+├── <span class="k">docs/</span>                    <span class="c"># screenshots, report, test output</span>
+├── <span class="k">design/</span>                  <span class="c"># ERD, sitemap, design board</span>
+├── <span class="k">tools/</span>                   <span class="c"># seed, screenshot, asset script</span>
+├── .env / .env.example
+├── requirements.txt
+├── manage.py
+└── README.md</pre>
+
+  <div class="split">
+    <div class="col">
+      <h3>5.3. Тохиргооны тусгаарлалт</h3>
+      <p>
+        <code>settings.py</code> нь бүх нууц утгыг орчны хувьсагчаас уншина.
+        <code>SECRET_KEY</code>, <code>DEBUG</code>, <code>ALLOWED_HOSTS</code>,
+        <code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code>,
+        <code>OPENAI_MODEL</code>, <code>AI_TIMEOUT</code>,
+        <code>POSTGRES_*</code> зэрэг утгыг <code>.env</code>-д хадгална.
+        <code>.env.example</code> нь шаардлагатай түлхүүрүүдийн жишээг л агуулна.
+      </p>
+      <p>
+        Өгөгдлийн сангийн хувьд <code>POSTGRES_DB</code> тохируулсан бол
+        PostgreSQL, эс бөгөөс SQLite ашиглана. Ингэснээр локал демо болон
+        Supabase/PostgreSQL deploy хоёулаа ижил кодоор ажиллана.
+      </p>
+    </div>
+    <div class="col">
+      <h3>5.4. Хөгжүүлэлтийн орчин</h3>
+<pre><span class="c"># 1. Виртуал орчин</span>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+<span class="c"># 2. Тохиргоо</span>
+cp .env.example .env
+<span class="c"># SECRET_KEY, OPENAI_API_KEY-г .env-д бичнэ</span>
+
+<span class="c"># 3. DB ба өгөгдөл</span>
+python manage.py migrate
+python manage.py loaddata seed
+python manage.py createsuperuser
+
+<span class="c"># 4. Ажиллуулах</span>
+python manage.py runserver</pre>
+    </div>
+  </div>
+
+  <h3>5.5. Аюулгүй байдлын шийдлүүд</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:25%">Эрсдэл</th><th>Шийдэл</th><th style="width:22%">Хаана</th></tr></thead>
+    <tbody>
+      <tr><td>SECRET_KEY / AI key алдагдах</td><td><code>.env</code> + <code>.gitignore</code>; key зөвхөн серверт, browser-т хэзээ ч гарахгүй.</td><td>settings.py, .gitignore</td></tr>
+      <tr><td>CSRF халдлага</td><td>Бүх POST form-д <code>{% csrf_token %}</code>; mutation route-ууд <code>@require_POST</code>.</td><td>templates, views.py</td></tr>
+      <tr><td>SQL injection</td><td>Django ORM; түүхий SQL байхгүй.</td><td>models/views</td></tr>
+      <tr><td>Эрх зөрчих</td><td>LoginRequiredMixin, @login_required, StaffRequiredMixin, object-level filter.</td><td>views.py</td></tr>
+      <tr><td>Нээлттэй redirect</td><td><code>url_has_allowed_host_and_scheme()</code> шалгалт.</td><td>cart_add</td></tr>
+      <tr><td>Үлдэгдэл буруу</td><td><code>transaction.atomic()</code>, <code>select_for_update()</code>, дахин шалгалт.</td><td>checkout</td></tr>
+      <tr><td>Зураг хэт том</td><td>ProductForm <code>clean_image()</code> 5 MB хязгаар.</td><td>forms.py</td></tr>
+      <tr><td>Алдааны мэдээлэл алдагдах</td><td>logging + <code>messages.error</code>; DEBUG=False үед custom 404.</td><td>views, settings</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 11. Аюулгүй байдлын үндсэн шийдлүүд.</div>
+
+  <div class="callout">
+    <div class="label">Яагаад SQLite?</div>
+    <p>
+      Хичээлийн демо, локал шалгалт, screenshot бүрт өгөгдлийн сангийн сервер
+      шаардахгүй байх нь давуу. Гэхдээ код нь PostgreSQL-д бэлэн: <code>.env</code>-д
+      <code>POSTGRES_DB</code> зэрэг утгыг өгөхөд ижил migration, query ажиллана.
+      Ирээдүйд production-д PostgreSQL эсвэл Supabase ашиглахад код өөрчлөх
+      шаардлагагүй.
+    </p>
+  </div>
+</section>

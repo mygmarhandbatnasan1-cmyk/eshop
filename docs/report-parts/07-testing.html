@@ -1,0 +1,259 @@
+<!-- ===================== 8. TESTING ===================== -->
+<section class="section" id="s8">
+  <div class="section-head">
+    <span class="num">08 / ТУРШИЛТ</span>
+    <h2>Туршилт ба үр дүн</h2>
+    <div class="sub">Автомат тест, гараар шалгалт, responsive ба AI горим</div>
+  </div>
+
+  <p class="lead">
+    Туршилтыг гурван түвшинд явуулсан: <strong>автомат Django тест</strong>
+    (модель, view, форм, эрх, AI), <strong>гараар click-through</strong>
+    (бодит browser дээр бүх урсгал), <strong>responsive visual</strong>
+    (375, 768, 1440 px дээр screenshot ба scroll шалгалт). Нийт 36 автомат
+    тест бүгд амжилттай болсон.
+  </p>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="n">36</div><div class="l">автомат тест<br>36 / 36 OK</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">алдаа<br>Django check</div></div>
+    <div class="metric"><div class="n">3</div><div class="l">breakpoint<br>375 / 768 / 1440</div></div>
+    <div class="metric"><div class="n">25+</div><div class="l">screenshot<br>бүх үндсэн хуудас</div></div>
+  </div>
+
+  <h3>8.1. Автомат тестийн бүлэг</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:23%">Тестийн бүлэг</th><th style="width:8%">Тоо</th><th>Шалгасан зүйл</th><th style="width:12%">Үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>Model</td><td class="center">5</td><td>slug давхардал, хямдрал, үнийн validation, захиалгын нийт дүн, category URL.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Public views</td><td class="center">7</td><td>Нүүр, дэлгүүр, хайлт, ангилал, эрэмбэ, detail, custom 404.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Cart</td><td class="center">5</td><td>Нэмэх, нөөцөөс хэтрэхгүй, дууссан бараа, update/remove, нийт дүн.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Checkout</td><td class="center">4</td><td>Login шаардлага, захиалга + нөөц, утасны validation, хоосон сагс.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Orders</td><td class="center">2</td><td>Зөвхөн өөрийн захиалга, бусдын detail-д 404.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Auth</td><td class="center">2</td><td>Бүртгэл + автомат login, custom LoginForm.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>AI</td><td class="center">4</td><td>Fallback хадгалалт, хоосон мессеж, түүх цэвэрлэх, хүргэлтийн хариулт.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Staff CRUD</td><td class="center">5</td><td>Anonymous redirect, non-staff 403, staff CRUD, sale validation, PROTECT.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td>Contact</td><td class="center">2</td><td>Имэйл илгээх, богино мессеж татгалзах.</td><td><span class="tag ok">OK</span></td></tr>
+      <tr><td><strong>Нийт</strong></td><td class="center"><strong>36</strong></td><td><strong>Django TestCase, in-memory SQLite.</strong></td><td><span class="tag ok">36/36</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 15. Автомат тестийн бүлэг ба үр дүн.</div>
+
+  <figure class="figure mid">
+    <img src="screens/test-run.png" alt="Django тестийн гаралт">
+    <figcaption><b>Зураг 14.</b> <code>.venv/bin/python manage.py test -v 2</code> — 36 тест 6.26 секундэд амжилттай, Django check 0 алдаа.</figcaption>
+  </figure>
+
+  <h3>8.2. Гараар хийсэн шалгалт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:6%">#</th><th style="width:28%">Сценар</th><th>Алхам</th><th style="width:17%">Хүлээгдэх үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Нүүр хуудас</td><td>Hero, онцлох 8, ангилал 7, AI блок ачаалагдах</td><td>Бүх зураг, үнэ зөв</td></tr>
+      <tr><td>02</td><td>Хайлт</td><td>«Samsung» → 2+ үр дүн; «утас» → ангилал</td><td>Холбогдох бүтээгдэхүүн</td></tr>
+      <tr><td>03</td><td>Шүүлт</td><td>Ангилал «Компьютер» + үнэ өсөх</td><td>Зөв эрэмбэ</td></tr>
+      <tr><td>04</td><td>Detail</td><td>Бүтээгдэхүүн нээх, тоо сонгож сагслах</td><td>Сагс + badge</td></tr>
+      <tr><td>05</td><td>Сагс</td><td>Тоо 2→3, нэг мөр хасах</td><td>Нийт дүн шинэчлэгдэх</td></tr>
+      <tr><td>06</td><td>Checkout</td><td>Зочин → login; demo → форм бөглөх</td><td>Захиалга ES-0000x</td></tr>
+      <tr><td>07</td><td>Нөөц</td><td>Checkout-ийн дараа product stock</td><td>Тоогоор буурсан</td></tr>
+      <tr><td>08</td><td>Захиалга</td><td>demo → Миний захиалга → detail</td><td>Зөвхөн өөрийн</td></tr>
+      <tr><td>09</td><td>AI чат</td><td>«Хямд утас санал болго»</td><td>Каталог хариулт + save</td></tr>
+      <tr><td>10</td><td>AI түүх</td><td>«Түүх цэвэрлэх»</td><td>Бүх мессеж устсан</td></tr>
+      <tr><td>11</td><td>Staff CRUD</td><td>admin → new/edit/delete</td><td>Амжилт + message</td></tr>
+      <tr><td>12</td><td>404</td><td>DEBUG=False, байхгүй URL</td><td>Custom 404</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 16. Гараар шалгасан үндсэн 12 сценар.</div>
+
+  <h3>8.3. Responsive туршилт</h3>
+  <p>
+    Бүх үндсэн хуудсыг Chrome дээр 375, 768, 1440 px-ийн viewport-оор нээж,
+    хэвтээ scroll, navbar, grid, зураг, форм, touch target-ийг шалгасан.
+    Доорх гурван зураг нь нэг нүүр хуудасны гурван өөр дэлгэцийн байдал юм.
+  </p>
+
+  <figure class="figure">
+    <img src="../design/responsive-showcase.png" alt="EShop responsive гурван дэлгэц">
+    <figcaption><b>Зураг 15.</b> Нэг загвар — гурван дэлгэц: desktop 1440 px (4 багана), tablet 768 px (2 багана), mobile 375 px (1 багана, hamburger).</figcaption>
+  </figure>
+
+  <table class="small-table">
+    <thead><tr><th style="width:15%">Хэмжээ</th><th>Ажиглалт</th><th style="width:17%">Үр дүн</th></tr></thead>
+    <tbody>
+      <tr><td>1440 px<br><span class="muted">Desktop</span></td><td>4 баганат каталог, бүтэн navbar, hero хоёр багана, sidebar шүүлт.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+      <tr><td>768 px<br><span class="muted">Tablet</span></td><td>2 баганат каталог, hamburger, hero карт доошоо, форм бүтэн өргөн.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+      <tr><td>375 px<br><span class="muted">Mobile</span></td><td>1 багана, 44 px товч, хэвтээ scroll байхгүй, зураг бүтэн өргөн.</td><td><span class="tag ok">Хэвийн</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 17. Responsive шалгалтын дүн.</div>
+
+  <div class="split">
+    <div class="col">
+      <h3>8.4. Гүйцэтгэл</h3>
+      <ul class="tight">
+        <li>Нүүр хуудас 15 бүтээгдэхүүн, 7 ангилалтай.</li>
+        <li><code>select_related("category")</code> — N+1 query-г багасгана.</li>
+        <li><code>prefetch_related("items__product")</code> — захиалгын мөр.</li>
+        <li>Зураг <code>loading="lazy"</code>, CSS/JS локал.</li>
+        <li>Pagination 8 карт — урт каталогт хурдан.</li>
+        <li>SQLite дээр хуудасны хариу 200 ms орчим.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>8.5. AI горимын шалгалт</h3>
+      <ul class="tight">
+        <li><strong>Key байхгүй:</strong> «Демо горим» + каталог.</li>
+        <li><strong>Key байгаа:</strong> API хариулт + source=api.</li>
+        <li><strong>Timeout:</strong> fallback, сайт ажиллана.</li>
+        <li><strong>Буруу key:</strong> 401 → fallback.</li>
+        <li><strong>Хоосон мессеж:</strong> validation message.</li>
+        <li><strong>Түүх:</strong> session-оор тусгаарлагдсан.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="label">Туршилтын дүгнэлт</div>
+    <p>
+      36 автомат тест, 12 гараар шалгалт, 3 responsive хэмжээ, AI-ийн 6 төлөв
+      бүгд хүлээгдэж буй үр дүнд хүрсэн. Алдааны түвшин 0; Django системийн
+      шалгалт ямар ч анхааруулгагүй. Сайтыг шалгалтын орчинд шууд ажиллуулах
+      боломжтой.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 9. BUGS ===================== -->
+<section class="section" id="s9">
+  <div class="section-head">
+    <span class="num">09 / АЛДАА БА ЗАСВАР</span>
+    <h2>Илэрсэн алдаа ба засвар</h2>
+    <div class="sub">Бодит хөгжүүлэлтийн үед гарсан асуудал, шалтгаан, шийдэл</div>
+  </div>
+
+  <p class="lead">
+    Доорх алдаанууд нь хөгжүүлэлт, browser шалгалт, тест бичих явцад бодитоор
+    илэрсэн. Алдаа бүрийг зөвхөн «зассан» биш, шалтгаан ба дахин давтагдахаас
+    сэргийлэх арга хамт бичсэн.
+  </p>
+
+  <table class="small-table">
+    <thead><tr><th style="width:5%">#</th><th style="width:22%">Шинж тэмдэг</th><th style="width:24%">Шалтгаан</th><th>Засвар</th><th style="width:15%">Баталгаа</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>Зарим template дээр <code>humanize</code> filter олдохгүй, хуудас алдаа.</td>
+        <td><code>{% load humanize %}</code> тухайн template-д дутуу байсан.</td>
+        <td>Шаардлагатай template бүрт load нэмж, үнийн форматлыг <code>intcomma</code>/settings-ээр нэг мөр болгосон.</td>
+        <td>Home, shop, detail 200</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>AI «утас» гэж асуухад iPad санал болгож байсан.</td>
+        <td>iPad-ийн category <code>phones</code> гэж буруу seed хийгдсэн.</td>
+        <td><code>tools/make_fixture.py</code>, <code>seed.json</code>, DB-г <code>computers</code> болгож зассан.</td>
+        <td>AI test + гараар</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>Үнэ <code>3500000₮</code> гэж таслалгүй харагдаж байсан.</td>
+        <td>Монгол locale-д thousand separator идэвхгүй.</td>
+        <td><code>USE_THOUSAND_SEPARATOR=True</code>, <code>","</code>, <code>NUMBER_GROUPING=3</code>.</td>
+        <td>Бүх үнэ 3,500,000₮</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>Anonymous хэрэглэгч staff CRUD-д 403 авч, login руу явахгүй байсан.</td>
+        <td><code>UserPassesTestMixin</code> анхдагчаар 403 буцаадаг.</td>
+        <td><code>StaffRequiredMixin.handle_no_permission()</code> дотор anonymous-ыг login руу, нэвтэрсэн non-staff-ыг 403 болгосон.</td>
+        <td>Staff тест 5/5</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>Custom 404 тестэд 200 эсвэл default 404 гарч байсан.</td>
+        <td>DEBUG=True үед Django өөрийн debug 404 харуулдаг.</td>
+        <td><code>handler404</code> + <code>override_settings(DEBUG=False, ALLOWED_HOSTS=["testserver"])</code> тест; 8010 порт дээр DEBUG=False сервер.</td>
+        <td>404 screenshot</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>Full-page screenshot дээр lazy зураг хоосон байсан.</td>
+        <td>Playwright хуудсыг гүйлгэхгүй тул lazy image ачаалагдаагүй.</td>
+        <td>Capture script <code>img[loading=lazy]</code>-г <code>eager</code> болгож, <code>networkidle</code> хүлээсэн.</td>
+        <td>25+ бүрэн зураг</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>Home дээр ангилалууд <code>sort_order</code>-оор гарахгүй байсан.</td>
+        <td>Category Meta ordering анх зөвхөн name байсан.</td>
+        <td><code>sort_order</code> талбар + migration 0003; query <code>order_by</code>.</td>
+        <td>Home screenshot</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>«40% хүртэл хямдрал» гэж хатуу бичигдсэн, бодит 14%-тай зөрүүтэй.</td>
+        <td>Template дотор тогтмол тоо.</td>
+        <td><code>max_discount</code> context-оор DB-ээс тооцож, <code>{{ max_discount|default:0 }}</code> болгосон.</td>
+        <td>Hero badge -14%</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>AI API унасан үед чат хуудас 500 буцаах эрсдэлтэй.</td>
+        <td>Зөвхөн <code>AIError</code> барьж, JSON/HTTP алдаа бүрэн хамрагдаагүй.</td>
+        <td><code>RequestException</code>, <code>Timeout</code>, <code>KeyError/IndexError/TypeError</code>, ерөнхий <code>Exception</code> бүгд fallback.</td>
+        <td>Fallback тест 4/4</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Ижил бүтээгдэхүүнийг хоёр удаа захиалахад unique constraint зөрчигдөх эрсдэлтэй.</td>
+        <td>Сагс нь product id-гаар түлхүүрлэгдсэн ч DB түвшний constraint хэрэгтэй.</td>
+        <td><code>UniqueConstraint(fields=["order", "product"])</code> нэмсэн.</td>
+        <td>Migration + тест</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 18. Илэрсэн алдаа, шалтгаан, засвар, баталгаа.</div>
+
+  <h3>9.1. Хамгийн чухал засвар — эрхийн ялгаа</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        Эрхийн алдаа нь функциональ бус, харин хэрэглэгчийн туршлагад шууд нөлөөлдөг
+        байсан. Anonymous хэрэглэгч «Бүтээгдэхүүн нэмэх» товч дээр дарвал 403
+        хуудас харж, яагаад болохгүйг ойлгохгүй байв. Зөв зан төлөв нь login
+        хуудас руу <code>next</code> параметртэй шилжүүлэх, харин нэвтэрсэн
+        энгийн хэрэглэгчид 403 өгөх юм.
+      </p>
+      <p>
+        Үүнийг <code>handle_no_permission()</code> дотор
+        <code>request.user.is_authenticated</code> шалгаж шийдсэн. Одоо
+        Anonymous → login, non-staff → 403, staff → CRUD. Тестээр гурван
+        төлөвийг тус тусад нь баталгаажуулсан.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout">
+        <div class="label">Сургамж</div>
+        <p>
+          «Эрхгүй» гэдэг нь үргэлж 403 гэсэн үг биш. Хэрэглэгч хэн болохоос
+          хамаарч redirect эсвэл 403 гэж ялгах нь зөв. Мөн тест бичихдээ зөвхөн
+          staff success биш, anonymous ба non-staff төлөвийг заавал шалгах
+          хэрэгтэй.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h3>9.2. Алдаанаас сурсан зүйл</h3>
+  <ul class="tight">
+    <li><strong>Өгөгдлийн бүрэн бүтэн байдал:</strong> UI шалгалт хангалтгүй;
+      DB constraint, <code>clean()</code>, transaction бүгд хэрэгтэй.</li>
+    <li><strong>Гадаад үйлчилгээ:</strong> API, email, file upload зэрэг бүх
+      гадаад хүчин зүйлд timeout, retry, fallback төлөвлөх ёстой.</li>
+    <li><strong>Environment:</strong> DEBUG=True/False ялгаа нь 404, static,
+      media, ALLOWED_HOSTS-д нөлөөлдөг тул хоёр горимд шалгах хэрэгтэй.</li>
+    <li><strong>Visual test:</strong> screenshot нь automated test-ээр баригдахгүй
+      layout, overflow, lazy image асуудлыг илрүүлдэг.</li>
+    <li><strong>Монгол хэл:</strong> орчуулга биш, formatting (₮, огноо, кирилл
+      фонт) хамт шийдэх ёстой.</li>
+  </ul>
+</section>

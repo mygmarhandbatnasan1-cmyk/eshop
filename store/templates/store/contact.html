@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Холбоо барих — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span><span>Холбоо барих</span>
+    </nav>
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">Бидэнтэй холбогдох</p>
+        <h1>Танд юугаар туслах вэ?</h1>
+        <p class="page-sub">Захиалга, хүргэлт, баталгааны талаар бидэнтэй холбогдоорой.
+          Ажлын өдөр 24 цагийн дотор хариулна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-5">
+        <div class="contact-cards">
+          <a class="contact-card" href="tel:77001234">
+            <span class="contact-icon"><i class="bi bi-telephone"></i></span>
+            <div><small>Утас</small><strong>7700-1234</strong><p>Даваа–Бямба, 09:00–20:00</p></div>
+          </a>
+          <a class="contact-card" href="mailto:hello@eshop.mn">
+            <span class="contact-icon"><i class="bi bi-envelope"></i></span>
+            <div><small>Имэйл</small><strong>hello@eshop.mn</strong><p>24 цагийн дотор хариулна</p></div>
+          </a>
+          <div class="contact-card">
+            <span class="contact-icon"><i class="bi bi-geo-alt"></i></span>
+            <div><small>Хаяг</small><strong>Сүхбаатар дүүрэг, 1-р хороо</strong><p>EShop төв, Улаанбаатар</p></div>
+          </div>
+          <a class="contact-card" href="{% url 'store:assistant' %}">
+            <span class="contact-icon accent"><i class="bi bi-stars"></i></span>
+            <div><small>AI туслах</small><strong>Шууд хариулт авах</strong><p>24/7, монгол хэлээр</p></div>
+            <i class="bi bi-arrow-up-right contact-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h2 class="form-card-title"><i class="bi bi-chat-left-text"></i> Мессеж илгээх</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }} <span>*</span></label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span>*</span></label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.subject.id_for_label }}">{{ form.subject.label }} <span>*</span></label>
+                {{ form.subject }}
+                {% for error in form.subject.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }} <span>*</span></label>
+                {{ form.message }}
+                {% for error in form.message.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+            </div>
+            <button class="btn btn-accent btn-lg mt-4" type="submit">Илгээх <i class="bi bi-send"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-faq">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-4">
+        <p class="eyebrow">Түгээмэл асуултууд</p>
+        <h2 class="faq-title">Хурдан хариултууд</h2>
+        <p class="muted">Хариултаа олоогүй бол AI туслахаас асуугаарай.</p>
+        <a class="section-link" href="{% url 'store:assistant' %}">AI туслах <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion faq-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Өнөөдөр захиалбал хотод хэзээ хүргэх вэ?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Улаанбаатар хотод ажлын өдөр 24 цагийн дотор хүргэнэ. 18:00 цагаас өмнө өгсөн захиалгыг тухайн өдөртөө, дараа нь өгсөн захиалгыг дараагийн ажлын өдөрт хүргэнэ.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Хүргэлтийн төлбөрийг яаж тооцдог вэ?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">100,000₮-өөс дээш захиалгад Улаанбаатар хотод хүргэлт үнэгүй. Түүнээс доош захиалгад 15,000₮ төлнө. Хөдөө орон нутаг руу шуудангийн зардал тусад нь тооцогдоно.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Үйлдвэрийн баталгаа ямар гэмтэлд үйлчлэх вэ?</button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Бүх бүтээгдэхүүн 12 сарын үйлдвэрийн баталгаатай. Баталгааны хугацаанд үйлдвэрийн гэмтэл гарвал үнэгүй засварлана.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Бараагаа хэд хоногийн дотор сольж болох вэ?</button></h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Тийм. Хүлээн авснаас хойш 14 хоногийн дотор анхны байдалтай, сав баглаа боодолтой барааг буцаах эсвэл солих боломжтой.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Бараагаа авахдаа дансаар төлж болох уу?</button></h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Захиалга баталгаажсаны дараа барааг хүлээн авах үед бэлнээр эсвэл банкны шилжүүлгээр төлнө. Нэхэмжлэлийг имэйлээр илгээнэ.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}EShop — Төхөөрөмжөө сонгоорой{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-glow hero-glow-one"></div>
+  <div class="hero-glow hero-glow-two"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="pulse"></span> EShop · Технологийн дэлгүүр</p>
+      <h1>Өдөр бүрт тань<br><span class="accent-text">тохирох технологи</span></h1>
+      <p class="hero-lead">
+        Ажилдаа, хичээлдээ эсвэл чөлөөт цагаараа ашиглах төхөөрөмжөө олоорой. Загвар, үнэ, үлдэгдлийг нэг дороос харьцуулаарай.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="{% url 'store:shop' %}">
+          Бүх бараа <i class="bi bi-arrow-right"></i>
+        </a>
+        {% if max_discount %}
+        <a class="btn btn-ghost" href="{% url 'store:shop' %}?sort=sale">
+          <i class="bi bi-tag"></i> {{ max_discount }}% хүртэл хямдрал
+        </a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{% url 'store:assistant' %}">
+          <i class="bi bi-stars"></i> AI туслах
+        </a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>{{ product_count }}</dt><dd>Бүтээгдэхүүн</dd></div>
+        <div><dt>24 цаг</dt><dd>Хотын хүргэлт</dd></div>
+        <div><dt>1 жил</dt><dd>Баталгаа</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-frame">
+        {% if hero_product %}
+          <a href="{{ hero_product.get_absolute_url }}" class="stage-image">
+            {% if hero_product.image %}
+              <img src="{{ hero_product.image.url }}" alt="{{ hero_product.name }}">
+            {% endif %}
+          </a>
+          {% if hero_product.is_sale %}
+            <div class="stage-badge">
+              <span>Хямдрал</span>
+              <strong>-{{ hero_product.discount_percent }}%</strong>
+            </div>
+          {% endif %}
+          <div class="stage-product">
+            <p>{{ hero_product.category.name }} · {{ hero_product.brand }}</p>
+            <h2>{{ hero_product.name }}</h2>
+            <div class="stage-price">
+              <span>{{ hero_product.current_price|floatformat:0|intcomma }}₮</span>
+              {% if hero_product.is_sale %}
+                <del>{{ hero_product.price|floatformat:0|intcomma }}₮</del>
+              {% endif %}
+            </div>
+            <a href="{{ hero_product.get_absolute_url }}">Дэлгэрэнгүй <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+        {% endif %}
+        <div class="stage-note"><i class="bi bi-star-fill"></i> Албан ёсны баталгаа · 14 хоног буцаалт</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container">
+    <div class="benefits-grid">
+      <div class="benefit">
+        <span class="benefit-icon"><i class="bi bi-truck"></i></span>
+        <div><h2>Үнэгүй хүргэлт</h2><p>100,000₮-өөс дээш захиалгад</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><i class="bi bi-shield-check"></i></span>
+        <div><h2>1 жил баталгаа</h2><p>Манай дэлгүүрийн брэндүүд</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><i class="bi bi-arrow-repeat"></i></span>
+        <div><h2>14 хоног буцаалт</h2><p>Асуудалгүй солих боломж</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><i class="bi bi-chat-dots"></i></span>
+        <div><h2>AI туслах</h2><p>Тохиромжтой бүтээгдэхүүн санал</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Ангилал</p>
+        <h2>Юу хайж байна вэ?</h2>
+      </div>
+      <a class="section-link" href="{% url 'store:shop' %}">Бүгдийг харах <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="category-grid">
+      {% for category in categories|slice:":4" %}
+        <a class="category-card" href="{% url 'store:shop' %}?category={{ category.slug }}">
+          <span class="category-icon"><i class="bi {{ category.icon|default:'bi-grid' }}"></i></span>
+          <span class="category-name">{{ category.name }}</span>
+          <span class="category-count">{{ category.total }} бүтээгдэхүүн</span>
+          <i class="bi bi-arrow-up-right category-arrow"></i>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-products">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Онцлох</p>
+        <h2>Сонирхоод үзэх загварууд</h2>
+      </div>
+      <a class="section-link" href="{% url 'store:shop' %}">Бүх бүтээгдэхүүн <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3 g-lg-4 row-cols-2 row-cols-lg-4">
+      {% for product in featured_products %}
+        <div class="col">{% include "store/_product_card.html" %}</div>
+      {% empty %}
+        <div class="col-12"><p class="muted">Одоогоор бүтээгдэхүүн бүртгэгдээгүй байна.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if sale_products %}
+<section class="section section-sale">
+  <div class="container">
+    <div class="sale-banner">
+      <div class="sale-copy">
+        <p class="eyebrow light">Хямдралтай</p>
+        <h2>Одоогийн хямдрал<br><span>{{ max_discount|default:0 }}% хүртэл.</span></h2>
+        <p>Хуучин болон шинэ үнийг харьцуулж, төсөвтөө тохирох загвараа сонгоорой.</p>
+        <a class="btn btn-light" href="{% url 'store:shop' %}?sort=sale">Хямдруулсан бараа <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sale-products">
+        {% for product in sale_products %}
+          <a class="sale-mini" href="{{ product.get_absolute_url }}">
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% endif %}
+            <span>
+              <small>{{ product.category.name }}</small>
+              <strong>{{ product.name }}</strong>
+              <em>-{{ product.discount_percent }}%</em>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="sale-orbit" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-ai">
+  <div class="container">
+    <div class="ai-promo">
+      <div class="ai-promo-copy">
+        <p class="eyebrow light"><i class="bi bi-stars"></i> Хиймэл оюун</p>
+        <h2>Хаанаас эхлэхээ<br>мэдэхгүй байна уу?</h2>
+        <p>Ямар төхөөрөмж хайж байгаагаа бичээрэй. AI туслахаас үнэ, хямдрал, хүргэлтийн талаар асууж болно.</p>
+        <div class="ai-points">
+          <span><i class="bi bi-check2"></i> 24/7 хариулт</span>
+          <span><i class="bi bi-check2"></i> Каталогт тулгуурласан</span>
+          <span><i class="bi bi-check2"></i> Монгол хэлээр</span>
+        </div>
+        <a class="btn btn-accent" href="{% url 'store:assistant' %}">AI туслахтай ярих <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="ai-promo-chat" aria-hidden="true">
+        <div class="chat-window">
+          <div class="chat-window-head">
+            <span class="chat-avatar"><i class="bi bi-stars"></i></span>
+            <div><strong>EShop AI</strong><small>Жишээ яриа</small></div>
+          </div>
+          <div class="chat-bubble user">{% if hero_product %}Онцлох загвар ямар үнэтэй вэ?{% else %}Хотод хүргэлт бий юу?{% endif %}</div>
+          <div class="chat-bubble bot">
+            {% if hero_product %}
+              <strong>{{ hero_product.name }}</strong> одоо <strong>{{ hero_product.current_price|floatformat:0|intcomma }}₮</strong>.
+              <a class="chat-link" href="{{ hero_product.get_absolute_url }}">Загварыг үзэх <i class="bi bi-arrow-up-right"></i></a>
+            {% else %}Улаанбаатарт ажлын өдөр 24 цагийн дотор хүргэнэ.{% endif %}
+          </div>
+          <div class="chat-input-mock"><span>Асуултаа бичнэ үү...</span><i class="bi bi-send"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand-strip">
+  <div class="container brand-strip-inner">
+    <p>Албан ёсны дистрибьютер</p>
+    <div class="brand-logos">
+      <span>Apple</span><span>Samsung</span><span>Sony</span><span>JBL</span><span>Lenovo</span><span>LG</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

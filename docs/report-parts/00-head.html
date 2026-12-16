@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="F.CSM344 Бие даалт №2">
+<meta name="description" content="EShop — Цахим дэлгүүр. Django динамик e-commerce систем ба AI худалдан авалтын туслах.">
+<title>EShop — Цахим дэлгүүр | Бие даалт №2</title>
+<style>
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Manrope; src: url("../store/static/vendor/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-cyrillic.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Inter; src: url("../store/static/vendor/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    --ink: #121212;
+    --paper: #f6f3ed;
+    --surface: #ffffff;
+    --accent: #e8451f;
+    --accent-dark: #c93614;
+    --muted: #6a6258;
+    --line: #e2dbcf;
+    --sage: #2f6b4f;
+    --soft: #f1ece3;
+    --code: #181818;
+  }
+
+  @page {
+    size: A4;
+    margin: 21mm 17mm 18mm 17mm;
+    background: #ffffff;
+    @top-left {
+      content: "F.CSM344 · ВЕБ БА ХИЙМЭЛ ОЮУН";
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      letter-spacing: 0.09em;
+      color: #8b8378;
+      vertical-align: bottom;
+      padding-bottom: 3mm;
+    }
+    @top-right {
+      content: string(section);
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      letter-spacing: 0.03em;
+      color: #8b8378;
+      vertical-align: bottom;
+      padding-bottom: 3mm;
+    }
+    @bottom-left {
+      content: "EShop — Цахим дэлгүүр · Бие даалт №2";
+      font-family: Manrope, sans-serif;
+      font-size: 6.5pt;
+      color: #9b9388;
+      vertical-align: top;
+      padding-top: 3mm;
+    }
+    @bottom-right {
+      content: "Хуудас " counter(page) " / " counter(pages);
+      font-family: Manrope, sans-serif;
+      font-size: 6.8pt;
+      color: #6a6258;
+      vertical-align: top;
+      padding-top: 3mm;
+    }
+  }
+
+  @page cover {
+    margin: 0;
+    background: #121212;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @top-right { content: "Агуулга"; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.62;
+    color: #272727;
+    background: #ffffff;
+  }
+
+  h1, h2, h3, h4, .display {
+    font-family: Manrope, sans-serif;
+    color: var(--ink);
+    line-height: 1.16;
+    margin: 0;
+  }
+  h2 {
+    font-size: 26pt;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    string-set: section content();
+  }
+  h3 {
+    font-size: 13.2pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 7mm 0 2.2mm;
+  }
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 800;
+    margin: 5mm 0 1.4mm;
+  }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3.4mm; padding-left: 5.6mm; }
+  li { margin-bottom: 1.15mm; }
+  strong { color: var(--ink); }
+  em { color: #4a453e; }
+  a { color: var(--accent-dark); text-decoration: none; }
+  small { font-size: 8pt; color: var(--muted); }
+
+  code {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 8.1pt;
+    background: #f0ece4;
+    padding: 0.25mm 1.1mm;
+    border-radius: 1.5px;
+    color: #302a24;
+    word-break: break-word;
+  }
+  pre {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.6pt;
+    line-height: 1.55;
+    background: var(--code);
+    color: #eee9df;
+    padding: 4.5mm 5mm;
+    border-radius: 3mm;
+    margin: 3mm 0 4mm;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  pre .c { color: #9d968b; }
+  pre .k { color: #ff9a7a; }
+  pre .s { color: #b7d8a8; }
+  pre .n { color: #e9c46a; }
+
+  .cover {
+    page: cover;
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    background: #121212;
+    color: #f6f3ed;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 210mm; height: 297mm;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 24mm 24mm;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -56mm; top: 92mm;
+    width: 150mm; height: 150mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,69,31,.48), rgba(232,69,31,0) 68%);
+  }
+  .cover-top {
+    position: absolute;
+    top: 17mm; left: 18mm; right: 18mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 0.35mm solid rgba(246,243,237,.25);
+    padding-bottom: 5mm;
+    z-index: 2;
+  }
+  .cover-top .uni {
+    font-family: Manrope, sans-serif;
+    font-size: 7.3pt;
+    letter-spacing: 0.08em;
+    line-height: 1.55;
+    color: #cfc7bb;
+  }
+  .cover-top .uni b { color: #ffffff; font-size: 8.2pt; letter-spacing: 0.04em; }
+  .cover-top .code {
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    color: #e7dfd3;
+    text-align: right;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+  .cover-main {
+    position: absolute;
+    left: 18mm; top: 54mm;
+    width: 104mm;
+    z-index: 3;
+  }
+  .cover-kicker {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    padding: 2.2mm 3.4mm;
+    border-radius: 99px;
+    margin-bottom: 8mm;
+  }
+  .cover h1 {
+    color: #ffffff;
+    font-size: 53pt;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    margin: 0 0 6mm;
+  }
+  .cover h1 .dot { color: var(--accent); }
+  .cover-lead {
+    font-size: 11.2pt;
+    line-height: 1.55;
+    color: #cfc7bb;
+    max-width: 92mm;
+    margin-bottom: 9mm;
+  }
+  .cover-tags {
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    letter-spacing: 0.04em;
+    color: #eee7db;
+  }
+  .cover-tags span {
+    display: inline-block;
+    border: 0.3mm solid rgba(246,243,237,.28);
+    border-radius: 99px;
+    padding: 1.4mm 2.8mm;
+    margin: 0 1.2mm 1.8mm 0;
+  }
+  .cover-card {
+    position: absolute;
+    right: 14mm; top: 64mm;
+    width: 70mm;
+    height: 154mm;
+    background: #f6f3ed;
+    border-radius: 5mm;
+    padding: 6mm 5mm 5mm;
+    transform: rotate(-2.2deg);
+    box-shadow: 0 8mm 20mm rgba(0,0,0,.35);
+    z-index: 4;
+  }
+  .cover-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Manrope, sans-serif;
+    font-size: 6.7pt;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: #6a6258;
+  }
+  .cover-card-top .badge {
+    background: var(--accent);
+    color: #fff;
+    padding: 1.2mm 2.2mm;
+    border-radius: 99px;
+    font-size: 6.8pt;
+  }
+  .cover-card img {
+    display: block;
+    width: 58mm;
+    height: 86mm;
+    object-fit: cover;
+    border-radius: 2.5mm;
+    margin: 5mm auto 4mm;
+    background: #e7dfd3;
+  }
+  .cover-card .cat {
+    font-family: Manrope, sans-serif;
+    font-size: 6.3pt;
+    letter-spacing: .08em;
+    color: #8b8378;
+    text-transform: uppercase;
+  }
+  .cover-card h3 {
+    font-size: 10.3pt;
+    line-height: 1.25;
+    margin: 1.3mm 0 2.2mm;
+  }
+  .cover-card .price {
+    font-family: Manrope, sans-serif;
+    font-size: 11pt;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cover-card .price s {
+    font-size: 8.2pt;
+    color: #9b9388;
+    font-weight: 500;
+    margin-left: 1.5mm;
+  }
+  .cover-card .linkline {
+    margin-top: 3mm;
+    padding-top: 2.5mm;
+    border-top: 0.25mm solid #ddd5c7;
+    font-family: Manrope, sans-serif;
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #38332d;
+  }
+  .cover-bottom {
+    position: absolute;
+    left: 18mm; right: 18mm; bottom: 16mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 3;
+    color: #cfc7bb;
+    font-size: 7.1pt;
+  }
+  .cover-bottom .student-box {
+    border-top: 0.35mm solid rgba(246,243,237,.28);
+    padding-top: 3.5mm;
+    width: 118mm;
+    line-height: 1.9;
+  }
+  .cover-bottom .student-box b {
+    color: #ffffff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: .02em;
+  }
+  .cover-bottom .date {
+    font-family: Manrope, sans-serif;
+    font-size: 8pt;
+    color: #f0e9dd;
+    text-align: right;
+    line-height: 1.7;
+  }
+  .cover-note {
+    position: absolute;
+    left: 18mm; top: 180mm;
+    width: 100mm;
+    border-left: 0.8mm solid var(--accent);
+    padding-left: 4mm;
+    color: #a9a093;
+    font-size: 7pt;
+    line-height: 1.6;
+    z-index: 3;
+  }
+
+  .toc-page {
+    page: toc;
+    break-before: page;
+    padding-top: 3mm;
+  }
+  .toc-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 0.7mm solid var(--ink);
+    padding-bottom: 4mm;
+    margin-bottom: 8mm;
+  }
+  .toc-head h1 {
+    font-size: 41pt;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+  .toc-head p {
+    margin: 0;
+    text-align: right;
+    font-family: Manrope, sans-serif;
+    font-size: 7.4pt;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .toc {
+    margin-top: 2mm;
+  }
+  .toc a {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 10.2pt;
+    font-weight: 650;
+    color: #2b2b2b;
+    padding: 2.5mm 0 2.5mm;
+    border-bottom: 0.25mm solid var(--line);
+  }
+  .toc a::before {
+    content: attr(data-num);
+    display: inline-block;
+    width: 13mm;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 8.3pt;
+    letter-spacing: .04em;
+  }
+  .toc a::after {
+    content: leader(". ") target-counter(attr(href), page);
+    color: #837b70;
+    font-size: 8.8pt;
+  }
+  .toc .appendix { margin-top: 4mm; }
+  .toc .appendix::before { content: "Х"; }
+  .toc-info {
+    margin-top: 12mm;
+    display: flex;
+    gap: 5mm;
+  }
+  .toc-info > div {
+    flex: 1;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    padding: 4mm 4.5mm;
+  }
+  .toc-info .k {
+    font-family: Manrope, sans-serif;
+    font-size: 6.4pt;
+    letter-spacing: .1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.8mm;
+  }
+  .toc-info .v {
+    font-family: Manrope, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .toc-note {
+    margin-top: 7mm;
+    padding: 4mm 5mm;
+    background: #f8efe9;
+    border-left: 0.8mm solid var(--accent);
+    font-size: 7.6pt;
+    color: #5b5248;
+    line-height: 1.65;
+  }
+
+  .section {
+    break-before: page;
+    padding-top: 2mm;
+  }
+  .section-head {
+    border-bottom: 0.7mm solid var(--ink);
+    padding-bottom: 4mm;
+    margin-bottom: 7mm;
+  }
+  .section-head .num {
+    font-family: Manrope, sans-serif;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 2mm;
+  }
+  .section-head h2 {
+    max-width: 170mm;
+  }
+  .section-head .sub {
+    font-family: Manrope, sans-serif;
+    font-size: 8.2pt;
+    color: var(--muted);
+    margin-top: 2.5mm;
+  }
+  .lead {
+    font-size: 11.6pt;
+    line-height: 1.55;
+    color: #3a352f;
+    margin-bottom: 6mm;
+  }
+  .dropcap::first-letter {
+    float: left;
+    font-family: Manrope, sans-serif;
+    font-size: 30pt;
+    font-weight: 800;
+    line-height: .85;
+    padding: 1mm 2.2mm 0 0;
+    color: var(--accent);
+  }
+
+  .figure {
+    break-inside: avoid;
+    margin: 5mm 0 6mm;
+  }
+  .figure img {
+    display: block;
+    width: 100%;
+    border: 0.25mm solid var(--line);
+    border-radius: 2.5mm;
+    background: var(--paper);
+  }
+  .figure .frame {
+    padding: 1.4mm;
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    background: #fff;
+  }
+  .figure figcaption {
+    font-family: Manrope, sans-serif;
+    font-size: 7.1pt;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 2.5mm;
+  }
+  .figure figcaption b { color: var(--ink); }
+  .figure.narrow { width: 80%; margin-left: auto; margin-right: auto; }
+  .figure.mid { width: 88%; margin-left: auto; margin-right: auto; }
+  .shot-shadow img { box-shadow: 0 1.5mm 5mm rgba(18,18,18,.10); }
+
+  .split {
+    display: flex;
+    gap: 7mm;
+    align-items: flex-start;
+    margin: 4mm 0 3mm;
+  }
+  .split > .col { flex: 1; }
+  .split > .wide { flex: 1.35; }
+  .split > .narrow { flex: .85; }
+
+  .metric-grid {
+    display: flex;
+    gap: 3mm;
+    margin: 5mm 0 7mm;
+  }
+  .metric {
+    flex: 1;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    padding: 4mm 4.2mm;
+  }
+  .metric .n {
+    font-family: Manrope, sans-serif;
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .metric .l {
+    font-family: Manrope, sans-serif;
+    font-size: 6.5pt;
+    letter-spacing: .06em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 2mm;
+    line-height: 1.45;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0 5mm;
+    font-size: 8.1pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+  th {
+    background: var(--ink);
+    color: #fff;
+    font-family: Manrope, sans-serif;
+    font-size: 7.1pt;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: .02em;
+    padding: 2.3mm 2.4mm;
+  }
+  td {
+    padding: 2.1mm 2.4mm;
+    border-bottom: 0.25mm solid var(--line);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fbf9f5; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.center, th.center { text-align: center; }
+  .table-note {
+    font-size: 7.2pt;
+    color: var(--muted);
+    margin-top: -3mm;
+    margin-bottom: 5mm;
+  }
+  .tag {
+    display: inline-block;
+    font-family: Manrope, sans-serif;
+    font-size: 6.3pt;
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: .8mm 1.8mm;
+    border-radius: 99px;
+    background: #f0ece4;
+    color: #4a443d;
+    white-space: nowrap;
+  }
+  .tag.ok { background: #e4efe6; color: #24513a; }
+  .tag.ai { background: #ffe6de; color: #a72d10; }
+  .tag.dark { background: #121212; color: #fff; }
+
+  .callout {
+    background: var(--paper);
+    border-left: 0.9mm solid var(--accent);
+    border-radius: 0 2.5mm 2.5mm 0;
+    padding: 4.2mm 5mm;
+    margin: 4.5mm 0 5.5mm;
+    break-inside: avoid;
+    font-size: 8.6pt;
+    line-height: 1.6;
+  }
+  .callout .label {
+    font-family: Manrope, sans-serif;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: .1em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.dark {
+    background: #171717;
+    color: #e4ddd2;
+    border-left-color: var(--accent);
+  }
+  .callout.dark strong { color: #fff; }
+  .callout.success {
+    background: #edf4ee;
+    border-left-color: var(--sage);
+  }
+  .callout.success .label { color: var(--sage); }
+
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { position: relative; padding-left: 6mm; margin-bottom: 1.5mm; }
+  .checklist li::before {
+    content: "✓";
+    position: absolute; left: 0;
+    color: var(--sage);
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 8.5pt;
+  }
+
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 2.2mm;
+    margin: 4mm 0 6mm;
+    break-inside: avoid;
+  }
+  .flow .step {
+    flex: 1;
+    background: #fff;
+    border: 0.25mm solid var(--line);
+    border-top: 0.9mm solid var(--accent);
+    border-radius: 0 0 2.5mm 2.5mm;
+    padding: 3.2mm 3.2mm;
+  }
+  .flow .step .k {
+    font-family: Manrope, sans-serif;
+    font-size: 6pt;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .flow .step b {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 8.2pt;
+    margin: 1.2mm 0 .8mm;
+    line-height: 1.3;
+  }
+  .flow .step span {
+    font-size: 7pt;
+    color: var(--muted);
+    line-height: 1.45;
+    display: block;
+  }
+
+  .prompt {
+    background: #f3efe7;
+    border: 0.25mm dashed #c8bfb2;
+    border-radius: 3mm;
+    padding: 4mm 4.5mm;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.3pt;
+    line-height: 1.58;
+    color: #4c453c;
+    margin: 3mm 0 5mm;
+    break-inside: avoid;
+  }
+  .prompt b { font-family: Manrope, sans-serif; color: var(--ink); }
+
+  .quote {
+    font-family: Manrope, sans-serif;
+    font-size: 17pt;
+    line-height: 1.35;
+    letter-spacing: -.03em;
+    color: var(--ink);
+    border-left: 1.2mm solid var(--accent);
+    padding-left: 7mm;
+    margin: 7mm 0;
+  }
+  .quote small { display: block; font-family: Inter, sans-serif; font-size: 7.5pt; letter-spacing: 0; margin-top: 3mm; }
+
+  .kicker {
+    font-family: Manrope, sans-serif;
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+  }
+  .fine {
+    font-size: 7.1pt;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .divider {
+    height: 0.25mm;
+    background: var(--line);
+    margin: 6mm 0;
+  }
+  .avoid { break-inside: avoid; }
+  .tight li { margin-bottom: .7mm; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); }
+  .center { text-align: center; }
+  .mb0 { margin-bottom: 0; }
+  .mt0 { margin-top: 0; }
+  .small-table { font-size: 7.6pt; }
+  .small-table th, .small-table td { padding: 1.7mm 2mm; }
+
+  .appendix { break-before: page; }
+  .appendix .section-head h2 { font-size: 24pt; }
+  .student-line {
+    display: inline-block;
+    border-bottom: 0.25mm solid #948b7f;
+    min-width: 65mm;
+  }
+
+  .refs { padding-left: 0; list-style: none; counter-reset: ref; }
+  .refs li {
+    counter-increment: ref;
+    position: relative;
+    padding-left: 9mm;
+    margin-bottom: 3mm;
+    font-size: 8.2pt;
+    line-height: 1.55;
+  }
+  .refs li::before {
+    content: "[" counter(ref) "]";
+    position: absolute; left: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 7.3pt;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .screenshot-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+  }
+  .screenshot-index div {
+    width: 49%;
+    background: var(--paper);
+    border: 0.25mm solid var(--line);
+    border-radius: 2mm;
+    padding: 2.6mm 3mm;
+    font-family: Manrope, sans-serif;
+    font-size: 7.2pt;
+    line-height: 1.5;
+  }
+  .screenshot-index b { color: var(--accent); margin-right: 2mm; }
+
+  .end-mark {
+    margin-top: 12mm;
+    text-align: center;
+    font-family: Manrope, sans-serif;
+    font-size: 7pt;
+    letter-spacing: .18em;
+    color: #9a9287;
+  }
+  .end-mark b { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="uni">
+      <b>ШИНЖЛЭХ УХААН ТЕХНОЛОГИЙН ИХ СУРГУУЛЬ</b><br>
+      Мэдээлэл холбооны технологийн сургууль
+    </div>
+    <div class="code">
+      F.CSM344 · ВЕБ БА ХИЙМЭЛ ОЮУН<br>
+      БИЕ ДААЛТ №2 · 2026 ОНЫ НАМАР
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <span class="cover-kicker">DJANGO + AI · E-COMMERCE</span>
+    <h1>Цахим<br>дэлгүүр<span class="dot">.</span></h1>
+    <p class="cover-lead">
+      EShop — бүтээгдэхүүн, захиалга, хайлт, сагс, төлбөр болон
+      AI худалдан авалтын туслахыг нэгтгэсэн бүрэн ажиллагаатай
+      динамик веб систем.
+    </p>
+    <div class="cover-tags">
+      <span>Django 6.1</span><span>Bootstrap 5.3</span><span>SQLite</span><span>OpenAI-compatible API</span>
+    </div>
+  </div>
+
+  <div class="cover-card">
+    <div class="cover-card-top"><span>ОНЦЛОХ БҮТЭЭГДЭХҮҮН</span><span class="badge">-14%</span></div>
+    <img src="../media/products/samsung-galaxy-s25-ultra.jpg" alt="Samsung Galaxy S25 Ultra">
+    <div class="cat">Утас · Samsung</div>
+    <h3>Samsung Galaxy S25 Ultra</h3>
+    <div class="price">3,000,000₮ <s>3,500,000₮</s></div>
+    <div class="linkline">Дэлгэрэнгүй харах →</div>
+  </div>
+
+  <div class="cover-note">
+    Энэхүү тайлан нь хичээлийн Бие даалт №2-ын хүрээнд боловсруулсан
+    EShop төслийн дизайн, системийн шинжилгээ, хэрэгжүүлэлт,
+    AI модуль болон туршилтын үр дүнг баримтжуулна.
+  </div>
+
+  <div class="cover-bottom">
+    <div class="student-box">
+      <b>Оюутны мэдээлэл</b><br>
+      Нэр: <span class="student-line">&nbsp;</span><br>
+      Анги / бүлэг: <span class="student-line" style="min-width:48mm">&nbsp;</span><br>
+      Багш: <span class="student-line" style="min-width:56mm">&nbsp;</span>
+    </div>
+    <div class="date">
+      Улаанбаатар хот<br>
+      2026 оны 12 сарын 15
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section class="toc-page">
+  <div class="toc-head">
+    <h1>Агуулга</h1>
+    <p>F.CSM344 · Бие даалт №2<br>EShop — Цахим дэлгүүр</p>
+  </div>
+
+  <div class="toc">
+    <a href="#s1" data-num="01">Удиртгал</a>
+    <a href="#s2" data-num="02">Өмнөх ажлын товч</a>
+    <a href="#s3" data-num="03">Дизайны харьцуулалт ба өөрчлөлт</a>
+    <a href="#s4" data-num="04">Системийн шинжилгээ ба загварчлал</a>
+    <a href="#s5" data-num="05">Төслийн бүтэц ба технологийн сонголт</a>
+    <a href="#s6" data-num="06">Хэрэгжүүлэлт</a>
+    <a href="#s7" data-num="07">Хиймэл оюуны модуль</a>
+    <a href="#s8" data-num="08">Туршилт ба үр дүн</a>
+    <a href="#s9" data-num="09">Илэрсэн алдаа ба засвар</a>
+    <a href="#s10" data-num="10">Дүгнэлт</a>
+    <a href="#s11" data-num="11">Ашигласан материал</a>
+    <a class="appendix" href="#appendix">Хавсралт</a>
+  </div>
+
+  <div class="toc-info">
+    <div><div class="k">Хүрээ</div><div class="v">5 модель · 20 route<br>36 автомат тест</div></div>
+    <div><div class="k">Технологи</div><div class="v">Python 3.14 · Django 6.1<br>SQLite · Bootstrap 5.3</div></div>
+    <div><div class="k">AI</div><div class="v">OpenAI-compatible<br>+ catalogue fallback</div></div>
+  </div>
+
+  <div class="toc-note">
+    <b>Уншихад:</b> Тайлангийн үндсэн 11 бүлэг, хавсралт, 30 гаруй зураг, 20 гаруй хүснэгтийг
+    хамарна. Бүх дэлгэцийн зураг 2026 оны 12 сарын 15-ны байдлаар бодит ажиллаж буй
+    системээс авсан. Доогуур зураастай талбаруудыг оюутан өөрийн мэдээлэлээр бөглөнө.
+  </div>
+</section>

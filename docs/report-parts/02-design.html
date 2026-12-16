@@ -1,0 +1,133 @@
+<!-- ===================== 3. DESIGN ===================== -->
+<section class="section" id="s3">
+  <div class="section-head">
+    <span class="num">03 / ДИЗАЙН</span>
+    <h2>Дизайны харьцуулалт ба өөрчлөлт</h2>
+    <div class="sub">Эх Bootstrap загвар ба EShop-ийн шинэ визуал систем</div>
+  </div>
+
+  <p class="lead">
+    Дизайны зорилго нь «хямдхан онлайн дэлгүүр» гэсэн сэтгэгдэл төрүүлэхгүйгээр,
+    техникийн бүтээгдэхүүнийг итгэлтэй, ойлгомжтой, монгол хэрэглэгчид ойр
+    хэлээр танилцуулах байв. Эх загварын ерөнхий бүтцийг хадгалсан ч өнгө,
+    типографи, зураг, агуулга, харилцан үйлдлийг бүрэн шинэчилсэн.
+  </p>
+
+  <figure class="figure shot-shadow">
+    <img src="../design/comparison-before-after.png" alt="EShop сайтын өмнөх ба дараах байдлын харьцуулалт">
+    <figcaption><b>Зураг 1.</b> Сайтын өмнөх ба дараах байдал. Зүүн: Start Bootstrap-ийн статик EShop загвар. Баруун: Django дээр хөгжүүлсэн EShop-ийн нүүр хуудас (1440 px).</figcaption>
+  </figure>
+
+  <h3>3.1. Өмнөх ба дараах байдлын харьцуулалт</h3>
+  <table>
+    <thead><tr><th style="width:19%">Шалгуур</th><th style="width:37%">Өмнөх — Start Bootstrap</th><th>Дараах — EShop Django</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Агуулга</strong></td><td>HTML дотор хатуу бичигдсэн, англи текст, placeholder бүтээгдэхүүн.</td><td>Category, Product, Order, ChatMessage өгөгдлийн сангаас динамикаар; монгол хэл.</td></tr>
+      <tr><td><strong>Брэндинг</strong></td><td>Start Bootstrap-ийн төвийг сахисан хар/цагаан, ерөнхий look.</td><td>EShop лого, улбар шар <code>#E8451F</code> accent, бараан navbar, цайвар цаасан фон.</td></tr>
+      <tr><td><strong>Hero хэсэг</strong></td><td>«Shop in style» төвлөрсөн, бүтээгдэхүүнтэй холбоогүй.</td><td>«Чанартай технологи, нэг дороос.» — онцлох бүтээгдэхүүний карт, үнэ, хямдрал, 24 цагийн хүргэлт.</td></tr>
+      <tr><td><strong>Бүтээгдэхүүн</strong></td><td>4 карт, ижил placeholder, одтой үнэлгээ, ажиллахгүй cart.</td><td>8 карт, бодит зураг, үнэ, хямдрал, нөөц, ангилал, quick add; шүүлт ба pagination.</td></tr>
+      <tr><td><strong>Навигаци</strong></td><td>Home, About, Shop, Cart — статик линк.</td><td>Нүүр, Дэлгүүр, AI туслах (AI badge), Бидний тухай, Холбоо барих; хайлт, сагс, account menu.</td></tr>
+      <tr><td><strong>AI</strong></td><td>Байхгүй.</td><td>Тусдаа AI туслах хуудас, бүтээгдэхүүний AI санал, чат түүх.</td></tr>
+      <tr><td><strong>Responsive</strong></td><td>Bootstrap grid, 3 багана.</td><td>4 / 2 / 1 багана; 375, 768, 1440 px-д тусгайлан шалгасан.</td></tr>
+      <tr><td><strong>Хэрэглэгчийн урсгал</strong></td><td>Хуудас хооронд шилжихээс өөр үйлдэлгүй.</td><td>Хайх → шүүх → сагслах → нэвтрэх → checkout → захиалга хянах.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 3. Дизайн ва функциональ өөрчлөлтийн харьцуулалт.</div>
+
+  <h3>3.2. Дизайны систем</h3>
+  <figure class="figure">
+    <img src="../design/design-board.png" alt="EShop дизайны системийн самбар">
+    <figcaption><b>Зураг 2.</b> EShop дизайны систем: өнгөний палитр, типографи, компонент, desktop ба mobile дэлгэцийн жишээ.</figcaption>
+  </figure>
+
+  <div class="split">
+    <div class="col">
+      <h3>Өнгө ба материал</h3>
+      <table class="small-table">
+        <thead><tr><th>Токен</th><th>Утга</th><th>Хэрэглээ</th></tr></thead>
+        <tbody>
+          <tr><td>Ink</td><td><code>#121212</code></td><td>Navbar, hero, гарчиг</td></tr>
+          <tr><td>Paper</td><td><code>#F6F3ED</code></td><td>Хуудасны фон, карт</td></tr>
+          <tr><td>Surface</td><td><code>#FFFFFF</code></td><td>Цагаан карт, форм</td></tr>
+          <tr><td>Accent</td><td><code>#E8451F</code></td><td>Үнэ, товч, badge</td></tr>
+          <tr><td>Sage</td><td><code>#2F6B4F</code></td><td>Нөөц, амжилт</td></tr>
+          <tr><td>Line</td><td><code>#E2DBCF</code></td><td>Хүрээ, хуваагч</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <h3>Типографи ба хэлбэр</h3>
+      <p>
+        Гарчигт <strong>Manrope</strong> (200–800), үндсэн текстэд
+        <strong>Inter</strong> (100–900) ашигласан. Хоёр фонт хоёулаа кирилл
+        үсгийг дэмждэг тул монгол текст гажихгүй. Hero гарчиг 46–76 px,
+        картын радиус 18 px, товч 999 px бүтэн дугуй, хэсгийн зай 80 px.
+      </p>
+      <ul class="tight">
+        <li><strong>Scale:</strong> 46 / 34 / 24 / 18 / 15 / 13 px</li>
+        <li><strong>Spacing:</strong> 4, 8, 12, 16, 24, 32, 48, 80 px</li>
+        <li><strong>Radius:</strong> 12, 18, 24, 999 px</li>
+        <li><strong>Grid:</strong> 12 баганат Bootstrap + custom max-width 1320 px</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>3.3. Дизайны шийдвэрийн үндэслэл</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        <strong>1. Итгэл ба технологийн мэдрэмж.</strong> Бараан hero нь
+        техникийн бүтээгдэхүүнд тохирох «ухаалаг, чанартай» дүр төрхийг өгдөг.
+        Харин бүх каталог цайвар, дулаан фон дээр байрлаж, өдөр тутмын худалдан
+        авалтад эвтэй байна.
+      </p>
+      <p>
+        <strong>2. Нэг accent өнгө.</strong> Улбар шар нь үнэ, хямдрал, үндсэн
+        үйлдэл гэсэн гурван чухал зүйлийг ялгахад хэрэглэгдэнэ. Ногоон нь зөвхөн
+        нөөц, амжилтын мессежид; бусад өнгө багатай байснаар анхаарал сарнидаггүй.
+      </p>
+      <p>
+        <strong>3. Бодит бүтээгдэхүүний зураг.</strong> Placeholder 450×300 хайрцаг
+        биш, нэг стильд бэлтгэсэн 1200×1200 бүтээгдэхүүний зураг ашигласан.
+        Ингэснээр каталог нэг брэндийн мэт харагдана.
+      </p>
+    </div>
+    <div class="col">
+      <p>
+        <strong>4. Монгол хэлний хэмнэл.</strong> Кирилл үсгийн өндөр, үгийн урт
+        нь англиас өөр тул line-height 1.62, гарчгийн letter-spacing сөрөг
+        утгаар тохируулсан. Үнэ <code>3,000,000₮</code> хэлбэрээр, мянгатын
+        таслалтай.
+      </p>
+      <p>
+        <strong>5. Тодорхой төлөв.</strong> Бүтээгдэхүүн «Бэлэн», «Дууссан»,
+        «Онцлох», «-14%» гэсэн шошготой. AI хариулт «Демо горим» эсвэл
+        «AI API» гэсэн эх сурвалжтай тул хэрэглэгч хариултын гарал үүслийг мэднэ.
+      </p>
+      <p>
+        <strong>6. Хүртээмж.</strong> Товчны тодорхой focus, alt текст, aria-label,
+        өнгөний контраст, 44 px-ээс багагүй touch target, гар утсан дээр
+        hamburger цэс.
+      </p>
+    </div>
+  </div>
+
+  <div class="quote">
+    «Загварыг хуулах биш, хэрэглэгчийн урсгалд тохируулан дахин бодох.»
+    <small>Дизайны үндсэн шийдвэр — гоо зүйг бизнес логиктой холбох.</small>
+  </div>
+
+  <h3>3.4. Компонентын өөрчлөлт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:22%">Компонент</th><th>Өмнө</th><th>Дараа</th></tr></thead>
+    <tbody>
+      <tr><td>Product card</td><td>450×300 саарал placeholder, од, үнэ</td><td>1200×1200 зураг, ангилал, нөөц, хямдрал, quick add, hover effect</td></tr>
+      <tr><td>Hero</td><td>Төвлөрсөн том текст</td><td>Зүүн талд мессеж + CTA, баруун талд бүтээгдэхүүний интерактив карт</td></tr>
+      <tr><td>Navbar</td><td>Гурван линк, Cart товч</td><td>Logo, 5 линк, AI badge, search, cart count, account dropdown</td></tr>
+      <tr><td>Footer</td><td>Энгийн нэг мөр</td><td>Дөрвөн багана: брэнд, дэлгүүр, тусламж, холбоо барих + төлбөрийн шошго</td></tr>
+      <tr><td>Message</td><td>Байхгүй</td><td>Bootstrap alert, dismiss, tag-аар өнгөлсөн</td></tr>
+      <tr><td>Empty state</td><td>Байхгүй</td><td>Сагс, захиалга, хайлтад тусгай тайлбар ба CTA</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 4. Гол компонентуудын өөрчлөлт.</div>
+</section>

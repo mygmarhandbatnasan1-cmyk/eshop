@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Захиалга баталгаажуулах — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span>
+      <a href="{% url 'store:cart' %}">Сагс</a><span>/</span><span>Захиалга</span>
+    </nav>
+    <div class="checkout-steps">
+      <span class="done"><i class="bi bi-check2"></i> Сагс</span>
+      <span class="line"></span>
+      <span class="active">2. Хаяг ба төлбөр</span>
+      <span class="line"></span>
+      <span>3. Баталгаажуулалт</span>
+    </div>
+    <h1>Захиалга баталгаажуулах</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h2 class="form-card-title"><i class="bi bi-geo-alt"></i> Хүргэлтийн мэдээлэл</h2>
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }} <span>*</span></label>
+                {{ form.full_name }}
+                {% for error in form.full_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }} <span>*</span></label>
+                {{ form.phone }}
+                {% for error in form.phone.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span>*</span></label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.address.id_for_label }}">{{ form.address.label }} <span>*</span></label>
+                {{ form.address }}
+                {% for error in form.address.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.comment.id_for_label }}">{{ form.comment.label }}</label>
+                {{ form.comment }}
+                {% for error in form.comment.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+              </div>
+            </div>
+
+            <div class="payment-note">
+              <i class="bi bi-cash-coin"></i>
+              <div>
+                <strong>Төлбөрийн хэлбэр</strong>
+                <p>Захиалга баталгаажсаны дараа барааг хүлээн авах үед бэлнээр
+                  эсвэл банкны шилжүүлгээр төлнө.</p>
+              </div>
+            </div>
+
+            <button class="btn btn-accent btn-lg w-100" type="submit">
+              Захиалга өгөх <i class="bi bi-check2-circle"></i>
+            </button>
+            <p class="form-footnote">Үргэлжлүүлснээр та <a href="{% url 'store:about' %}">үйлчилгээний нөхцөл</a>-ийг зөвшөөрч байна.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="summary-card checkout-summary">
+          <h2>Таны захиалга <span>{{ count }} ширхэг</span></h2>
+          <div class="order-mini-list">
+            {% for item in items %}
+              <div class="order-mini">
+                <div class="order-mini-media">
+                  {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
+                  <span>{{ item.quantity }}</span>
+                </div>
+                <div>
+                  <p>{{ item.product.name }}</p>
+                  <small>{{ item.product.category.name }}</small>
+                </div>
+                <strong>{{ item.line_total|floatformat:0|intcomma }}₮</strong>
+              </div>
+            {% endfor %}
+          </div>
+          <dl class="summary-lines">
+            <div><dt>Барааны дүн</dt><dd>{{ subtotal|floatformat:0|intcomma }}₮</dd></div>
+            <div><dt>Хүргэлт</dt><dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }}₮{% else %}<span class="free-text">Үнэгүй</span>{% endif %}</dd></div>
+            <div class="summary-total"><dt>Нийт</dt><dd>{{ grand_total|floatformat:0|intcomma }}₮</dd></div>
+          </dl>
+          <div class="summary-trust">
+            <span><i class="bi bi-shield-check"></i> Аюулгүй</span>
+            <span><i class="bi bi-truck"></i> 24 цаг</span>
+            <span><i class="bi bi-arrow-repeat"></i> 14 хоног</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

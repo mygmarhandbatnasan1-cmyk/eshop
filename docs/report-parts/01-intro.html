@@ -1,0 +1,217 @@
+<!-- ===================== 1. INTRODUCTION ===================== -->
+<section class="section" id="s1">
+  <div class="section-head">
+    <span class="num">01 / УДИРТГАЛ</span>
+    <h2>Удиртгал</h2>
+    <div class="sub">Бие даалтын зорилго, хүрээ, хүлээгдэж буй үр дүн</div>
+  </div>
+
+  <p class="lead dropcap">
+    Энэхүү тайлан нь <strong>F.CSM344 «Веб ба хиймэл оюун»</strong> хичээлийн
+    <strong>Бие даалт №2</strong>-ын хүрээнд боловсруулсан <strong>EShop — Цахим
+    дэлгүүр</strong> төслийн тайлан юм. Ажлын гол зорилго нь хичээлийн EShop
+    загварыг Django framework дээр шилжүүлж, өгөгдлийн сантай холбосон, бүрэн
+    ажиллагаатай цахим дэлгүүр болгон хөгжүүлэх, мөн худалдан авагчид тусалдаг
+    хиймэл оюуны модуль нэгтгэх байв.
+  </p>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="n">5</div><div class="l">өгөгдлийн модель<br>3 хамааралтай хүснэгт</div></div>
+    <div class="metric"><div class="n">20</div><div class="l">нэрлэсэн route<br>slug ба int динамик зам</div></div>
+    <div class="metric"><div class="n">15</div><div class="l">бүтээгдэхүүн<br>7 ангилал, seed өгөгдөл</div></div>
+    <div class="metric"><div class="n">36</div><div class="l">автомат тест<br>бүгд амжилттай</div></div>
+  </div>
+
+  <h3>1.1. Ажлын зорилго</h3>
+  <p>
+    Статик Bootstrap загвар нь дизайны санааг харуулж чаддаг ч бүтээгдэхүүн нэмэх,
+    засах, хайх, сагслах, захиалга үүсгэх, хэрэглэгчийг таних боломжгүй. Тиймээс
+    энэхүү ажилд дараах зорилтуудыг тавьсан:
+  </p>
+  <ul class="tight">
+    <li>Бүтээгдэхүүн, ангилал, захиалга, захиалгын мөр, AI чат мессежийг өгөгдлийн
+      санд хадгалж, бүх контентыг динамикаар гаргах;</li>
+    <li>хайлт, ангилалын шүүлт, үнээр эрэмбэлэх, хуудаслалт бүхий каталог
+      бүрдүүлэх;</li>
+    <li>session-д суурилсан сагс, захиалга бүртгэх, үлдэгдлийг гүйлгээний
+      (transaction) хүрээнд хасах;</li>
+    <li>бүртгэл, нэвтрэлт, зөвхөн ажилтанд нээлттэй бүтээгдэхүүний CRUD
+      хэрэгжүүлэх;</li>
+    <li>OpenAI-тай нийцэх API ашигласан AI туслах болон TF-IDF-д суурилсан
+      төстэй бүтээгдэхүүний санал болголт нэмэх;</li>
+    <li>гадаад AI үйлчилгээ унавал сайт зогсохгүй, каталогт тулгуурласан
+      детерминистик хариулт руу шилжих;</li>
+    <li>дизайныг монгол хэл, төгрөгийн тэмдэглэгээ, хэрэглэгчийн туршлагад
+      тохируулан дахин бодож, 375 / 768 / 1440 px-д шалгах.</li>
+  </ul>
+
+  <h3>1.2. Хүрээ ба хүлээгдэж буй үр дүн</h3>
+  <div class="split">
+    <div class="col">
+      <p>
+        Систем нь <strong>нээлттэй каталог</strong> (нүүр, дэлгүүр, бүтээгдэхүүний
+        дэлгэрэнгүй, танилцуулга, холбоо барих, AI туслах) ба
+        <strong>нэвтэрсэн хэрэглэгчийн хэсэг</strong> (сагс, checkout, миний
+        захиалга) гэсэн хоёр үндсэн урсгалтай. Харин бүтээгдэхүүн удирдах CRUD нь
+        зөвхөн <code>is_staff=True</code> хэрэглэгчид нээлттэй.
+      </p>
+      <p>
+        Хүлээгдэж буй үр дүн нь локал орчинд <code>runserver</code>-ээр ажиллах,
+        <code>loaddata seed</code> хийсний дараа 15 бүтээгдэхүүнтэйгээр бүрэн
+        ажиллах, шинэ орчинд <code>README.md</code>-ийн дагуу 5 минутын дотор
+        босгох боломжтой төсөл байв. Бүх нууц утга <code>.env</code>-д, өгөгдлийн
+        сангийн файл болон виртуал орчин git-д орохгүй байхаар тохируулсан.
+      </p>
+    </div>
+    <div class="col">
+      <div class="callout">
+        <div class="label">Хүргэх баримт бичиг</div>
+        <p><strong>Код:</strong> <code>eshop/</code> Django төсөл</p>
+        <p><strong>Тайлан:</strong> энэхүү PDF ба HTML хувилбар</p>
+        <p><strong>Дизайн:</strong> design board, before/after, ERD, sitemap</p>
+        <p><strong>Нотолгоо:</strong> 25+ дэлгэцийн зураг, тестийн гаралт</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>1.3. Хичээлийн шаардлагын хэрэгжилт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:33%">Шаардлага</th><th>Хэрэгжүүлэлт</th><th style="width:18%">Байршил</th></tr></thead>
+    <tbody>
+      <tr><td>3+ хамааралтай модель, migration, admin</td><td>Category → Product → OrderItem ← Order; ChatMessage. 3 migration, бүх модель admin-д бүртгэгдсэн.</td><td><code>store/models.py</code></td></tr>
+      <tr><td>10–15+ жишээ өгөгдөл</td><td>7 ангилал, 15 бүтээгдэхүүн, 2 демо хэрэглэгч, 2 захиалга.</td><td><code>store/fixtures/seed.json</code></td></tr>
+      <tr><td>Нэрлэсэн route, <code>{% url %}</code>, 2+ динамик зам</td><td>20 нэрлэсэн зам; <code>&lt;slug:slug&gt;</code>, <code>&lt;int:pk&gt;</code>; бүх линк <code>{% url %}</code>-ээр.</td><td><code>store/urls.py</code></td></tr>
+      <tr><td><code>get_object_or_404</code>, custom 404</td><td>Бүтээгдэхүүн, сагс, захиалгад ашигласан; <code>404.html</code> ба handler404.</td><td><code>store/views.py</code></td></tr>
+      <tr><td>5+ FBV/CBV, CRUD, search/filter, ModelForm, CSRF, messages</td><td>FBV 11, CBV 7; бүтээгдэхүүний бүрэн CRUD; хайлт/шүүлт/эрэмбэ; 5 ModelForm; CSRF бүх POST-д; messages 20+ газар.</td><td><code>views.py</code>, <code>forms.py</code></td></tr>
+      <tr><td>Auth, <code>@login_required</code>, <code>LoginRequiredMixin</code></td><td>Register, login, logout; checkout FBV decorator; orders CBV mixin; staff CRUD 403/redirect.</td><td><code>views.py</code></td></tr>
+      <tr><td><code>base.html</code>, extends/include, static, loops/ifs, filters</td><td>21 template; navbar/footer include; <code>date</code>, <code>truncatewords</code>, <code>default</code>, <code>humanize</code>.</td><td><code>store/templates/</code></td></tr>
+      <tr><td>AI модуль, API key .env, алдааны хамгаалалт</td><td>AI туслах + TF-IDF санал; key серверт; timeout, network, bad response, missing key бүгд fallback.</td><td><code>store/ai.py</code></td></tr>
+      <tr><td>Responsive 3 хэмжээ, дизайны харьцуулалт, тест</td><td>375 / 768 / 1440 px; before/after; 36 тест, 25+ screenshot.</td><td><code>docs/screens/</code></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 1. Бие даалтын шаардлага ба хэрэгжүүлэлтийн харгалзалт.</div>
+
+  <div class="callout success">
+    <div class="label">Гол үр дүн</div>
+    <p>
+      EShop нь зөвхөн харагдах загвар биш: бүтээгдэхүүн нэмэхээс эхлээд захиалга
+      үүсгэх, үлдэгдэл хасах, AI хариулт хадгалах хүртэлх бүх урсгал бодит
+      өгөгдлийн сан дээр ажиллана. AI модуль нь гадаад үйлчилгээгүй үед ч
+      каталогт тулгуурлан хариулах тул демо болон шалгалтын орчинд тогтвортой.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 2. PRIOR WORK ===================== -->
+<section class="section" id="s2">
+  <div class="section-head">
+    <span class="num">02 / ӨМНӨХ АЖИЛ</span>
+    <h2>Өмнөх ажлын товч</h2>
+    <div class="sub">Эх загвар, судалсан жишиг, статик сайтаас динамик систем рүү</div>
+  </div>
+
+  <p class="lead">
+    Ажлын эхлэл нь хичээлийн EShop tutorial-ийн <strong>Start Bootstrap Shop
+    Homepage</strong> загвар байв. Энэ нь Bootstrap 5 дээр бүтээсэн, нүүр хуудас,
+    бүтээгдэхүүний карт, навигаци, footer бүхий статик загвар юм. Дизайны хувьд
+    цэвэрхэн боловч бүтээгдэхүүн, үнэ, ангилал бүгд HTML дотор хатуу бичигдсэн,
+    англи хэл дээр, placeholder зурагтай байсан.
+  </p>
+
+  <div class="split">
+    <div class="col wide">
+      <h3>2.1. Эх загварын боломж</h3>
+      <ul class="tight">
+        <li><strong>Визуал хэл:</strong> хар hero, цайвар карт, Bootstrap-ийн стандарт
+          компонентууд, 3–4 баганат бүтээгдэхүүний grid.</li>
+        <li><strong>Навигаци:</strong> Home, About, Shop, Cart гэсэн энгийн цэс;
+          responsive hamburger цэс.</li>
+        <li><strong>Бүтээгдэхүүний карт:</strong> зураг, нэр, үнэ, sale badge,
+          одтой үнэлгээ, сагслах товч.</li>
+        <li><strong>Дахин ашиглах боломж:</strong> Bootstrap 5.3, responsive grid,
+          картын бүтэц, footer-ийн баганат зохион байгуулалт.</li>
+      </ul>
+    </div>
+    <div class="col narrow">
+      <div class="callout dark">
+        <div class="label">Эх загварын хязгаар</div>
+        <p>Статик HTML · англи текст · placeholder зураг · ажиллахгүй сагс · өгөгдлийн сан байхгүй · хайлт байхгүй · хэрэглэгч танихгүй · AI байхгүй.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>2.2. Судласан жишиг ба авсан шийдэл</h3>
+  <p>
+    Дизайн болон функциональ шийдлийг тодорхойлохын тулд гурван төрлийн жишгийг
+    харьцуулав: олон улсын том каталог, брэндийн монгол дэлгүүр, хичээлийн
+    Bootstrap загвар.
+  </p>
+  <table>
+    <thead><tr><th style="width:19%">Жишиг</th><th>Давуу тал</th><th>Сул тал</th><th style="width:24%">EShop-д авсан шийдэл</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Amazon</strong><br><span class="muted">том каталог</span></td>
+        <td>Олон шүүлт, хайлт, сагс, захиалгын түүх, санал болголт.</td>
+        <td>Мэдээлэл хэт нягт, шинэ хэрэглэгчид сэтгэл зүйн ачаалал өндөр.</td>
+        <td>Хайлт, ангилал, эрэмбэ, картын товч товчлол; хэт олон шүүлтгүй, 3 түвшний энгийн урсгал.</td>
+      </tr>
+      <tr>
+        <td><strong>Samsung Mongolia</strong><br><span class="muted">брэндийн дэлгүүр</span></td>
+        <td>Том бүтээгдэхүүний зураг, тод үнэ, сагс, харьцуулалт, брэндийн нэгдмэл өнгө.</td>
+        <td>Бүтээгдэхүүний төрөл цөөн, брэндээс хамааралтай; AI туслахгүй.</td>
+        <td>Hero дээр нэг онцлох бүтээгдэхүүн; карт бүрт үнэ, хямдрал, нөөцийн төлөв; AI туслах.</td>
+      </tr>
+      <tr>
+        <td><strong>Start Bootstrap EShop</strong><br><span class="muted">хичээлийн эх загвар</span></td>
+        <td>Цэвэр Bootstrap бүтэц, responsive grid, хялбар өргөтгөл.</td>
+        <td>Статик, англи, placeholder, ажиллахгүй сагс, өгөгдлийн сан байхгүй.</td>
+        <td>Бүтцийг хадгалж, Django template, DB, сагс, захиалга, AI, монгол контент нэмсэн.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 2. Жишиг сайтуудын харьцуулалт ба EShop-ийн шийдвэр.</div>
+
+  <h3>2.3. Статикаас динамик систем рүү</h3>
+  <p>
+    Эх загварыг шууд хуулахын оронд дараах гурван түвшний шилжилтийг хийсэн.
+    Нэгд, <strong>өгөгдлийн түвшин</strong>: бүтээгдэхүүн, ангилал, захиалга,
+    хэрэглэгч, чат мессежийг ORM-оор удирдах болсон. Хоёрт,
+    <strong>бизнес логикийн түвшин</strong>: session сагс, checkout, үлдэгдэл,
+    эрх, search/filter, AI fallback нэмсэн. Гуравт,
+    <strong>танилцуулгын түвшин</strong>: монгол хэл, төгрөгийн формат, брэндийн
+    өнгө, responsive зан төлөв, custom 404, empty state, message бүрэн шинэчилсэн.
+  </p>
+
+  <div class="callout">
+    <div class="label">Шилжилтийн зарчим</div>
+    <p>
+      «Дизайныг хадгал, бүтцийг сайжруул, агуулгыг монголчлох» гэсэн зарчмыг
+      баримталсан. Bootstrap-ийн grid ба картын санааг хадгалсан ч өнгө, фонт,
+      зай, картын харьцаа, товчны хэлбэрийг бүрэн шинээр тодорхойлсон.
+    </p>
+  </div>
+
+  <h3>2.4. Энэ ажилд шинээр нэмсэн зүйл</h3>
+  <div class="split">
+    <div class="col">
+      <ul class="checklist">
+        <li>5 модель, 3 migration, admin тохиргоо</li>
+        <li>Session сагс ба аюулгүй checkout</li>
+        <li>Хайлт, ангилал, эрэмбэ, pagination</li>
+        <li>Бүтээгдэхүүний бүрэн CRUD (staff)</li>
+        <li>Register, login, logout, 403/404</li>
+        <li>AI чат + TF-IDF санал болголт</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="checklist">
+        <li>Монгол хэл, ₮ формат, брэндийн дизайн</li>
+        <li>Base template, include, static, messages</li>
+        <li>375/768/1440 responsive шалгалт</li>
+        <li>36 автомат тест, custom test fixtures</li>
+        <li>README, seed fixture, screenshot script</li>
+        <li>AI эрсдэл ба нууц мэдээллийн тайлбар</li>
+      </ul>
+    </div>
+  </div>
+</section>

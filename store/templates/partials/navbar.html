@@ -1,0 +1,75 @@
+{% load static %}
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'store:home' %}">
+        <span class="brand-mark"><i class="bi bi-bag-fill"></i></span>
+        <span class="brand-text"><span class="brand-line">EShop<span class="brand-dot">.</span></span><small>цахим дэлгүүр</small></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Цэсийг нээх">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav site-links me-lg-auto">
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'store:home' %}">Нүүр</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.url_name == 'shop' or request.resolver_match.url_name == 'product_detail' %} active{% endif %}" href="{% url 'store:shop' %}">Дэлгүүр</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.url_name == 'assistant' %} active{% endif %}" href="{% url 'store:assistant' %}">
+              AI туслах <span class="ai-chip">AI</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'store:about' %}">Бидний тухай</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'store:contact' %}">Холбоо барих</a>
+          </li>
+        </ul>
+
+        <form class="nav-search" action="{% url 'store:shop' %}" method="get" role="search">
+          <i class="bi bi-search"></i>
+          <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Хайх..." aria-label="Хайх">
+        </form>
+
+        <div class="nav-actions">
+          <a class="icon-link" href="{% url 'store:cart' %}" aria-label="Сагс">
+            <i class="bi bi-bag"></i>
+            {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+          </a>
+
+          {% if user.is_authenticated %}
+            <div class="dropdown user-menu">
+              <button class="user-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="user-avatar">{{ user.username|slice:":1"|upper }}</span>
+                <span class="d-none d-xl-inline">{{ user.first_name|default:user.username }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><span class="dropdown-header">{{ user.get_full_name|default:user.username }}</span></li>
+                <li><a class="dropdown-item" href="{% url 'store:orders' %}"><i class="bi bi-receipt"></i> Миний захиалга</a></li>
+                {% if user.is_staff %}
+                  <li><a class="dropdown-item" href="{% url 'store:product_create' %}"><i class="bi bi-plus-square"></i> Бүтээгдэхүүн нэмэх</a></li>
+                  <li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-sliders"></i> Админ хэсэг</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right"></i> Гарах</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          {% else %}
+            <a class="login-link" href="{% url 'login' %}">Нэвтрэх</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

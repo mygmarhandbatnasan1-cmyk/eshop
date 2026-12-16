@@ -1,0 +1,283 @@
+<!-- ===================== 10. CONCLUSION ===================== -->
+<section class="section" id="s10">
+  <div class="section-head">
+    <span class="num">10 / ДҮГНЭЛТ</span>
+    <h2>Дүгнэлт</h2>
+    <div class="sub">Хүрсэн үр дүн, шаардлагын биелэлт, цаашдын боломж</div>
+  </div>
+
+  <p class="lead">
+    EShop төсөл нь статик Bootstrap загвараас эхэлж, өгөгдлийн сантай, эрхтэй,
+    AI модультай, responsive Django цахим дэлгүүр болж өргөжсөн. Ажлын гол үнэ
+    нь зөвхөн кодын хэмжээ биш, харин <strong>хэрэглэгчийн бүрэн урсгал</strong>
+    болон <strong>гадаад үйлчилгээ унасан ч ажиллах тогтвортой байдал</strong>
+    юм.
+  </p>
+
+  <h3>10.1. Хүрсэн үр дүн</h3>
+  <div class="split">
+    <div class="col">
+      <ul class="checklist">
+        <li>5 хамааралтай модель, 3 migration, бүрэн admin</li>
+        <li>7 ангилал, 15 бүтээгдэхүүн, 2 демо хэрэглэгч</li>
+        <li>20 нэрлэсэн route, slug/int динамик зам, 404</li>
+        <li>Хайлт, шүүлт, эрэмбэ, pagination</li>
+        <li>Session сагс, checkout, захиалгын түүх</li>
+        <li>Staff CRUD, ModelForm validation, messages</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="checklist">
+        <li>Register, login, logout, 403/404</li>
+        <li>AI чат, fallback, ChatMessage history</li>
+        <li>TF-IDF бүтээгдэхүүний санал</li>
+        <li>375 / 768 / 1440 responsive</li>
+        <li>36 автомат тест, 25+ screenshot</li>
+        <li>README, .env.example, seed, тайлан</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>10.2. Шаардлагын биелэлт</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:36%">Хичээлийн шаардлага</th><th style="width:15%">Төлөв</th><th>Тайлбар</th></tr></thead>
+    <tbody>
+      <tr><td>3+ хамааралтай модель, DB, admin</td><td><span class="tag ok">Бие</span></td><td>Category → Product → OrderItem ← Order; ChatMessage.</td></tr>
+      <tr><td>10–15+ өгөгдөл, migration</td><td><span class="tag ok">Бие</span></td><td>7 + 15 + 2 хэрэглэгч; 3 migration; seed fixture.</td></tr>
+      <tr><td>Нэрлэсэн route, 2+ динамик зам, 404</td><td><span class="tag ok">Бие</span></td><td>20 route, slug/int, get_object_or_404, 404.html.</td></tr>
+      <tr><td>5+ FBV/CBV, CRUD, search/filter, ModelForm</td><td><span class="tag ok">Бие</span></td><td>11 FBV, 7 CBV, staff CRUD, 3 ModelForm.</td></tr>
+      <tr><td>CSRF, messages, auth, login_required</td><td><span class="tag ok">Бие</span></td><td>Бүх POST form, 20+ message, @login_required, mixin.</td></tr>
+      <tr><td>base/extends/include, static, loops/ifs/filters</td><td><span class="tag ok">Бие</span></td><td>21 template, 3 filter, 2 include, responsive.</td></tr>
+      <tr><td>AI модуль, .env, алдааны хамгаалалт</td><td><span class="tag ok">Бие</span></td><td>assistant + TF-IDF; key .env; timeout/network/401 fallback.</td></tr>
+      <tr><td>Дизайн, 3 хэмжээ, тест, тайлан</td><td><span class="tag ok">Бие</span></td><td>design board, before/after, responsive; 36 тест; 11 бүлэг.</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">Хүснэгт 19. Шаардлагын эцсийн биелэлт.</div>
+
+  <h3>10.3. Хязгаарлалт</h3>
+  <p>
+    Одоогийн хувилбар нь хичээлийн демо, локал шалгалтад чиглэсэн. Бодит
+    production-д дараах зүйлийг нэмэх шаардлагатай:
+  </p>
+  <div class="split">
+    <div class="col">
+      <ul class="tight">
+        <li>Төлбөрийн гарц (QPay, банк, Stripe) — одоо зөвхөн захиалга бүртгэнэ.</li>
+        <li>Имэйл баталгаажуулалт, нууц үг сэргээх.</li>
+        <li>Захиалгын статусыг автоматжуулах, хүргэлтийн интеграци.</li>
+        <li>PostgreSQL + media storage + CDN.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul class="tight">
+        <li>AI-д tool calling: шууд DB query, сагслах.</li>
+        <li>Embedding/RAG, монгол хэлний fine-tune.</li>
+        <li>Admin dashboard, борлуулалтын тайлан.</li>
+        <li>WCAG audit, кэш, rate limit, monitoring.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>10.4. Цаашдын хөгжил</h3>
+  <p>
+    Дараагийн шатанд AI туслахыг зөвхөн «зөвлөгөө» биш, баталгаажсан
+    <strong>tool</strong>-той болгох нь зүйтэй. Жишээ нь хэрэглэгч «2 ширхэг
+    Samsung S25 сагслаад, хямд хүргэлттэй сонголт хий» гэвэл AI нь шууд
+    бүтээгдэхүүний ID-г DB-ээс хайж, сагсны API руу дамжуулах боломжтой.
+    Ингэхдээ хэрэглэгчийн зөвшөөрөл, audit log, эрхийн шалгалт заавал
+    хэрэгтэй.
+  </p>
+  <p>
+    Мөн дизайны талаар хэрэглэгчийн судалгаа хийж, бүтээгдэхүүний картын
+    мэдээллийн нягтрал, AI туслахын хариултын урт, checkout-ийн талбарын тоог
+    A/B тестээр оновчлох боломжтой. Одоогийн 36 тест дээр browser E2E
+    (Playwright) нэмж, checkout, AI, responsive-ийг CI дээр автоматжуулна.
+  </p>
+
+  <div class="quote">
+    «Сайн цахим дэлгүүр нь зөвхөн бүтээгдэхүүнээ харуулдаггүй — хэрэглэгчийн
+    итгэлийг алхам бүрт бүрдүүлдэг.»
+    <small>Төслийн үндсэн дүгнэлт.</small>
+  </div>
+
+  <div class="callout success">
+    <div class="label">Өөрийн үнэлгээ</div>
+    <p>
+      Хичээлийн шаардлагыг бүрэн хангасан. Код нь дахин ашиглагдах бүтэцтэй,
+      AI нь гадаад үйлчилгээгүй үед ч ажилладаг, дизайн нь монгол хэрэглэгчид
+      ойр, гурван breakpoint дээр тогтвортой. Цаашид production түвшинд
+      хүргэхийн тулд төлбөр, имэйл, deploy, AI tool calling нэмэх шаардлагатай.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 11. REFERENCES ===================== -->
+<section class="section" id="s11">
+  <div class="section-head">
+    <span class="num">11 / ЭХ СУРВАЛЖ</span>
+    <h2>Ашигласан материал</h2>
+    <div class="sub">Албан ёсны баримт бичиг, нээлттэй эх, дизайны лавлагаа</div>
+  </div>
+
+  <p class="lead">
+    Доорх эх сурвалжийг код, дизайн, AI интеграц, аюулгүй байдал, тестийн
+    шийдвэр гаргахад ашигласан. Бүх холбоос 2026 оны 12 сарын 15-ны байдлаар
+    шалгагдсан.
+  </p>
+
+  <ol class="refs">
+    <li>Django Software Foundation. <em>Django 6.1 Documentation — Models, Migrations, Views, Templates, Testing, Authentication.</em> <a href="https://docs.djangoproject.com/en/6.1/">https://docs.djangoproject.com/en/6.1/</a></li>
+    <li>Django Software Foundation. <em>Django Admin Documentation.</em> <a href="https://docs.djangoproject.com/en/6.1/ref/contrib/admin/">https://docs.djangoproject.com/en/6.1/ref/contrib/admin/</a></li>
+    <li>Bootstrap Team. <em>Bootstrap 5.3 Documentation — Grid, Components, Forms, Utilities.</em> <a href="https://getbootstrap.com/docs/5.3/">https://getbootstrap.com/docs/5.3/</a></li>
+    <li>Bootstrap Icons. <em>Official icon library.</em> <a href="https://icons.getbootstrap.com/">https://icons.getbootstrap.com/</a></li>
+    <li>Start Bootstrap. <em>Shop Homepage — Bootstrap 5 e-commerce template.</em> <a href="https://startbootstrap.com/template/shop-homepage">https://startbootstrap.com/template/shop-homepage</a></li>
+    <li>OpenAI. <em>Chat Completions API Reference.</em> <a href="https://platform.openai.com/docs/api-reference/chat">https://platform.openai.com/docs/api-reference/chat</a></li>
+    <li>OpenAI. <em>Prompt engineering best practices.</em> <a href="https://platform.openai.com/docs/guides/prompt-engineering">https://platform.openai.com/docs/guides/prompt-engineering</a></li>
+    <li>scikit-learn Developers. <em>TfidfVectorizer and cosine_similarity.</em> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html">https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html</a></li>
+    <li>Python Software Foundation. <em>Python 3.14 Documentation.</em> <a href="https://docs.python.org/3.14/">https://docs.python.org/3.14/</a></li>
+    <li>MDN Web Docs. <em>HTML, CSS, Responsive Design, Accessibility.</em> <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a></li>
+    <li>OWASP. <em>OWASP Top 10 — Web Application Security Risks.</em> <a href="https://owasp.org/www-project-top-ten/">https://owasp.org/www-project-top-ten/</a></li>
+    <li>Manrope Project. <em>Manrope variable font (SIL Open Font License).</em> <a href="https://fonts.google.com/specimen/Manrope">https://fonts.google.com/specimen/Manrope</a></li>
+    <li>Rasmus Andersson. <em>Inter typeface (SIL Open Font License).</em> <a href="https://rsms.me/inter/">https://rsms.me/inter/</a></li>
+    <li>W3C. <em>Web Content Accessibility Guidelines (WCAG) 2.2.</em> <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></li>
+  </ol>
+
+  <div class="callout">
+    <div class="label">Зургийн эх сурвалж</div>
+    <p>
+      Бүх дэлгэцийн зураг, design board, ERD, sitemap, before/after болон
+      responsive showcase нь энэхүү төслийн хүрээнд өөрсдөө бэлтгэсэн.
+      Бүтээгдэхүүний зургийг Pillow ашиглан үүсгэсэн бөгөөд бодит брэндийн
+      албан ёсны зураг биш, зөвхөн хичээлийн демо зориулалттай stylised
+      дүрслэл юм.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== APPENDIX ===================== -->
+<section class="appendix" id="appendix">
+  <div class="section-head">
+    <span class="num">ХАВСРАЛТ / APPENDIX</span>
+    <h2>Хавсралт</h2>
+    <div class="sub">GitHub, README, AI ашиглалтын мэдэгдэл, тестийн орчин</div>
+  </div>
+
+  <h3>A. GitHub репозитори</h3>
+  <table class="small-table">
+    <tbody>
+      <tr><td style="width:28%"><strong>Repository</strong></td><td><span class="student-line" style="min-width:110mm">&nbsp;</span></td></tr>
+      <tr><td><strong>Branch</strong></td><td><code>main</code></td></tr>
+      <tr><td><strong>Commit</strong></td><td><span class="student-line" style="min-width:70mm">&nbsp;</span> (эцсийн commit)</td></tr>
+      <tr><td><strong>Агуулга</strong></td><td>Django код, migrations, templates, static, seed fixture, README, design, docs/screens, тайлан.</td></tr>
+      <tr><td><strong>Оруулахгүй</strong></td><td><code>.env</code>, <code>.venv/</code>, <code>db.sqlite3</code>, <code>__pycache__</code>, upload-аас бусад түр файл.</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">
+    Тэмдэглэл: Репозиторийн холбоосыг эцсийн commit хийсний дараа дээрх хоосон
+    мөрөнд бичнэ. Хэрэв GitHub дээр байршуулаагүй бол ZIP архивыг хичээлийн
+    системд хавсаргана.
+  </p>
+
+  <h3>B. README-ийн товч агуулга</h3>
+  <div class="split">
+    <div class="col">
+      <h4>Суулгах</h4>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py loaddata seed
+python manage.py runserver</pre>
+    </div>
+    <div class="col">
+      <h4>Демо хэрэглэгч</h4>
+      <table class="small-table">
+        <thead><tr><th>Хэрэглэгч</th><th>Нууц үг</th><th>Эрх</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin</code></td><td><code>admin12345</code></td><td>Superuser</td></tr>
+          <tr><td><code>demo</code></td><td><code>demo12345</code></td><td>Энгийн</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Зөвхөн локал хөгжүүлэлтэд; production-д өөрчлөнө.</p>
+    </div>
+  </div>
+
+  <h4>Хуудасны жагсаалт</h4>
+  <div class="screenshot-index">
+    <div><b>01</b> <code>/</code> — Нүүр, hero, онцлох, AI блок</div>
+    <div><b>02</b> <code>/shop/</code> — Хайлт, шүүлт, каталог</div>
+    <div><b>03</b> <code>/shop/&lt;slug&gt;/</code> — Дэлгэрэнгүй + AI санал</div>
+    <div><b>04</b> <code>/assistant/</code> — AI туслах</div>
+    <div><b>05</b> <code>/cart/</code> — Сагс</div>
+    <div><b>06</b> <code>/checkout/</code> — Захиалга</div>
+    <div><b>07</b> <code>/orders/</code> — Миний захиалга</div>
+    <div><b>08</b> <code>/products/new/</code> — Staff CRUD</div>
+    <div><b>09</b> <code>/register/</code>, <code>/accounts/login/</code></div>
+    <div><b>10</b> <code>/admin/</code> — Django admin</div>
+  </div>
+
+  <h3>C. AI ашиглалтын ил тод мэдэгдэл</h3>
+  <div class="callout dark">
+    <div class="label">Disclosure</div>
+    <p>
+      Энэхүү бие даалтыг гүйцэтгэхдээ AI хэрэгслүүдийг <strong>туслах</strong>
+      зорилгоор ашигласан: код бүтцийн санал, Django алдааны тайлбар, монгол
+      текст засвар, дизайны хувилбар боловсруулах. Бүх код, өгөгдлийн загвар,
+      тест, дизайны шийдвэрийг оюутан өөрөө шалгаж, ажиллуулж, шаардлагад
+      нийцүүлэн өөрчилсөн.
+    </p>
+    <p>
+      AI-ийн үүсгэсэн текстийг шууд хуулахгүй, бодит кодын үр дүн, тестийн
+      гаралт, screenshot-той тулгаж баталгаажуулсан. API key, хувийн мэдээлэл,
+      нууц утгыг AI хэрэгсэлд оруулаагүй. Тайланд ашигласан бүх AI хариулт нь
+      каталогт тулгуурласан бөгөөд «Демо горим» эсвэл «AI API» гэсэн эх
+      сурвалжтай.
+    </p>
+  </div>
+
+  <h3>D. Тестийн орчин ба командууд</h3>
+  <table class="small-table">
+    <thead><tr><th style="width:28%">Зүйл</th><th>Утга</th></tr></thead>
+    <tbody>
+      <tr><td>OS</td><td>macOS (Apple Silicon)</td></tr>
+      <tr><td>Python</td><td>3.14.7 (venv)</td></tr>
+      <tr><td>Django</td><td>6.1.3</td></tr>
+      <tr><td>DB</td><td>SQLite (локал), PostgreSQL/Supabase (сонголтоор)</td></tr>
+      <tr><td>Тест</td><td><code>.venv/bin/python manage.py test -v 2</code></td></tr>
+      <tr><td>Системийн шалгалт</td><td><code>python manage.py check</code> — 0 issue</td></tr>
+      <tr><td>404 тест</td><td><code>DEBUG=False ALLOWED_HOSTS=127.0.0.1,localhost</code></td></tr>
+      <tr><td>Responsive</td><td>Chrome DevTools + Playwright 1440×900, 768×1024, 375×812</td></tr>
+      <tr><td>AI</td><td>OpenAI-compatible API эсвэл deterministic fallback</td></tr>
+    </tbody>
+  </table>
+
+  <h3>E. Дэлгэцийн зургийн индекс</h3>
+  <div class="screenshot-index">
+    <div><b>01</b> home-1440.png</div>
+    <div><b>02</b> home-768.png</div>
+    <div><b>03</b> home-375.png</div>
+    <div><b>04</b> shop-1440.png</div>
+    <div><b>05</b> shop-768.png</div>
+    <div><b>06</b> shop-375.png</div>
+    <div><b>07</b> product-1440.png</div>
+    <div><b>08</b> assistant-1440.png</div>
+    <div><b>09</b> cart-1440.png</div>
+    <div><b>10</b> checkout-1440.png</div>
+    <div><b>11</b> orders-1440.png</div>
+    <div><b>12</b> order-detail-1440.png</div>
+    <div><b>13</b> login-1440.png</div>
+    <div><b>14</b> register-1440.png</div>
+    <div><b>15</b> admin-products-1440.png</div>
+    <div><b>16</b> product-form-1440.png</div>
+    <div><b>17</b> 404-1440.png</div>
+    <div><b>18</b> mobile-menu-375.png</div>
+  </div>
+
+  <div class="end-mark">
+    <b>EShop</b> · ЦАХИМ ДЭЛГҮҮР · 2026
+  </div>
+</section>
+
+</body>
+</html>

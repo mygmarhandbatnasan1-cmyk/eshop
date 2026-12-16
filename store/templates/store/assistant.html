@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI туслах — EShop{% endblock %}
+
+{% block content %}
+<section class="assistant-head">
+  <div class="container">
+    <div class="assistant-head-inner">
+      <div>
+        <p class="eyebrow light"><i class="bi bi-stars"></i> Хиймэл оюун</p>
+        <h1>Худалдан авалтын AI туслах</h1>
+        <p>Сонирхсон загварынхаа үнэ, хямдралыг асуугаарай. Хүргэлт, төлбөр, буцаалтын талаар ч лавлаж болно.</p>
+      </div>
+      <div class="assistant-status">
+        {% if ai_enabled %}
+          <span class="status-pill live"><span class="dot"></span> AI API холбогдсон</span>
+          <small>Хариултыг {{ ai_model|default:"AI" }} загвар үүсгэнэ.</small>
+        {% else %}
+          <span class="status-pill demo"><span class="dot"></span> Демо горим</span>
+          <small>API түлхүүр байхгүй тул каталогт тулгуурласан хариулт өгнө.</small>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section assistant-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="chat-card">
+          <div class="chat-head">
+            <div class="chat-identity">
+              <span class="chat-avatar"><i class="bi bi-stars"></i></span>
+              <div>
+                <strong>EShop AI туслах</strong>
+                <small><span class="online-dot"></span> Асуултад бэлэн</small>
+              </div>
+            </div>
+            {% if messages_list %}
+              <form method="post" action="{% url 'store:assistant_clear' %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-secondary" type="submit">
+                  <i class="bi bi-trash3"></i> Түүх цэвэрлэх
+                </button>
+              </form>
+            {% endif %}
+          </div>
+
+          <div class="chat-body" id="chatBody" data-scroll-bottom>
+            {% if not messages_list %}
+              <div class="chat-empty">
+                <span class="chat-empty-icon"><i class="bi bi-chat-square-text"></i></span>
+                <h2>Юу хайж байна вэ?</h2>
+                <p>Сонирхож буй төхөөрөмжөө бичээрэй. Доорх асуултаас сонговол шууд илгээнэ.</p>
+                <div class="prompt-chips">
+                  {% for prompt in suggested_prompts %}
+                    <button type="button" class="prompt-chip" data-prompt="{{ prompt }}">{{ prompt }}</button>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            {% for message in messages_list %}
+              <div class="chat-message {{ message.role }}">
+                {% if message.role == 'assistant' %}
+                  <span class="message-avatar"><i class="bi bi-stars"></i></span>
+                {% endif %}
+                <div class="message-content">
+                  <div class="message-bubble">{{ message.content|linebreaks }}</div>
+                  <div class="message-meta">
+                    <span>{{ message.created_at|date:"H:i" }}</span>
+                    {% if message.role == 'assistant' and message.source == 'fallback' %}
+                      <span class="source-tag">каталогийн хариулт</span>
+                    {% elif message.role == 'assistant' %}
+                      <span class="source-tag api">AI API</span>
+                    {% endif %}
+                  </div>
+                </div>
+                {% if message.role == 'user' %}
+                  <span class="message-avatar user"><i class="bi bi-person"></i></span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <form class="chat-form" method="post" action="{% url 'store:assistant' %}">
+            {% csrf_token %}
+            <label for="chat-message" class="visually-hidden">Асуулт</label>
+            <textarea id="chat-message" name="message" rows="2" maxlength="500" required
+                      placeholder="Жишээ нь, ухаалаг цагнууд ямар үнэтэй вэ?"></textarea>
+            <button class="btn btn-accent chat-send" type="submit" aria-label="Илгээх">
+              <i class="bi bi-send"></i>
+            </button>
+          </form>
+          <p class="chat-hint">500 тэмдэгт хүртэл · Хариулт нь AI-аар үүсгэгддэг тул
+            үнэ, боломжийг бүтээгдэхүүний хуудаснаас баталгаажуулна уу.</p>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="assistant-side">
+          <div class="side-card">
+            <h2><i class="bi bi-lightbulb"></i> Захиалахаасаа өмнө</h2>
+            <ul class="question-list">
+              <li><button type="button" data-prompt>Хотын хүргэлт ямар үед үнэгүй вэ?</button></li>
+              <li><button type="button" data-prompt>Орон нутагт хүргэлт хэд хоногт очих вэ?</button></li>
+              <li><button type="button" data-prompt>Үйлдвэрийн гэмтэл гарвал баталгаа үйлчлэх үү?</button></li>
+              <li><button type="button" data-prompt>Хүлээж авахдаа шилжүүлгээр төлөх үү?</button></li>
+              <li><button type="button" data-prompt>Бараагаа буцаахад юу хэрэгтэй вэ?</button></li>
+            </ul>
+          </div>
+
+          <div class="side-card">
+            <h2><i class="bi bi-gear"></i> Хэрхэн ажилладаг вэ?</h2>
+            <ol class="step-list">
+              <li><span>1</span><p>Туслах таны асуултыг дэлгүүрийн мэдээлэлтэй тулгана.</p></li>
+              <li><span>2</span><p>AI холбогдохгүй үед каталог болон түгээмэл асуултын хариултыг ашиглана.</p></li>
+              <li><span>3</span><p>Хариулт өгөгдлийн санд хадгалагдаж, чатанд харагдана.</p></li>
+            </ol>
+          </div>
+
+          <div class="side-card side-note">
+            <h2><i class="bi bi-shield-lock"></i> Нууцлал</h2>
+            <p>Энэ хөтчөөр бичсэн асуулт, хариулт серверт хадгалагдана. Түүхээ арилгахын тулд “Түүх цэвэрлэх” товчийг дарна уу. Нууц үг, картын мэдээллээ бүү оруулаарай.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

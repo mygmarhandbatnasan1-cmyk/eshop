@@ -1,0 +1,58 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="{% url 'store:home' %}">
+          <span class="brand-mark"><i class="bi bi-bag-fill"></i></span>
+          <span>EShop<span class="brand-dot">.</span></span>
+        </a>
+        <p>Чанартай технологи, нэг дороос. Улаанбаатарын хамгийн хурдан хүргэлттэй цахим дэлгүүр.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Дэлгүүр</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'store:shop' %}">Бүх бүтээгдэхүүн</a></li>
+          {% for category in nav_categories %}
+            <li><a href="{% url 'store:shop' %}?category={{ category.slug }}">{{ category.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Тусламж</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'store:about' %}">Бидний тухай</a></li>
+          <li><a href="{% url 'store:contact' %}">Холбоо барих</a></li>
+          <li><a href="{% url 'store:assistant' %}">AI туслах</a></li>
+          <li><a href="{% url 'store:orders' %}">Миний захиалга</a></li>
+          <li><a href="{% url 'login' %}">Нэвтрэх</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Холбоо барих</h2>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt"></i> Улаанбаатар, Сүхбаатар дүүрэг, 1-р хороо</li>
+          <li><i class="bi bi-telephone"></i> <a href="tel:77001234">7700-1234</a></li>
+          <li><i class="bi bi-envelope"></i> <a href="mailto:hello@eshop.mn">hello@eshop.mn</a></li>
+          <li><i class="bi bi-clock"></i> Даваа–Бямба, 09:00–20:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 EShop. Бүх эрх хуулиар хамгаалагдсан.</p>
+      <div class="footer-meta">
+        <span><i class="bi bi-shield-check"></i> Аюулгүй төлбөр</span>
+        <span>Visa · Mastercard · QPay</span>
+        <span class="django-chip">Django + Bootstrap</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Хуудас олдсонгүй — EShop{% endblock %}
+
+{% block content %}
+<section class="section error-section">
+  <div class="container">
+    <div class="error-card">
+      <div class="error-code">404</div>
+      <p class="eyebrow">Хуудас олдсонгүй</p>
+      <h1>Энэ хуудас байхгүй юм шиг байна.</h1>
+      <p>Линк хуучирсан эсвэл хаяг буруу бичигдсэн байж магадгүй. Та доорх
+        товчоор дэлгүүр эсвэл нүүр хуудас руу буцаж болно.</p>
+      <div class="error-actions">
+        <a class="btn btn-accent btn-lg" href="{% url 'store:home' %}">Нүүр хуудас</a>
+        <a class="btn btn-outline-dark btn-lg" href="{% url 'store:shop' %}">Дэлгүүр үзэх</a>
+      </div>
+      <div class="error-help">
+        <span><i class="bi bi-stars"></i> AI туслах</span>
+        <a href="{% url 'store:assistant' %}">Юу хайж байгаагаа AI-аас асуугаарай <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

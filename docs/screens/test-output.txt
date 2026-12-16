@@ -1,0 +1,73 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 36 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: humanize, messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, store
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying store.0001_initial... OK
+  Applying store.0002_order_shipping... OK
+  Applying store.0003_alter_category_options_category_sort_order...test_clear_history (store.tests.AssistantTests.test_clear_history) ... ok
+test_empty_message_is_rejected (store.tests.AssistantTests.test_empty_message_is_rejected) ... ok
+test_fallback_answer_is_saved_to_history (store.tests.AssistantTests.test_fallback_answer_is_saved_to_history) ... ok
+test_fallback_covers_delivery_question (store.tests.AssistantTests.test_fallback_covers_delivery_question) ... ok
+test_login_page_uses_custom_form (store.tests.AuthTests.test_login_page_uses_custom_form) ... ok
+test_register_creates_and_logs_in_user (store.tests.AuthTests.test_register_creates_and_logs_in_user) ... ok
+test_add_product_stores_quantity_in_session (store.tests.CartTests.test_add_product_stores_quantity_in_session) ... ok
+test_cart_page_totals (store.tests.CartTests.test_cart_page_totals) ... ok
+test_out_of_stock_product_is_not_added (store.tests.CartTests.test_out_of_stock_product_is_not_added) ... ok
+test_quantity_cannot_exceed_stock (store.tests.CartTests.test_quantity_cannot_exceed_stock) ... ok
+test_update_and_remove (store.tests.CartTests.test_update_and_remove) ... ok
+test_checkout_creates_order_and_reduces_stock (store.tests.CheckoutTests.test_checkout_creates_order_and_reduces_stock) ... ok
+test_checkout_requires_login (store.tests.CheckoutTests.test_checkout_requires_login) ... ok
+test_checkout_validates_phone (store.tests.CheckoutTests.test_checkout_validates_phone) ... ok
+test_empty_cart_redirects_to_shop (store.tests.CheckoutTests.test_empty_cart_redirects_to_shop) ... ok
+test_short_message_is_rejected (store.tests.ContactTests.test_short_message_is_rejected) ... ok
+test_valid_contact_message_is_emailed (store.tests.ContactTests.test_valid_contact_message_is_emailed) ... ok
+test_category_absolute_url_points_to_filtered_shop (store.tests.ModelTests.test_category_absolute_url_points_to_filtered_shop) ... ok
+test_discount_properties (store.tests.ModelTests.test_discount_properties) ... ok
+test_order_totals_number_and_item_count (store.tests.ModelTests.test_order_totals_number_and_item_count) ... ok
+test_sale_price_must_be_lower_than_price (store.tests.ModelTests.test_sale_price_must_be_lower_than_price) ... ok
+test_slug_is_generated_and_kept_unique (store.tests.ModelTests.test_slug_is_generated_and_kept_unique) ... ok
+test_order_list_only_shows_own_orders (store.tests.OrderAccessTests.test_order_list_only_shows_own_orders) ... ok
+test_other_user_cannot_open_order_detail (store.tests.OrderAccessTests.test_other_user_cannot_open_order_detail) ... ok
+test_category_filter (store.tests.PublicPageTests.test_category_filter) ... ok
+test_custom_404_page_is_rendered (store.tests.PublicPageTests.test_custom_404_page_is_rendered) ... ok
+test_home_renders_catalogue (store.tests.PublicPageTests.test_home_renders_catalogue) ... ok
+test_price_sorting (store.tests.PublicPageTests.test_price_sorting) ... ok
+test_product_detail_and_unknown_slug (store.tests.PublicPageTests.test_product_detail_and_unknown_slug) ... ok
+test_search_matches_name_and_brand (store.tests.PublicPageTests.test_search_matches_name_and_brand) ... ok
+test_shop_lists_products_with_categories (store.tests.PublicPageTests.test_shop_lists_products_with_categories) ... ok
+test_anonymous_is_redirected_to_login (store.tests.StaffCrudTests.test_anonymous_is_redirected_to_login) ... ok
+test_non_staff_gets_403 (store.tests.StaffCrudTests.test_non_staff_gets_403) ... ok
+test_product_used_in_order_cannot_be_deleted (store.tests.StaffCrudTests.test_product_used_in_order_cannot_be_deleted) ... ok
+test_sale_validation_is_shown_in_form (store.tests.StaffCrudTests.test_sale_validation_is_shown_in_form) ... ok
+test_staff_can_create_update_and_delete (store.tests.StaffCrudTests.test_staff_can_create_update_and_delete) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 6.260s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

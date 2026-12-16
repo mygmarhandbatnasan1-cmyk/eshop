@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Бүтээгдэхүүн устгах — EShop{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="delete-card">
+      <span class="delete-icon"><i class="bi bi-trash3"></i></span>
+      <p class="eyebrow">Устгах үйлдэл</p>
+      <h1>«{{ object.name }}»-г устгах уу?</h1>
+      <p>Энэ үйлдлийг буцаах боломжгүй. Бүтээгдэхүүн захиалгын түүхэнд
+        бүртгэгдсэн бол систем устгахыг зөвшөөрөхгүй — тэр тохиолдолд
+        үлдэгдлийг 0 болгоно уу.</p>
+
+      <div class="delete-product">
+        {% if object.image %}<img src="{{ object.image.url }}" alt="{{ object.name }}">{% endif %}
+        <div>
+          <strong>{{ object.name }}</strong>
+          <span>{{ object.category.name }}{% if object.brand %} · {{ object.brand }}{% endif %}</span>
+        </div>
+        <em>{{ object.current_price|floatformat:0|intcomma }}₮</em>
+      </div>
+
+      <form method="post" class="delete-actions">
+        {% csrf_token %}
+        <button class="btn btn-danger btn-lg" type="submit"><i class="bi bi-trash3"></i> Тийм, устгах</button>
+        <a class="btn btn-outline-dark btn-lg" href="{{ object.get_absolute_url }}">Болих</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

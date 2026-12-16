@@ -1,0 +1,47 @@
+digraph Sitemap {
+  graph [bgcolor="#f6f3ed", fontname="Helvetica", rankdir=TB, nodesep=0.35,
+         ranksep=0.55, pad=0.4, dpi=170];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+        color="#d9d2c6", fillcolor="white", penwidth=1.3, margin="0.18,0.10"];
+  edge [color="#b9b0a3", penwidth=1.3, arrowsize=0.6];
+
+  Home [label="Нүүр  /\n", fillcolor="#121212", fontcolor="white", color="#121212"];
+
+  subgraph cluster_public {
+    label=<<B>Нээлттэй хуудсууд</B>>; fontsize=12; fontcolor="#e8451f";
+    color="#e6dfd4"; style="rounded,dashed"; margin=14;
+    Shop [label="Дэлгүүр  /shop/\nхайлт · шүүлт · эрэмбэ · pagination"];
+    Detail [label="Бүтээгдэхүүн  /shop/<slug>/\nAI ижил төстэй санал"];
+    Assistant [label="AI туслах  /assistant/\nчат · түүх · demo fallback"];
+    Cart [label="Сагс  /cart/\nsession, тоо, нийт дүн"];
+    About [label="Бидний тухай  /about/"];
+    Contact [label="Холбоо барих  /contact/\nModelForm + email"];
+  }
+
+  subgraph cluster_account {
+    label=<<B>Хэрэглэгчийн хэсэг</B>>; fontsize=12; fontcolor="#e8451f";
+    color="#e6dfd4"; style="rounded,dashed"; margin=14;
+    Register [label="Бүртгүүлэх  /register/"];
+    Login [label="Нэвтрэх  /accounts/login/"];
+    Checkout [label="Захиалга  /checkout/\n@login_required"];
+    Orders [label="Миний захиалга  /orders/\nLoginRequiredMixin"];
+    OrderDetail [label="Захиалгын дэлгэрэнгүй  /orders/<int:pk>/\nэзэмшигч эсвэл staff"];
+  }
+
+  subgraph cluster_staff {
+    label=<<B>Ажилтны хэсэг</B>>; fontsize=12; fontcolor="#e8451f";
+    color="#e6dfd4"; style="rounded,dashed"; margin=14;
+    Create [label="Бүтээгдэхүүн нэмэх  /products/new/"];
+    Edit [label="Засах  /products/<int:pk>/edit/"];
+    Delete [label="Устгах  /products/<int:pk>/delete/"];
+    Admin [label="Django admin  /admin/\n5 model бүртгэлтэй"];
+  }
+
+  Home -> Shop; Home -> Assistant; Home -> About; Home -> Contact; Home -> Cart;
+  Shop -> Detail; Detail -> Cart; Cart -> Checkout;
+  Checkout -> Orders; Orders -> OrderDetail;
+  Home -> Register; Register -> Login; Login -> Orders;
+  Shop -> Create [style=dashed, label="staff"];
+  Create -> Edit -> Delete;
+  Edit -> Admin [style=dashed];
+}

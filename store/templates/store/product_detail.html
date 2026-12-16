@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}{{ product.name }} — EShop{% endblock %}
+{% block description %}{{ product.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span>
+      <a href="{% url 'store:shop' %}">Дэлгүүр</a><span>/</span>
+      <a href="{% url 'store:shop' %}?category={{ product.category.slug }}">{{ product.category.name }}</a><span>/</span>
+      <span>{{ product.name }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section product-section">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-6">
+        <div class="product-gallery">
+          {% if product.is_sale %}
+            <span class="gallery-sale">-{{ product.discount_percent }}% хямдрал</span>
+          {% endif %}
+          <div class="gallery-main">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              <span class="product-placeholder"><i class="bi bi-box-seam"></i></span>
+            {% endif %}
+          </div>
+          <div class="gallery-meta">
+            <span><i class="bi bi-shield-check"></i> Албан ёсны баталгаа</span>
+            <span><i class="bi bi-truck"></i> 24 цагийн хүргэлт</span>
+            <span><i class="bi bi-arrow-repeat"></i> 14 хоног буцаалт</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="product-info">
+          <div class="product-tags">
+            <span class="tag-cat">{{ product.category.name }}</span>
+            {% if product.brand %}<span class="tag-brand">{{ product.brand }}</span>{% endif %}
+            {% if product.is_featured %}<span class="tag-featured"><i class="bi bi-star-fill"></i> Онцлох</span>{% endif %}
+          </div>
+          <h1>{{ product.name }}</h1>
+          <p class="product-excerpt">{{ product.description|truncatewords:30 }}</p>
+
+          <div class="product-price-box">
+            <div class="product-price">
+              <span class="now">{{ product.current_price|floatformat:0|intcomma }}₮</span>
+              {% if product.is_sale %}<del>{{ product.price|floatformat:0|intcomma }}₮</del>{% endif %}
+            </div>
+            {% if product.is_sale %}
+              <span class="save-pill">Хэмнэлт {{ product.saving|floatformat:0|intcomma }}₮</span>
+            {% endif %}
+          </div>
+
+          <p class="product-stock-line">
+            <span class="stock-dot {% if product.in_stock %}in{% else %}out{% endif %}"></span>
+            {% if product.in_stock %}Бэлэн байгаа · {{ product.stock }} ширхэг{% else %}Одоогоор дууссан{% endif %}
+          </p>
+
+          {% if product.in_stock %}
+            <form class="add-form" method="post" action="{% url 'store:cart_add' product.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <label for="quantity" class="form-label">Тоо ширхэг</label>
+              <select id="quantity" name="quantity" class="form-select quantity-select">
+                {% for number in quantity_options %}
+                  <option value="{{ number }}">{{ number }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-accent btn-lg flex-grow-1" type="submit">
+                <i class="bi bi-bag-plus"></i> Сагсанд нэмэх
+              </button>
+            </form>
+          {% else %}
+            <button class="btn btn-secondary btn-lg w-100" type="button" disabled>Үлдэгдэлгүй</button>
+          {% endif %}
+
+          <div class="product-perks">
+            <div><i class="bi bi-truck"></i><span><strong>Үнэгүй хүргэлт</strong>100,000₮-өөс дээш</span></div>
+            <div><i class="bi bi-shield-check"></i><span><strong>1 жил баталгаа</strong>Албан ёсны</span></div>
+            <div><i class="bi bi-credit-card"></i><span><strong>Уян хатан төлбөр</strong>Хүргэлтийн үед</span></div>
+          </div>
+
+          <div class="accordion product-accordion" id="productAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accDescription">Бүтээгдэхүүний тайлбар</button>
+              </h2>
+              <div id="accDescription" class="accordion-collapse collapse">
+                <div class="accordion-body">{{ product.description|linebreaks }}</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accDelivery">Хүргэлт ба буцаалт</button>
+              </h2>
+              <div id="accDelivery" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  Улаанбаатар хотод ажлын өдөр 24 цагийн дотор хүргэнэ.
+                  100,000₮-өөс дээш захиалгад хүргэлт үнэгүй. Хөдөө орон нутаг
+                  руу 2–4 ажлын өдөрт хүргэх бөгөөд шуудангийн зардал тусад нь
+                  тооцогдоно. Барааг хүлээн авснаас хойш 14 хоногийн дотор
+                  анхны байдалтай буцаах боломжтой.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accWarranty">Баталгаа</button>
+              </h2>
+              <div id="accWarranty" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  Бүтээгдэхүүн 12 сарын үйлдвэрийн баталгаатай. Баталгааны
+                  хугацаанд үйлдвэрийн гэмтэл гарвал үнэгүй засварлана.
+                  Хэрэглэгчийн буруугаас гарсан гэмтэл баталгаанд хамаарахгүй.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if recommendations %}
+<section class="section ai-recommendations">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="bi bi-stars"></i> AI санал</p>
+        <h2>Танд энэ бас таалагдаж магадгүй</h2>
+        <p class="section-sub">Үзэж буй бүтээгдэхүүнтэй агуулга, ангиллаар тооцсон санал.</p>
+      </div>
+    </div>
+    <div class="row g-3 g-lg-4 row-cols-1 row-cols-md-3">
+      {% for rec in recommendations %}
+        <div class="col">
+          <a class="rec-card" href="{{ rec.product.get_absolute_url }}">
+            <div class="rec-media">
+              {% if rec.product.image %}<img src="{{ rec.product.image.url }}" alt="{{ rec.product.name }}" loading="lazy">{% endif %}
+            </div>
+            <div class="rec-body">
+              <p>{{ rec.product.category.name }}</p>
+              <h3>{{ rec.product.name }}</h3>
+              <div class="rec-bottom">
+                <strong>{{ rec.product.current_price|floatformat:0|intcomma }}₮</strong>
+                <span class="rec-score">{% if rec.score %}{{ rec.score }}% тохирол{% else %}<i class="bi bi-stars"></i> Санал{% endif %}</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

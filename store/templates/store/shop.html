@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}Дэлгүүр — EShop{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'store:home' %}">Нүүр</a><span>/</span><span>Дэлгүүр</span>
+    </nav>
+    <div class="page-head-row">
+      <div>
+        <p class="eyebrow">Каталог</p>
+        <h1>Дэлгүүр</h1>
+        <p class="page-sub">Хамгийн сүүлийн үеийн технологи, албан ёсны баталгаатай.</p>
+      </div>
+      <span class="page-count">{{ result_count }} бүтээгдэхүүн</span>
+    </div>
+  </div>
+</section>
+
+<section class="section shop-section">
+  <div class="container">
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <div class="filter-card">
+          <form class="filter-search" action="{% url 'store:shop' %}" method="get" role="search">
+            <label for="shop-q" class="filter-label">Хайлт</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="shop-q" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Нэр, брэнд...">
+            </div>
+            <input type="hidden" name="sort" value="{{ active_sort }}">
+            {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+            <button class="btn btn-ink w-100 mt-3" type="submit">Хайх</button>
+          </form>
+
+          <h2 class="filter-title">Ангилал</h2>
+          <ul class="filter-list">
+            <li>
+              <a class="{% if not active_category %}active{% endif %}" href="{% url 'store:shop' %}{% if query %}?q={{ query|urlencode }}{% endif %}">
+                <span>Бүх бүтээгдэхүүн</span><span class="filter-count">{{ result_count }}</span>
+              </a>
+            </li>
+            {% for category in categories %}
+              <li>
+                <a class="{% if active_category == category.slug %}active{% endif %}"
+                   href="{% url 'store:shop' %}?category={{ category.slug }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">
+                  <span><i class="bi {{ category.icon|default:'bi-grid' }}"></i> {{ category.name }}</span>
+                  <span class="filter-count">{{ category.total }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="filter-note">
+            <i class="bi bi-stars"></i>
+            <p>Юу сонгохоо мэдэхгүй байна уу? <a href="{% url 'store:assistant' %}">AI туслахаас</a> асуугаарай.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="col-lg-9">
+        <div class="shop-toolbar">
+          <p class="toolbar-count"><strong>{{ result_count }}</strong> бүтээгдэхүүн олдлоо</p>
+          <form class="sort-form" action="{% url 'store:shop' %}" method="get">
+            {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+            {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+            <label for="sort" class="visually-hidden">Эрэмбэлэх</label>
+            <select id="sort" name="sort" class="form-select form-select-sm" data-autosubmit>
+              <option value="new" {% if active_sort == 'new' %}selected{% endif %}>Шинээр нэмэгдсэн</option>
+              <option value="price_asc" {% if active_sort == 'price_asc' %}selected{% endif %}>Үнэ: багаас их</option>
+              <option value="price_desc" {% if active_sort == 'price_desc' %}selected{% endif %}>Үнэ: ихээс бага</option>
+              <option value="sale" {% if active_sort == 'sale' %}selected{% endif %}>Хямдралтай</option>
+            </select>
+            <noscript><button class="btn btn-sm btn-outline-dark" type="submit">Эрэмбэлэх</button></noscript>
+          </form>
+        </div>
+
+        {% if active_category or query %}
+          <div class="active-filters">
+            <span>Шүүлтүүр:</span>
+            {% if query %}<a class="filter-pill" href="{% url 'store:shop' %}{% if active_category %}?category={{ active_category }}{% endif %}">“{{ query }}” <i class="bi bi-x"></i></a>{% endif %}
+            {% for category in categories %}
+              {% if category.slug == active_category %}
+                <a class="filter-pill" href="{% url 'store:shop' %}{% if query %}?q={{ query|urlencode }}{% endif %}">{{ category.name }} <i class="bi bi-x"></i></a>
+              {% endif %}
+            {% endfor %}
+            <a class="filter-reset" href="{% url 'store:shop' %}">Цэвэрлэх</a>
+          </div>
+        {% endif %}
+
+        {% if products %}
+          <div class="row g-3 g-lg-4 row-cols-2 row-cols-lg-3">
+            {% for product in products %}
+              <div class="col">{% include "store/_product_card.html" %}</div>
+            {% endfor %}
+          </div>
+
+          {% if is_paginated %}
+            <nav class="pager" aria-label="Хуудаслалт">
+              {% if page_obj.has_previous %}
+                <a class="pager-btn" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Өмнөх"><i class="bi bi-arrow-left"></i></a>
+              {% else %}
+                <span class="pager-btn disabled"><i class="bi bi-arrow-left"></i></span>
+              {% endif %}
+
+              {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                  <span class="pager-btn current">{{ num }}</span>
+                {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+                  <a class="pager-btn" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ num }}">{{ num }}</a>
+                {% endif %}
+              {% endfor %}
+
+              {% if page_obj.has_next %}
+                <a class="pager-btn" href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Дараах"><i class="bi bi-arrow-right"></i></a>
+              {% else %}
+                <span class="pager-btn disabled"><i class="bi bi-arrow-right"></i></span>
+              {% endif %}
+            </nav>
+          {% endif %}
+        {% else %}
+          <div class="empty-state">
+            <span class="empty-icon"><i class="bi bi-search"></i></span>
+            <h2>Илэрц олдсонгүй</h2>
+            <p>Хайлтын үг эсвэл ангиллаа өөрчилж үзнэ үү. Эсвэл AI туслахаас тохиромжтой бараа асуугаарай.</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+              <a class="btn btn-ink" href="{% url 'store:shop' %}">Бүх бүтээгдэхүүн</a>
+              <a class="btn btn-outline-dark" href="{% url 'store:assistant' %}">AI туслах</a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

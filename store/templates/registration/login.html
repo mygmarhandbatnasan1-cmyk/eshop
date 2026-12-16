@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Нэвтрэх — EShop{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-panel">
+        <a class="auth-brand" href="{% url 'store:home' %}">
+          <span class="brand-mark"><i class="bi bi-bag-fill"></i></span> <span>EShop<span class="brand-dot">.</span></span>
+        </a>
+        <h2>Тавтай морил!</h2>
+        <p>Захиалгаа хянах, хүргэлтийн мэдээлэл авах, AI туслахтай үргэлжлүүлэх
+          бол өөрийн бүртгэлээр нэвтэрнэ үү.</p>
+        <ul>
+          <li><i class="bi bi-check2"></i> Захиалгын түүх</li>
+          <li><i class="bi bi-check2"></i> Хурдан захиалга</li>
+          <li><i class="bi bi-check2"></i> AI туслах</li>
+        </ul>
+        <div class="auth-panel-art" aria-hidden="true">
+          <span class="auth-orbit one"></span>
+          <span class="auth-orbit two"></span>
+          <i class="bi bi-bag-heart"></i>
+        </div>
+      </div>
+
+      <div class="auth-form-wrap">
+        <p class="eyebrow">Хэрэглэгчийн хэсэг</p>
+        <h1>Нэвтрэх</h1>
+        <p class="auth-sub">Бүртгэл байхгүй юу? <a href="{% url 'store:register' %}">Бүртгүүлэх</a></p>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}<p class="mb-0">{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id_for_label }}">Хэрэглэгчийн нэр</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password.id_for_label }}">Нууц үг</label>
+            {{ form.password }}
+            {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+          <button class="btn btn-accent btn-lg w-100" type="submit">Нэвтрэх <i class="bi bi-arrow-right"></i></button>
+        </form>
+
+        <p class="auth-foot">Нэвтэрснээр та EShop-ийн үйлчилгээний нөхцөлийг зөвшөөрч байна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

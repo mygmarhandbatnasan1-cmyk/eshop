@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Бидний тухай — EShop{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <p class="eyebrow light"><i class="bi bi-shop"></i> Бидний тухай</p>
+    <h1>Таны өдөр тутамд<br><span class="accent-text">юу хэрэгтэй вэ?</span></h1>
+    <p>Хичээлд авч явах компьютер, замдаа сонсох чихэвч, дасгалаа хянах цаг гээд хэрэгцээнээсээ эхэлж сонгоорой.</p>
+    <div class="about-stats">
+      <div><strong>{{ product_count }}</strong><span>Бүтээгдэхүүн</span></div>
+      <div><strong>{{ category_count }}</strong><span>Ангилал</span></div>
+      <div><strong>{{ brand_count }}</strong><span>Брэнд</span></div>
+      <div><strong>{{ sale_count }}</strong><span>Хямдарсан бараа</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 g-xl-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="about-collage">
+          {% for product in featured %}
+            <a class="collage-item item-{{ forloop.counter }}" href="{{ product.get_absolute_url }}">
+              {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% endif %}
+              <span>{{ product.category.name }}</span>
+            </a>
+          {% endfor %}
+          <div class="collage-badge"><i class="bi bi-patch-check-fill"></i> Онцлох<br>сонголт</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow">Сонголтоо нарийсгах нь</p>
+        <h2 class="story-title">Эхлээд хэрэгцээгээ,<br>дараа нь загвараа.</h2>
+        <p class="story-text">Өдөр бүр зөөврийн компьютер авч явдаг бол жин, цэнэг барих хугацаа хоёр чухал. Харин ширээн дээрээ удаан ажилладаг бол дэлгэцийн хэмжээ, гарын эвтэй байдлыг түрүүлж бодоорой.</p>
+        <p class="story-text">Хэрэгтэй үзүүлэлтээ тодорхойлсны дараа ангиллаа сонгож, барааг үнээр нь эрэмбэлээрэй. Ингэвэл төсөвтөө багтах загваруудыг олоход амар.</p>
+        <div class="signature">
+          <span class="signature-mark">E.</span>
+          <div><strong>EShop баг</strong><small>Улаанбаатар, Монгол</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-values">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Манай үйлчилгээ</p>
+        <h2>Сонголт хийхэд тань бид хэрхэн туслах вэ?</h2>
+      </div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon"><i class="bi bi-tag"></i></span>
+        <h3>Үнэ, хэмнэлт</h3>
+        <p>Хямдарсан барааны хуучин, шинэ үнийг зэрэг харж, хэдийг хэмнэхээ тооцоорой.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon"><i class="bi bi-box-seam"></i></span>
+        <h3>Барааны үлдэгдэл</h3>
+        <p>Загвараа сонгосны дараа захиалах боломжтой эсэхийг барааны хуудаснаас шалгаарай.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon"><i class="bi bi-chat-square-heart"></i></span>
+        <h3>Захиалгын явц</h3>
+        <p>Бүртгэлээрээ нэвтэрч, “Миний захиалга” хэсгээс захиалгынхаа төлөвийг хараарай.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon"><i class="bi bi-stars"></i></span>
+        <h3>AI туслах</h3>
+        <p>“Ямар утаснууд хямдарсан бэ?” гэж асуугаад загвар, үнийг нь нэг дор хараарай.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Ангилал</p>
+        <h2>Аль ангиллыг сонирхож байна вэ?</h2>
+      </div>
+      <a class="section-link" href="{% url 'store:shop' %}">Дэлгүүр <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="category-grid category-grid-about">
+      {% for category in categories %}
+        <a class="category-card" href="{% url 'store:shop' %}?category={{ category.slug }}">
+          <span class="category-icon"><i class="bi {{ category.icon|default:'bi-grid' }}"></i></span>
+          <span class="category-name">{{ category.name }}</span>
+          <span class="category-count">{{ category.total }} бүтээгдэхүүн</span>
+          <i class="bi bi-arrow-up-right category-arrow"></i>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow light">Дараагийн алхам</p>
+        <h2>Бараагаа үзэх үү,<br>биднээс асуух уу?</h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-accent btn-lg" href="{% url 'store:shop' %}">Дэлгүүр үзэх</a>
+        <a class="btn btn-ghost btn-lg" href="{% url 'store:contact' %}">Холбоо барих</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Бүртгүүлэх — EShop{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-panel register">
+        <a class="auth-brand" href="{% url 'store:home' %}">
+          <span class="brand-mark"><i class="bi bi-bag-fill"></i></span> <span>EShop<span class="brand-dot">.</span></span>
+        </a>
+        <h2>Бидний хамт<br>эхэл.</h2>
+        <p>Бүртгэл үүсгэснээр захиалгаа хянах, хүргэлтийн мэдээлэл авах,
+          AI туслах ашиглах боломжтой.</p>
+        <ul>
+          <li><i class="bi bi-check2"></i> 24/7 AI туслах</li>
+          <li><i class="bi bi-check2"></i> Захиалгын түүх</li>
+          <li><i class="bi bi-check2"></i> 14 хоног буцаалт</li>
+        </ul>
+        <div class="auth-panel-art" aria-hidden="true">
+          <span class="auth-orbit one"></span>
+          <span class="auth-orbit two"></span>
+          <i class="bi bi-person-heart"></i>
+        </div>
+      </div>
+
+      <div class="auth-form-wrap">
+        <p class="eyebrow">Шинэ хэрэглэгч</p>
+        <h1>Бүртгүүлэх</h1>
+        <p class="auth-sub">Бүртгэлтэй юу? <a href="{% url 'login' %}">Нэвтрэх</a></p>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            {% for field in form %}
+              <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-md-6{% else %}col-12{% endif %}">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }} <span>*</span></label>
+                {{ field }}
+                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <button class="btn btn-accent btn-lg w-100 mt-4" type="submit">Бүртгэл үүсгэх <i class="bi bi-arrow-right"></i></button>
+        </form>
+
+        <p class="auth-foot">Бүртгүүлснээр та EShop-ийн үйлчилгээний нөхцөл, нууцлалын
+          бодлогыг зөвшөөрч байна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
